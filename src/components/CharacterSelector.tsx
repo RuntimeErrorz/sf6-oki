@@ -113,7 +113,7 @@ export const CharacterSelector: React.FC<CharacterSelectorProps> = ({
       >
         <div className="relative w-7 h-7 rounded-lg overflow-hidden bg-slate-200 dark:bg-[#0b1423] border border-slate-300/80 dark:border-slate-700/80 shrink-0">
           <img
-            src={`/portraits/${currentCharacter.id}.png`}
+            src={`${import.meta.env.BASE_URL}portraits/${currentCharacter.id}.png`}
             alt={getCharDisplayName(currentCharacter, lang)}
             className="w-full h-full object-cover object-top scale-110 group-hover:scale-115 transition-transform"
           />
@@ -270,7 +270,7 @@ export const CharacterSelector: React.FC<CharacterSelectorProps> = ({
 
                           <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-[64px] sm:w-[68px] flex items-end justify-end overflow-hidden">
                             <img
-                              src={`/portraits/${char.id}.png`}
+                              src={`${import.meta.env.BASE_URL}portraits/${char.id}.png`}
                               alt=""
                               loading="lazy"
                               className={`h-[58px] sm:h-[62px] w-[64px] sm:w-[68px] object-cover object-top transition-transform duration-200 ${
