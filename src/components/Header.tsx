@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Swords, Calculator, Database, Sun, Moon, RefreshCw, Languages } from 'lucide-react';
+import { Swords, Calculator, Database, Sun, Moon, RotateCcw, Languages } from 'lucide-react';
 import { ALL_CHARACTERS } from '../data/characters';
 import { CharacterId } from '../types';
 import { useTheme } from '../context/themeCore';
@@ -41,29 +41,30 @@ export const Header: React.FC<HeaderProps> = ({
   }, [currentCharacter.knockdowns]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 dark:bg-[#0c0e17]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-xl transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
-        {/* Left: Logo & Nav Tabs */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-amber-500 to-indigo-600 p-[2px] flex items-center justify-center shadow-md shadow-rose-500/20 shrink-0">
-              <div className="w-full h-full bg-slate-900 dark:bg-[#0d0f19] rounded-[9px] flex items-center justify-center">
-                <Swords className="w-4 h-4 text-rose-400" />
-              </div>
+    <header className="sticky top-0 z-50 bg-white/92 dark:bg-[#111419]/92 backdrop-blur-md border-b border-stone-200 dark:border-stone-800/90 transition-colors duration-200">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+        {/* Left: Brand & Primary Navigation */}
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-petrol-600 dark:bg-petrol-500 text-white flex items-center justify-center shadow-sm shrink-0">
+              <Swords className="w-4 h-4" />
             </div>
-            <span className="font-extrabold tracking-wider text-sm sm:text-base font-display text-slate-900 dark:text-white hidden min-[540px]:inline">
+            <span className="font-bold tracking-tight text-sm text-stone-900 dark:text-stone-100 hidden min-[540px]:inline">
               {t.brand}
             </span>
           </div>
 
-          {/* Navigation Tabs (Unified h-9 height) */}
-          <nav className="flex items-center h-9 bg-slate-100 dark:bg-slate-900 p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 gap-0.5">
+          <div className="h-4 w-px bg-stone-200 dark:bg-stone-800 hidden min-[540px]:block" />
+
+          {/* Segmented Navigation */}
+          <nav className="flex items-center h-8 bg-stone-100 dark:bg-stone-900 p-0.5 rounded-lg border border-stone-200/80 dark:border-stone-800 gap-0.5">
             <button
+              type="button"
               onClick={() => setActiveTab('calculator')}
-              className={`flex items-center gap-1.5 h-full px-2.5 sm:px-3 rounded-[9px] text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
+              className={`flex items-center gap-1.5 h-full px-2.5 sm:px-3 rounded-md text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeTab === 'calculator'
-                  ? 'bg-rose-600 text-white shadow-sm shadow-rose-900/30'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
+                  ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
+                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
               }`}
             >
               <Calculator className="w-3.5 h-3.5" />
@@ -71,11 +72,12 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab('framedata')}
-              className={`flex items-center gap-1.5 h-full px-2.5 sm:px-3 rounded-[9px] text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
+              className={`flex items-center gap-1.5 h-full px-2.5 sm:px-3 rounded-md text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 activeTab === 'framedata'
-                  ? 'bg-rose-600 text-white shadow-sm shadow-rose-900/30'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
+                  ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
+                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
               }`}
             >
               <Database className="w-3.5 h-3.5" />
@@ -84,46 +86,54 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
         </div>
 
-        {/* Right: Character Picker, Dash Tag, Language Toggle & Theme Toggle (All unified h-9) */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Right: Character Selector, Mobility Telemetry, Locale & Theme */}
+        <div className="flex items-center gap-2">
           <CharacterSelector
             selectedCharacterId={selectedCharacterId}
             onSelectCharacter={onSelectCharacter}
           />
 
-          <div className="hidden xl:flex items-center gap-2 h-9 px-3 rounded-xl bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>{t.dash}: <strong className="text-slate-900 dark:text-white">{currentCharacter.dashFrames}f</strong></span>
-            <span className="text-slate-300 dark:text-slate-600">|</span>
-            <span>{t.backdash}: <strong className="text-slate-900 dark:text-white">{currentCharacter.backdashFrames}f</strong></span>
+          <div className="hidden lg:flex items-center gap-2 h-8 px-2.5 rounded-lg bg-stone-50 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800 text-[11px] text-stone-500 dark:text-stone-400 shrink-0 tabular-nums">
+            <span className="w-1.5 h-1.5 rounded-full bg-petrol-500" />
+            <span>
+              {t.dash}{' '}
+              <strong className="font-mono font-semibold text-stone-900 dark:text-stone-100">
+                {currentCharacter.dashFrames}f
+              </strong>
+            </span>
+            <span className="text-stone-300 dark:text-stone-700">·</span>
+            <span>
+              {t.backdash}{' '}
+              <strong className="font-mono font-semibold text-stone-900 dark:text-stone-100">
+                {currentCharacter.backdashFrames}f
+              </strong>
+            </span>
           </div>
 
-          {/* Language Toggle Button (中 / EN) */}
           <button
             type="button"
             onClick={toggleLang}
-            className="flex items-center gap-1 h-9 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer"
+            className="flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white hover:bg-stone-50 dark:bg-stone-900 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800 text-xs font-medium transition-colors shrink-0 cursor-pointer"
             title={t.switchLangTitle}
           >
-            <Languages className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-            <span className="font-mono">{lang === 'zh' ? '中' : 'EN'}</span>
+            <Languages className="w-3.5 h-3.5 text-petrol-600 dark:text-petrol-400" />
+            <span className="font-mono font-semibold">{lang === 'zh' ? '中' : 'EN'}</span>
           </button>
 
-          {/* Theme Toggle Button */}
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex items-center gap-1.5 h-9 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-all shadow-sm shrink-0 cursor-pointer"
+            className="flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-lg bg-white hover:bg-stone-50 dark:bg-stone-900 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800 text-xs font-medium transition-colors shrink-0 cursor-pointer"
             title={theme === 'dark' ? t.switchToLight : t.switchToDark}
           >
             {theme === 'dark' ? (
               <>
-                <Sun className="w-4 h-4 text-amber-400" />
+                <Sun className="w-3.5 h-3.5 text-ochre-300" />
                 <span className="hidden sm:inline">{t.themeLight}</span>
               </>
             ) : (
               <>
-                <Moon className="w-4 h-4 text-indigo-600" />
+                <Moon className="w-3.5 h-3.5 text-petrol-600" />
                 <span className="hidden sm:inline">{t.themeDark}</span>
               </>
             )}
@@ -131,13 +141,13 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Integrated Compact Knockdown Control Bar (Calculator Mode) */}
+      {/* Knockdown Context Bar (Calculator Mode) */}
       {activeTab === 'calculator' && (
-        <div className="border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/90 dark:bg-[#090c14]/90">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+        <div className="border-t border-stone-200/80 dark:border-stone-800/80 bg-[#f8f8f6]/95 dark:bg-[#13161b]/95">
+          <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
             {/* Knockdown Preset Selector */}
             <div className="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial sm:w-72 md:w-80">
-              <span className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0">
+              <span className="text-xs font-semibold text-stone-600 dark:text-stone-400 whitespace-nowrap shrink-0">
                 {t.kdStarter}
               </span>
               <select
@@ -147,27 +157,27 @@ export const Header: React.FC<HeaderProps> = ({
                   if (newId) onSelectKd(newId);
                 }}
                 aria-label={t.kdStarter}
-                className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-3 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-sm cursor-pointer truncate"
+                className="w-full h-8 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 hover:border-petrol-300 dark:hover:border-petrol-600 rounded-lg px-2.5 text-xs sm:text-[13px] font-medium text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-petrol-500/20 focus:border-petrol-500 cursor-pointer truncate transition-colors"
               >
                 {!selectedKdId && (
-                  <option value="" disabled className="text-slate-400 italic">
+                  <option value="" disabled className="text-stone-400 italic">
                     {t.kdCustomOption(currentKdAdv)}
                   </option>
                 )}
                 {currentCharacter.knockdowns.map((kd) => (
-                  <option key={kd.id} value={kd.id} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+                  <option key={kd.id} value={kd.id} className="bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100">
                     {getKdOptionLabel(kd, lang)}
                   </option>
                 ))}
               </select>
             </div>
 
-            {/* Interactive Frame Advantage Slider */}
+            {/* Frame Advantage Slider */}
             <div className="flex items-center gap-2.5 flex-1 min-w-[180px]">
-              <span className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0 hidden md:inline">
+              <span className="text-xs font-semibold text-stone-600 dark:text-stone-400 whitespace-nowrap shrink-0 hidden md:inline">
                 {t.kdAdvLabel}
               </span>
-              <div className="flex-1 h-9 px-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-sm flex items-center">
+              <div className="flex-1 h-8 px-3 rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 flex items-center">
                 <input
                   type="range"
                   min="1"
@@ -175,22 +185,22 @@ export const Header: React.FC<HeaderProps> = ({
                   value={currentKdAdv}
                   aria-label={t.kdAdvLabel}
                   onChange={(e) => onChangeKdAdv(Number(e.target.value))}
-                  className="w-full accent-rose-500 h-2 bg-slate-200 dark:bg-slate-800 rounded-lg cursor-pointer"
+                  className="w-full sf-range sf-range-accent"
                 />
               </div>
-              <span className="h-9 flex items-center justify-center font-mono text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-500/40 px-3 rounded-lg font-black text-sm shadow-sm whitespace-nowrap shrink-0 min-w-[64px]">
+              <span className="h-8 flex items-center justify-center font-mono tabular-nums text-carmine-700 dark:text-carmine-300 bg-carmine-50 dark:bg-carmine-500/15 border border-carmine-200 dark:border-carmine-500/30 px-2.5 rounded-lg font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 min-w-[58px]">
                 +{currentKdAdv}f
               </span>
             </div>
 
-            {/* Reset Frame Kills Button */}
+            {/* Reset Button */}
             <button
               type="button"
               onClick={onResetKills}
-              className="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-all shadow-sm shrink-0 cursor-pointer"
+              className="flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-white hover:bg-stone-100 dark:bg-stone-900 dark:hover:bg-stone-800 text-xs font-medium border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors shrink-0 cursor-pointer"
               title={t.resetKillsTitle}
             >
-              <RefreshCw className="w-4 h-4" />
+              <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{t.resetKills}</span>
             </button>
           </div>

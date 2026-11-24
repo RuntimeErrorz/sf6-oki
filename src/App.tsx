@@ -52,7 +52,7 @@ export function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#08090d] text-slate-900 dark:text-slate-100 flex flex-col bg-grid-pattern selection:bg-rose-500 selection:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#f5f5f3] dark:bg-[#0e1013] text-stone-900 dark:text-stone-100 flex flex-col transition-colors duration-200">
       {/* Top Header & Navigation (with integrated Knockdown Bar in Calculator mode) */}
       <Header
         activeTab={activeTab}
@@ -67,7 +67,7 @@ export function AppContent() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5">
         {activeTab === 'calculator' && (
           <OkiCalculator
             key={currentCharacter.id}

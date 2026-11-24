@@ -38,6 +38,7 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
   const [selectedMoveId, setSelectedMoveId] = useState<string>(
     character.moves.find((m) => m.input === '2MP')?.id || character.moves[0]?.id || '5lp'
   );
+  const [loadedSolutionId, setLoadedSolutionId] = useState<string | null>(null);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const [solverFilter, setSolverFilter] = useState<'meaty_stealth' | 'golden_plus' | 'safe_jump'>('meaty_stealth');
@@ -99,48 +100,58 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
     if (target) {
       setSelectedMoveId(target.id);
     }
+    setLoadedSolutionId(solution.id);
     setHasLoadedSolution(true);
   };
 
+  const activeLoadedId = hasLoadedSolution ? loadedSolutionId : null;
+
   return (
-    <div className="space-y-3">
-      {/* Main Core Section: Auto Frame Kill */}
-      <div className="glass-panel-glow rounded-2xl p-3.5 sm:p-4 border border-slate-200 dark:border-slate-700 shadow-xl space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
-          <div>
-            <h3 className="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-              <span>{t.smartOkiTitle}</span>
-            </h3>
+    <div className="space-y-4">
+      {/* Main Section: Auto Frame Kill Solver */}
+      <section className="surface-card rounded-xl overflow-hidden">
+        {/* Card Header: Title + Muted Petrol Segmented Mode Tabs */}
+        <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-stone-200 dark:border-stone-800">
+          <div className="flex items-center gap-2">
+            <h2 className="font-bold text-[15px] tracking-tight text-stone-900 dark:text-stone-100">
+              {t.smartOkiTitle}
+            </h2>
+            <span className="px-2 py-0.5 rounded-full bg-petrol-50 dark:bg-petrol-500/15 text-[11px] font-mono tabular-nums font-semibold text-petrol-700 dark:text-petrol-300">
+              {sortedSolutions.length}
+            </span>
           </div>
 
-          {/* 3 Core Pillars Filter Tabs */}
-          <div className="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+          {/* 3-Pillar Unified Mineral Segmented Control */}
+          <div className="flex flex-wrap gap-0.5 bg-stone-100 dark:bg-stone-900 p-0.5 rounded-lg border border-stone-200/80 dark:border-stone-800 text-xs">
             <button
+              type="button"
               onClick={() => setSolverFilter('meaty_stealth')}
-              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
                 solverFilter === 'meaty_stealth'
-                  ? 'bg-emerald-600 text-white shadow'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
+                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
               }`}
             >
               {t.tabStealth}
             </button>
             <button
+              type="button"
               onClick={() => setSolverFilter('golden_plus')}
-              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
                 solverFilter === 'golden_plus'
-                  ? 'bg-rose-600 text-white shadow'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
+                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
               }`}
             >
               {t.tabPlusMixup}
             </button>
             <button
+              type="button"
               onClick={() => setSolverFilter('safe_jump')}
-              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer tabular-nums ${
                 solverFilter === 'safe_jump'
-                  ? 'bg-purple-600 text-white shadow'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
+                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
               }`}
             >
               {t.tabCustom(safeJumpAdv)}
@@ -148,34 +159,42 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
           </div>
         </div>
 
-        {/* Single-Row Unified Filter & Mode-Specific Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 p-2.5 bg-slate-100/90 dark:bg-slate-900/90 rounded-xl border border-slate-200 dark:border-slate-800 text-xs shadow-inner">
-          {/* Left: 3 Toggle Switches */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+        {/* Filter & Sort Toolbar */}
+        <div className="px-4 py-2.5 bg-[#f8f8f6] dark:bg-stone-900/50 border-b border-stone-200/80 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-xs">
+          {/* Left: 3 Unified Petrol Toggle Switches */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {/* Switch 1: Specials */}
             <div
               onClick={() => setIncludeSpecials(!includeSpecials)}
-              className="flex items-center gap-1.5 cursor-pointer select-none group"
+              className="flex items-center gap-2 cursor-pointer select-none group"
               title={t.toggleSpecialsTitle}
             >
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+              <span className="text-xs font-medium text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-200 transition-colors">
                 {t.toggleSpecials}
               </span>
               <button
                 type="button"
                 role="switch"
                 aria-checked={includeSpecials}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  includeSpecials ? 'bg-purple-600' : 'bg-slate-300 dark:bg-slate-700'
+                className={`relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none ${
+                  includeSpecials
+                    ? 'bg-petrol-600 dark:bg-petrol-500'
+                    : 'bg-stone-300 dark:bg-stone-700'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                    includeSpecials ? 'translate-x-4' : 'translate-x-0'
+                  className={`pointer-events-none inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition duration-150 ${
+                    includeSpecials ? 'translate-x-3.5' : 'translate-x-0'
                   }`}
                 />
               </button>
-              <span className={`text-[11px] font-mono font-bold ${includeSpecials ? 'text-purple-600 dark:text-purple-300' : 'text-slate-400 dark:text-slate-500'}`}>
+              <span
+                className={`text-[11px] font-medium ${
+                  includeSpecials
+                    ? 'text-petrol-700 dark:text-petrol-300'
+                    : 'text-stone-400 dark:text-stone-500'
+                }`}
+              >
                 {includeSpecials ? t.toggleSpecialsOn : t.toggleSpecialsOff}
               </span>
             </div>
@@ -183,27 +202,35 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
             {/* Switch 2: Meter / Resources */}
             <div
               onClick={() => setIncludeResources(!includeResources)}
-              className="flex items-center gap-1.5 cursor-pointer select-none group"
+              className="flex items-center gap-2 cursor-pointer select-none group"
               title={t.toggleResourcesTitle}
             >
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+              <span className="text-xs font-medium text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-200 transition-colors">
                 {t.toggleResources}
               </span>
               <button
                 type="button"
                 role="switch"
                 aria-checked={includeResources}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  includeResources ? 'bg-amber-600' : 'bg-slate-300 dark:bg-slate-700'
+                className={`relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none ${
+                  includeResources
+                    ? 'bg-petrol-600 dark:bg-petrol-500'
+                    : 'bg-stone-300 dark:bg-stone-700'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                    includeResources ? 'translate-x-4' : 'translate-x-0'
+                  className={`pointer-events-none inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition duration-150 ${
+                    includeResources ? 'translate-x-3.5' : 'translate-x-0'
                   }`}
                 />
               </button>
-              <span className={`text-[11px] font-mono font-bold ${includeResources ? 'text-amber-600 dark:text-amber-300' : 'text-emerald-600 dark:text-emerald-400'}`}>
+              <span
+                className={`text-[11px] font-medium ${
+                  includeResources
+                    ? 'text-petrol-700 dark:text-petrol-300'
+                    : 'text-sage-600 dark:text-sage-400'
+                }`}
+              >
                 {includeResources ? t.toggleResourcesOn : t.toggleResourcesOff}
               </span>
             </div>
@@ -211,75 +238,87 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
             {/* Switch 3: Forward Movement Tie-breaker */}
             <div
               onClick={() => setPrioritizeForwardMovement(!prioritizeForwardMovement)}
-              className="flex items-center gap-1.5 cursor-pointer select-none group"
+              className="flex items-center gap-2 cursor-pointer select-none group"
               title={t.toggleForwardTitle}
             >
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+              <span className="text-xs font-medium text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-200 transition-colors">
                 {t.toggleForward}
               </span>
               <button
                 type="button"
                 role="switch"
                 aria-checked={prioritizeForwardMovement}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  prioritizeForwardMovement ? 'bg-sky-600' : 'bg-slate-300 dark:bg-slate-700'
+                className={`relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none ${
+                  prioritizeForwardMovement
+                    ? 'bg-petrol-600 dark:bg-petrol-500'
+                    : 'bg-stone-300 dark:bg-stone-700'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                    prioritizeForwardMovement ? 'translate-x-4' : 'translate-x-0'
+                  className={`pointer-events-none inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition duration-150 ${
+                    prioritizeForwardMovement ? 'translate-x-3.5' : 'translate-x-0'
                   }`}
                 />
               </button>
-              <span className={`text-[11px] font-mono font-bold ${prioritizeForwardMovement ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400 dark:text-slate-500'}`}>
+              <span
+                className={`text-[11px] font-medium ${
+                  prioritizeForwardMovement
+                    ? 'text-petrol-700 dark:text-petrol-300'
+                    : 'text-stone-400 dark:text-stone-500'
+                }`}
+              >
                 {prioritizeForwardMovement ? t.toggleForwardOn : t.toggleForwardOff}
               </span>
             </div>
           </div>
 
           {/* Right: Mode-Specific Sort / Target Controls */}
-          <div className="flex items-center gap-2 pl-0 sm:pl-3 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-slate-800 pt-1.5 sm:pt-0">
+          <div className="flex items-center gap-2 lg:pl-4 lg:border-l border-stone-200 dark:border-stone-800">
             {solverFilter === 'meaty_stealth' && (
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] text-emerald-800 dark:text-emerald-300 font-semibold mr-0.5">
+                <span className="text-[11px] text-stone-500 dark:text-stone-400 font-medium">
                   {t.stealthSortLabel}
                 </span>
-                <button
-                  onClick={() => setStealthSortBy('block_desc')}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                    stealthSortBy === 'block_desc'
-                      ? 'bg-emerald-600 text-white shadow'
-                      : 'bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
-                  }`}
-                >
-                  {t.sortBlockDesc}
-                </button>
-                <button
-                  onClick={() => setStealthSortBy('hit_desc')}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                    stealthSortBy === 'hit_desc'
-                      ? 'bg-emerald-600 text-white shadow'
-                      : 'bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
-                  }`}
-                >
-                  {t.sortHitDesc}
-                </button>
+                <div className="flex items-center gap-0.5 bg-stone-200/70 dark:bg-stone-900 p-0.5 rounded-md border border-stone-200/80 dark:border-stone-800">
+                  <button
+                    type="button"
+                    onClick={() => setStealthSortBy('block_desc')}
+                    className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-all cursor-pointer ${
+                      stealthSortBy === 'block_desc'
+                        ? 'bg-white dark:bg-stone-800 text-petrol-700 dark:text-petrol-300 shadow-sm'
+                        : 'text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
+                    }`}
+                  >
+                    {t.sortBlockDesc}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStealthSortBy('hit_desc')}
+                    className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-all cursor-pointer ${
+                      stealthSortBy === 'hit_desc'
+                        ? 'bg-white dark:bg-stone-800 text-petrol-700 dark:text-petrol-300 shadow-sm'
+                        : 'text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
+                    }`}
+                  >
+                    {t.sortHitDesc}
+                  </button>
+                </div>
               </div>
             )}
 
             {solverFilter === 'golden_plus' && (
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] text-rose-800 dark:text-rose-300 font-semibold mr-0.5">
+                <span className="text-[11px] text-stone-500 dark:text-stone-400 font-medium">
                   {t.mixupSortLabel}
                 </span>
                 <button
                   type="button"
                   onClick={() => setGoldenSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-rose-200 dark:border-slate-700 text-[11px] font-semibold transition-all shadow-sm cursor-pointer"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white hover:bg-petrol-50/60 dark:bg-stone-900 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 text-[11px] font-medium transition-colors cursor-pointer"
                   title={t.mixupSortTitle}
                 >
-                  <span className="text-slate-500 dark:text-slate-400">{t.mixupSortPrefix}</span>
-                  <span className="font-mono text-rose-600 dark:text-rose-400 font-bold">
+                  <span className="text-stone-400 dark:text-stone-500">{t.mixupSortPrefix}</span>
+                  <span className="font-mono font-semibold text-petrol-700 dark:text-petrol-300">
                     {goldenSortOrder === 'desc' ? t.mixupSortDesc : t.mixupSortAsc}
                   </span>
                 </button>
@@ -288,10 +327,10 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
 
             {solverFilter === 'safe_jump' && (
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-purple-800 dark:text-purple-300 font-semibold whitespace-nowrap">
+                <span className="text-[11px] text-stone-500 dark:text-stone-400 font-medium whitespace-nowrap">
                   {t.customTargetLabel}
                 </span>
-                <span className="font-mono text-purple-700 dark:text-purple-300 font-bold bg-white dark:bg-slate-950 px-2 py-0.5 rounded-lg border border-purple-200 dark:border-purple-800 shadow-sm text-xs">
+                <span className="font-mono tabular-nums text-petrol-700 dark:text-petrol-300 font-bold bg-petrol-50 dark:bg-petrol-500/15 px-2 py-0.5 rounded-md border border-petrol-200 dark:border-petrol-500/30 text-xs">
                   +{safeJumpAdv}f
                 </span>
                 <div className="w-24 sm:w-32 flex items-center">
@@ -301,7 +340,7 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                     max={Math.max(75, character.jumpTotalFrames || 75)}
                     value={safeJumpAdv}
                     onChange={(e) => setSafeJumpAdv(Number(e.target.value))}
-                    className="w-full accent-purple-600 h-1.5 bg-purple-200/80 dark:bg-slate-800 rounded-lg cursor-pointer transition-all"
+                    className="w-full sf-range"
                   />
                 </div>
               </div>
@@ -309,10 +348,10 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
           </div>
         </div>
 
-        {/* Solution List */}
-        <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+        {/* Hairline-Divided Solution List */}
+        <div className="max-h-[410px] overflow-y-auto divide-y divide-stone-100 dark:divide-stone-800/80">
           {sortedSolutions.length === 0 ? (
-            <div className="text-center py-6 text-xs text-slate-500 dark:text-slate-400 p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60">
+            <div className="text-center py-10 px-4 text-xs text-stone-500 dark:text-stone-400">
               {solverFilter === 'safe_jump' ? (
                 <div>{t.emptySafeJump(currentKdAdv, safeJumpAdv)}</div>
               ) : solverFilter === 'meaty_stealth' ? (
@@ -327,61 +366,50 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
               const isPlusMode = solverFilter === 'golden_plus';
               const isSafeJumpMode = solverFilter === 'safe_jump';
               const isPureKillSequenceMode = isPlusMode || isSafeJumpMode;
+              const isCurrentlyLoaded = activeLoadedId === sol.id;
 
               return (
                 <div
                   key={sol.id}
-                  className="p-2.5 sm:p-3 rounded-xl transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 group border bg-white hover:bg-slate-50 dark:bg-slate-900/90 dark:hover:bg-slate-800/90 border-slate-200 hover:border-slate-300 dark:border-slate-800 dark:hover:border-slate-700 shadow-sm"
+                  className={`px-4 py-3 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group ${
+                    isCurrentlyLoaded
+                      ? 'bg-petrol-50/55 dark:bg-petrol-900/25 shadow-[inset_3px_0_0_0_#2d5c62]'
+                      : 'hover:bg-stone-50/85 dark:hover:bg-stone-800/40'
+                  }`}
                 >
-                  <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 flex-1">
+                  <div className="flex items-start sm:items-center gap-3 flex-1 min-w-0">
+                    {/* Pure-Kill Advantage / Target Badge */}
                     {isPlusMode && (
-                      <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/90 border border-rose-200 dark:border-rose-500/50 text-rose-600 dark:text-rose-300 font-mono shadow-inner shrink-0">
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-sans font-medium">
+                      <div className="flex flex-col items-center justify-center min-w-[56px] px-2 py-1 rounded-lg bg-sage-50 dark:bg-sage-500/15 border border-sage-200/90 dark:border-sage-500/30 shrink-0 tabular-nums">
+                        <span className="text-[10px] text-sage-700/80 dark:text-sage-300/80 leading-none mb-0.5">
                           {t.badgeAdv}
                         </span>
-                        <span className="text-sm sm:text-base font-extrabold text-rose-600 dark:text-rose-400">
+                        <span className="font-mono text-sm font-bold text-sage-700 dark:text-sage-400 leading-tight">
                           +{calc.remainingAdvantage}f
                         </span>
                       </div>
                     )}
 
                     {isSafeJumpMode && (
-                      <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/90 border border-purple-200 dark:border-purple-500/50 text-purple-600 dark:text-purple-300 font-mono shadow-inner shrink-0">
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-sans font-medium">
+                      <div className="flex flex-col items-center justify-center min-w-[56px] px-2 py-1 rounded-lg bg-petrol-50 dark:bg-petrol-500/15 border border-petrol-200/90 dark:border-petrol-500/30 shrink-0 tabular-nums">
+                        <span className="text-[10px] text-petrol-700/80 dark:text-petrol-300/80 leading-none mb-0.5">
                           {t.badgeTarget}
                         </span>
-                        <span className="text-sm sm:text-base font-extrabold text-purple-600 dark:text-purple-300">
+                        <span className="font-mono text-sm font-bold text-petrol-700 dark:text-petrol-300 leading-tight">
                           +{calc.remainingAdvantage}f
                         </span>
                       </div>
                     )}
 
-                    <div className="space-y-1.5 flex-1">
+                    <div className="space-y-1.5 flex-1 min-w-0">
+                      {/* Sequence Flow Row */}
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {!isPureKillSequenceMode && calc.targetMove && calc.targetMove.category === 'special' && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40">
-                            {t.badgeSpecialMeaty}
-                          </span>
-                        )}
-
-                        {calc.usesAnyResource && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/40">
-                            {formatResourceBadge(
-                              calc.driveCost,
-                              calc.saCost,
-                              calc.requiresSpecialResource,
-                              calc.specialResourceNameZh,
-                              lang
-                            )}
-                          </span>
-                        )}
-
                         {(() => {
                           const solSeq = calculateSequenceSpentFrames(sol.actions, character.id);
                           if (isPureKillSequenceMode) {
                             if (sol.actions.length === 0) {
                               return (
-                                <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-mono">
+                                <span className="px-2 py-0.5 rounded-md bg-petrol-50/80 dark:bg-petrol-900/40 text-xs text-petrol-800 dark:text-petrol-200 border border-petrol-200/80 dark:border-petrol-700/50 font-medium">
                                   {isSafeJumpMode ? t.directSafeJump : t.directMixup}
                                 </span>
                               );
@@ -394,23 +422,30 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                                   return (
                                     <React.Fragment key={`act-${aIdx}`}>
                                       <span
-                                        className={`px-2 py-0.5 rounded border text-[11px] font-mono font-semibold ${
+                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium tabular-nums ${
                                           isRapid
-                                            ? 'bg-amber-100 dark:bg-amber-950/70 border-amber-300 dark:border-amber-600/60 text-amber-800 dark:text-amber-300'
-                                            : isSafeJumpMode
-                                            ? 'bg-purple-100 dark:bg-purple-950/70 border-purple-300 dark:border-purple-800/60 text-purple-800 dark:text-purple-300'
-                                            : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-300'
+                                            ? 'bg-ochre-50 dark:bg-ochre-900/30 border border-dashed border-ochre-300 dark:border-ochre-600/60 text-ochre-800 dark:text-ochre-200'
+                                            : 'bg-petrol-50/80 dark:bg-petrol-900/35 border border-petrol-200/80 dark:border-petrol-700/50 text-petrol-900 dark:text-petrol-100'
                                         }`}
                                       >
-                                        {getActionDisplayName(act, lang)} ({duration}f{isRapid ? ` ${t.rapidTag}` : ''})
+                                        <span>{getActionDisplayName(act, lang)}</span>
+                                        <span
+                                          className={`font-mono text-[11px] ${
+                                            isRapid
+                                              ? 'text-ochre-700/85 dark:text-ochre-300/85'
+                                              : 'text-petrol-700/75 dark:text-petrol-300/80'
+                                          }`}
+                                        >
+                                          ({duration}f{isRapid ? ` · ${t.rapidTag}` : ''})
+                                        </span>
                                       </span>
                                       {aIdx < sol.actions.length - 1 && (
-                                        <ArrowRight className="w-3 h-3 text-slate-400 dark:text-slate-600 inline" />
+                                        <ArrowRight className="w-3 h-3 text-stone-300 dark:text-stone-600 shrink-0" />
                                       )}
                                     </React.Fragment>
                                   );
                                 })}
-                                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 ml-1">
+                                <span className="text-[11px] font-mono tabular-nums text-stone-400 dark:text-stone-500 ml-1">
                                   {t.totalSpent(sol.totalFrames)}
                                 </span>
                               </>
@@ -420,7 +455,7 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                           return (
                             <>
                               {sol.actions.length === 0 ? (
-                                <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-mono">
+                                <span className="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-xs text-stone-600 dark:text-stone-300 border border-stone-200/90 dark:border-stone-700 font-medium">
                                   {t.directAttack}
                                 </span>
                               ) : (
@@ -430,19 +465,30 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                                   return (
                                     <React.Fragment key={`act-${aIdx}`}>
                                       <span
-                                        className={`px-2 py-0.5 rounded border text-[11px] font-mono font-semibold ${
+                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium tabular-nums ${
                                           isRapid
-                                            ? 'bg-amber-100 dark:bg-amber-950/70 border-amber-300 dark:border-amber-600/60 text-amber-800 dark:text-amber-300'
-                                            : 'bg-purple-100 dark:bg-purple-950/70 border-purple-300 dark:border-purple-800/60 text-purple-800 dark:text-purple-300'
+                                            ? 'bg-ochre-50 dark:bg-ochre-900/30 border border-dashed border-ochre-300 dark:border-ochre-600/60 text-ochre-800 dark:text-ochre-200'
+                                            : 'bg-petrol-50/80 dark:bg-petrol-900/35 border border-petrol-200/80 dark:border-petrol-700/50 text-petrol-900 dark:text-petrol-100'
                                         }`}
                                       >
-                                        {getActionDisplayName(act, lang)} ({duration}f{isRapid ? ` ${t.rapidTag}` : ''})
+                                        <span>{getActionDisplayName(act, lang)}</span>
+                                        <span
+                                          className={`font-mono text-[11px] ${
+                                            isRapid
+                                              ? 'text-ochre-700/85 dark:text-ochre-300/85'
+                                              : 'text-petrol-700/75 dark:text-petrol-300/80'
+                                          }`}
+                                        >
+                                          ({duration}f{isRapid ? ` · ${t.rapidTag}` : ''})
+                                        </span>
                                       </span>
-                                      <ArrowRight className="w-3 h-3 text-slate-400 dark:text-slate-600 inline" />
+                                      <ArrowRight className="w-3 h-3 text-stone-300 dark:text-stone-600 shrink-0" />
                                     </React.Fragment>
                                   );
                                 })
                               )}
+
+                              {/* Target Meaty Attack: Muted Dusty Carmine + Crisp Left Bar */}
                               {(() => {
                                 const targetName = getMoveFullLabel(calc.targetMove, lang);
                                 const startup = calc.targetMove.startup;
@@ -450,36 +496,62 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                                 const activeLabel = calc.targetMove.activeDisplay || `${active}`;
                                 const frameStr = t.startupLabel(startup, activeLabel, active > 1);
                                 return (
-                                  <span className="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800/60 text-[11px] text-rose-800 dark:text-rose-300 font-mono font-bold">
-                                    {targetName} ({frameStr})
+                                  <span className="relative overflow-hidden inline-flex items-center gap-1.5 pl-3 pr-2.5 py-0.5 rounded-md bg-carmine-50 dark:bg-carmine-900/35 border border-carmine-200 dark:border-carmine-700/50 text-xs text-carmine-900 dark:text-carmine-100 font-semibold tabular-nums">
+                                    <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-carmine-500" aria-hidden="true" />
+                                    <span>{targetName}</span>
+                                    <span className="font-mono text-[11px] font-normal text-carmine-700/80 dark:text-carmine-300/80">
+                                      ({frameStr})
+                                    </span>
                                   </span>
                                 );
                               })()}
+
+                              {/* Subtle Contextual Metadata Badges */}
+                              {calc.targetMove && calc.targetMove.category === 'special' && (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700">
+                                  {t.badgeSpecialMeaty}
+                                </span>
+                              )}
+
+                              {calc.usesAnyResource && (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-ochre-50 dark:bg-ochre-500/15 text-ochre-700 dark:text-ochre-300 border border-ochre-200/80 dark:border-ochre-500/30">
+                                  {formatResourceBadge(
+                                    calc.driveCost,
+                                    calc.saCost,
+                                    calc.requiresSpecialResource,
+                                    calc.specialResourceNameZh,
+                                    lang
+                                  )}
+                                </span>
+                              )}
                             </>
                           );
                         })()}
                       </div>
 
-                      {/* Details line for attacks */}
+                      {/* Frame Advantage Metrics Line */}
                       {!isPureKillSequenceMode && (
-                        <div className="text-xs text-slate-700 dark:text-slate-300 flex flex-wrap items-center gap-2">
+                        <div className="text-xs text-stone-500 dark:text-stone-400 flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums">
                           {calc.targetMove.category === 'throw' ? (
                             <>
-                              <span className="text-rose-600 dark:text-rose-400 font-bold flex items-center gap-1">
+                              <span className="text-carmine-600 dark:text-carmine-400 font-semibold">
                                 {t.unblockableThrow}
                               </span>
-                              <span className="text-slate-300 dark:text-slate-600">•</span>
-                              <span className="text-amber-600 dark:text-amber-300 font-medium">
-                                {t.damageLabel} {calc.targetMove.damage || 1200}
+                              <span className="text-stone-300 dark:text-stone-700">·</span>
+                              <span>
+                                {t.damageLabel}{' '}
+                                <strong className="font-mono text-stone-900 dark:text-stone-100">
+                                  {calc.targetMove.damage || 1200}
+                                </strong>
                               </span>
-                              <span className="text-slate-300 dark:text-slate-600">•</span>
-                              <span className="text-purple-600 dark:text-purple-300 font-mono">
+                              <span className="text-stone-300 dark:text-stone-700">·</span>
+                              <span className="font-mono text-stone-600 dark:text-stone-400">
                                 {t.grabInfo(calc.targetMove.startup, calc.activeFrameHit)}
                               </span>
                             </>
                           ) : (
                             <>
-                              <span className="text-amber-600 dark:text-amber-400 font-medium">
+                              <span className="text-stone-600 dark:text-stone-300 font-medium">
                                 {calc.targetMove.lastHitActiveStart !== undefined &&
                                 calc.effectiveOnBlock > (calc.targetMove.onBlock ?? 0)
                                   ? t.finalHitSteal(
@@ -488,25 +560,31 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                                     )
                                   : t.activeFrameHit(calc.activeFrameHit)}
                               </span>
-                              <span className="text-slate-300 dark:text-slate-600">•</span>
+                              <span className="text-stone-300 dark:text-stone-700">·</span>
                               <span>
                                 {t.onBlockLabel}{' '}
                                 <strong
-                                  className={
+                                  className={`font-mono ${
                                     calc.effectiveOnBlock > 0
-                                      ? 'text-emerald-600 dark:text-emerald-400 font-bold text-sm'
+                                      ? 'text-sage-600 dark:text-sage-400 font-bold'
                                       : calc.effectiveOnBlock === 0
-                                      ? 'text-amber-600 dark:text-amber-400'
-                                      : 'text-slate-700 dark:text-slate-300'
-                                  }
+                                      ? 'text-stone-800 dark:text-stone-200 font-semibold'
+                                      : 'text-stone-500 dark:text-stone-400 font-medium'
+                                  }`}
                                 >
                                   {calc.effectiveOnBlock >= 0 ? `+${calc.effectiveOnBlock}` : calc.effectiveOnBlock}f
                                 </strong>
                               </span>
-                              <span className="text-slate-300 dark:text-slate-600">•</span>
+                              <span className="text-stone-300 dark:text-stone-700">·</span>
                               <span>
                                 {t.onHitLabel}{' '}
-                                <strong className="text-rose-600 dark:text-rose-400 font-bold">
+                                <strong
+                                  className={`font-mono font-semibold ${
+                                    calc.isKnockdownOnHit || calc.isCrumpleOnHit
+                                      ? 'text-carmine-600 dark:text-carmine-400'
+                                      : 'text-petrol-700 dark:text-petrol-300'
+                                  }`}
+                                >
                                   {calc.isCrumpleOnHit
                                     ? `${t.crumplePrefix} +${calc.effectiveOnHit}f`
                                     : calc.isKnockdownOnHit
@@ -521,20 +599,21 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                     </div>
                   </div>
 
+                  {/* Row Actions */}
                   <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
                     <button
+                      type="button"
                       onClick={() => handleLoadSolution(sol)}
-                      className={`px-3 py-1.5 rounded-xl border text-white text-xs font-bold transition-all whitespace-nowrap shadow-md hover:scale-105 cursor-pointer ${
-                        isSafeJumpMode
-                          ? 'border-purple-500/40 bg-gradient-to-r from-purple-600 to-indigo-700 hover:from-purple-500 hover:to-indigo-600 shadow-purple-950/40'
-                          : isPlusMode
-                          ? 'border-emerald-500/40 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 shadow-emerald-900/30'
-                          : 'border-rose-500/40 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 shadow-rose-900/30'
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                        isCurrentlyLoaded
+                          ? 'bg-petrol-600 dark:bg-petrol-500 text-white border-petrol-600 dark:border-petrol-500 shadow-sm'
+                          : 'bg-petrol-50/80 hover:bg-petrol-600 text-petrol-700 hover:text-white border-petrol-200 hover:border-petrol-600 dark:bg-petrol-500/15 dark:hover:bg-petrol-500 dark:text-petrol-300 dark:hover:text-white dark:border-petrol-500/30 dark:hover:border-petrol-500'
                       }`}
                     >
                       {isPureKillSequenceMode ? t.loadKillSeq : t.loadPlan}
                     </button>
                     <button
+                      type="button"
                       onClick={() => {
                         const copySeq = calculateSequenceSpentFrames(sol.actions, character.id);
                         const sequenceStr =
@@ -575,11 +654,11 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                         setCopiedIndex(index);
                         setTimeout(() => setCopiedIndex(null), 1500);
                       }}
-                      className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all shadow-sm cursor-pointer"
+                      className="p-1.5 rounded-lg bg-white hover:bg-stone-100 dark:bg-stone-900 dark:hover:bg-stone-800 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 border border-stone-200 dark:border-stone-700 transition-colors cursor-pointer"
                       title={copiedIndex === index ? t.copied : t.copyPlanTitle}
                     >
                       {copiedIndex === index ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-sage-600 dark:text-sage-400" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
@@ -590,7 +669,7 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
             })
           )}
         </div>
-      </div>
+      </section>
 
       {/* Frame Visualizer Component */}
       <FrameVisualizer

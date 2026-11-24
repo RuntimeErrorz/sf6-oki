@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Bookmark } from 'lucide-react';
+import { Search, Bookmark, X } from 'lucide-react';
 import { CharacterProfile } from '../../types';
 import { getSpecialRulesForCharacter } from '../../data/specialRules';
 import { useLanguage } from '../../context/languageCore';
@@ -51,30 +51,42 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
   const countThrows = character.moves.filter((m) => m.category === 'throw').length;
   const countRapid = character.moves.filter((m) => m.isRapidCancel).length;
 
+  const categoryTabs: Array<{ id: string; label: string; count: number; show: boolean }> = [
+    { id: 'all', label: t.catAll, count: character.moves.length, show: true },
+    { id: 'rapid', label: t.catRapid, count: countRapid, show: countRapid > 0 },
+    { id: 'normal', label: t.catNormal, count: countNormals, show: true },
+    { id: 'command_normal', label: t.catCommand, count: countCommandNormals, show: countCommandNormals > 0 },
+    { id: 'target_combo', label: t.catTc, count: countTargetCombos, show: countTargetCombos > 0 },
+    { id: 'special', label: t.catSpecial, count: countSpecials, show: true },
+    { id: 'super', label: t.catSuper, count: countSupers, show: countSupers > 0 },
+    { id: 'kd', label: t.catKd, count: countKDs, show: true },
+    { id: 'throw', label: t.catThrow, count: countThrows, show: true },
+  ];
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Custom Special Rules Section */}
       {specialRules.length > 0 && (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {specialRules.map((rule) => (
             <div
               key={rule.id}
-              className="glass-panel rounded-2xl p-4 border border-amber-300/80 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-950/20 shadow-md"
+              className="surface-card rounded-xl px-4 py-3 border-l-2 border-l-petrol-600 dark:border-l-petrol-400"
             >
               <div className="flex items-start gap-2.5">
-                <Bookmark className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <Bookmark className="w-4 h-4 text-petrol-600 dark:text-petrol-400 shrink-0 mt-0.5" />
                 <div className="space-y-1 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                    <span className="font-semibold text-xs sm:text-sm text-stone-900 dark:text-stone-100">
                       {rule.ruleTitleZh}
                     </span>
                     {rule.frameBreakdownZh && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-amber-200/80 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40">
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-mono tabular-nums font-medium bg-petrol-50 dark:bg-petrol-500/15 text-petrol-700 dark:text-petrol-300 border border-petrol-200/80 dark:border-petrol-500/30">
                         {rule.frameBreakdownZh}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-amber-800/90 dark:text-amber-200/80 leading-relaxed">
+                  <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
                     {rule.descriptionZh}
                   </p>
                 </div>
@@ -84,122 +96,96 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
         </div>
       )}
 
-      {/* Search and Filter Controls */}
-      <div className="flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
-        <div className="relative w-full lg:w-64 xl:w-72 shrink-0">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            placeholder={t.fdSearchPlaceholder}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl pl-9 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500 transition-all shadow-sm"
-          />
+      {/* Main Frame Data Card */}
+      <section className="surface-card rounded-xl overflow-hidden">
+        {/* Search and Unified Petrol Filter Bar */}
+        <div className="px-4 py-3 border-b border-stone-200 dark:border-stone-800 flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
+          <div className="relative w-full lg:w-64 xl:w-72 shrink-0">
+            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              placeholder={t.fdSearchPlaceholder}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full h-8 bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-700 hover:border-petrol-300 dark:hover:border-petrol-600 rounded-lg pl-8 pr-7 text-xs text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:border-petrol-500 transition-colors"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer"
+                aria-label="Clear search"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-nowrap items-center gap-0.5 bg-stone-100 dark:bg-stone-900 p-0.5 rounded-lg border border-stone-200/80 dark:border-stone-800 text-xs overflow-x-auto max-w-full">
+            {categoryTabs
+              .filter((tab) => tab.show)
+              .map((tab) => {
+                const isActive = selectedCategory === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(tab.id)}
+                    className={`px-2.5 py-1 rounded-md font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
+                      isActive
+                        ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
+                        : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
+                    }`}
+                  >
+                    {tab.label}{' '}
+                    <span className={`font-mono text-[10px] ${isActive ? 'text-petrol-100' : 'text-stone-400 dark:text-stone-500'}`}>
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+          </div>
         </div>
 
-        <div className="flex flex-nowrap items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs overflow-x-auto max-w-full">
-          <button
-            onClick={() => setSelectedCategory('all')}
-            className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'all' ? 'bg-slate-800 text-white shadow' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-          >
-            {t.catAll} ({character.moves.length})
-          </button>
-          {countRapid > 0 && (
-            <button
-              onClick={() => setSelectedCategory('rapid')}
-              className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'rapid' ? 'bg-amber-600 text-white shadow' : 'text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-200'}`}
-            >
-              {t.catRapid} ({countRapid})
-            </button>
-          )}
-          <button
-            onClick={() => setSelectedCategory('normal')}
-            className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'normal' ? 'bg-slate-800 text-white shadow' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-          >
-            {t.catNormal} ({countNormals})
-          </button>
-          {countCommandNormals > 0 && (
-            <button
-              onClick={() => setSelectedCategory('command_normal')}
-              className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'command_normal' ? 'bg-slate-800 text-white shadow' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-            >
-              {t.catCommand} ({countCommandNormals})
-            </button>
-          )}
-          {countTargetCombos > 0 && (
-            <button
-              onClick={() => setSelectedCategory('target_combo')}
-              className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'target_combo' ? 'bg-slate-800 text-white shadow' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-            >
-              {t.catTc} ({countTargetCombos})
-            </button>
-          )}
-          <button
-            onClick={() => setSelectedCategory('special')}
-            className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'special' ? 'bg-slate-800 text-white shadow' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-          >
-            {t.catSpecial} ({countSpecials})
-          </button>
-          {countSupers > 0 && (
-            <button
-              onClick={() => setSelectedCategory('super')}
-              className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'super' ? 'bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-            >
-              {t.catSuper} ({countSupers})
-            </button>
-          )}
-          <button
-            onClick={() => setSelectedCategory('kd')}
-            className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'kd' ? 'bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-          >
-            {t.catKd} ({countKDs})
-          </button>
-          <button
-            onClick={() => setSelectedCategory('throw')}
-            className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedCategory === 'throw' ? 'bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-          >
-            {t.catThrow} ({countThrows})
-          </button>
-        </div>
-      </div>
-
-      {/* Frame Data Table */}
-      <div className="glass-panel rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
+        {/* Clean High-Contrast Frame Data Table */}
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] text-left text-xs">
-            <thead className="bg-slate-100/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-400 tracking-wider font-mono border-b border-slate-200 dark:border-slate-800 text-[11px]">
+          <table className="w-full min-w-[880px] text-left text-xs">
+            <thead className="bg-[#f8f8f6] dark:bg-stone-900/75 text-stone-500 dark:text-stone-400 border-b border-stone-200 dark:border-stone-800 text-[11px]">
               <tr>
-                <th className="py-3 px-4 font-bold min-w-[180px] whitespace-nowrap">{t.colMove}</th>
-                <th className="py-3 px-2 font-bold text-center min-w-[75px] whitespace-nowrap">{t.colStartup}</th>
-                <th className="py-3 px-2 font-bold text-center min-w-[75px] whitespace-nowrap">{t.colActive}</th>
-                <th className="py-3 px-2 font-bold text-center min-w-[85px] whitespace-nowrap">{t.colRecovery}</th>
-                <th className="py-3 px-2 font-bold text-center min-w-[90px] whitespace-nowrap">{t.colWhiffTotal}</th>
-                <th className="py-3 px-2 font-bold text-center min-w-[75px] whitespace-nowrap">{t.colOnBlock}</th>
-                <th className="py-3 px-2 font-bold text-center min-w-[80px] whitespace-nowrap">{t.colOnHit}</th>
-                <th className="py-3 px-2 font-bold text-center min-w-[90px] whitespace-nowrap text-rose-600 dark:text-rose-400">{t.colKdAdv}</th>
-                <th className="py-3 px-4 font-bold min-w-[200px]">{t.colNotes}</th>
+                <th className="py-2.5 px-4 font-semibold min-w-[200px] whitespace-nowrap">{t.colMove}</th>
+                <th className="py-2.5 px-2 font-semibold text-center min-w-[68px] whitespace-nowrap">{t.colStartup}</th>
+                <th className="py-2.5 px-2 font-semibold text-center min-w-[68px] whitespace-nowrap">{t.colActive}</th>
+                <th className="py-2.5 px-2 font-semibold text-center min-w-[80px] whitespace-nowrap">{t.colRecovery}</th>
+                <th className="py-2.5 px-2 font-semibold text-center min-w-[84px] whitespace-nowrap">{t.colWhiffTotal}</th>
+                <th className="py-2.5 px-2 font-semibold text-center min-w-[72px] whitespace-nowrap">{t.colOnBlock}</th>
+                <th className="py-2.5 px-2 font-semibold text-center min-w-[80px] whitespace-nowrap">{t.colOnHit}</th>
+                <th className="py-2.5 px-2 font-semibold text-center min-w-[86px] whitespace-nowrap">{t.colKdAdv}</th>
+                <th className="py-2.5 px-4 font-semibold min-w-[200px]">{t.colNotes}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/80 font-mono">
+            <tbody className="divide-y divide-stone-100 dark:divide-stone-800/70 font-mono tabular-nums">
               {filteredMoves.map((move) => {
                 return (
-                  <tr key={move.id} className="hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition-colors">
-                    {/* Name & Input */}
-                    <td className="py-2.5 px-4 min-w-[180px] whitespace-nowrap">
+                  <tr
+                    key={move.id}
+                    className="hover:bg-petrol-50/35 dark:hover:bg-stone-800/45 transition-colors"
+                  >
+                    {/* Input Capsule + Pure Move Name + Badges */}
+                    <td className="py-2.5 px-4 min-w-[200px] whitespace-nowrap">
                       <div className="flex items-center gap-2 whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-xs border border-slate-300 dark:border-slate-700 whitespace-nowrap shrink-0">
+                        <span className="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-semibold text-[11px] border border-stone-200/90 dark:border-stone-700 whitespace-nowrap shrink-0">
                           {move.input}
                         </span>
-                        <span className="font-sans font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                        <span className="font-sans font-medium text-stone-800 dark:text-stone-200 whitespace-nowrap">
                           {getMoveDisplayName(move, lang)}
                         </span>
                         {move.category === 'target_combo' && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 font-bold font-mono shrink-0">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-petrol-50 dark:bg-petrol-500/15 text-petrol-700 dark:text-petrol-300 border border-petrol-200/80 dark:border-petrol-500/30 font-semibold font-mono shrink-0">
                             TC
                           </span>
                         )}
                         {move.category === 'super' && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-700/60 font-bold font-mono shrink-0">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-carmine-50 dark:bg-carmine-500/15 text-carmine-700 dark:text-carmine-300 border border-carmine-200/80 dark:border-carmine-500/30 font-semibold font-mono shrink-0">
                             {/Critical Art|\(CA\)/i.test(move.name) ? 'CA' : `SA${move.saCost || 1}`}
                           </span>
                         )}
@@ -207,21 +193,21 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
                     </td>
 
                     {/* Startup */}
-                    <td className="py-2.5 px-2 text-center text-sky-600 dark:text-sky-400 font-bold whitespace-nowrap">
+                    <td className="py-2.5 px-2 text-center text-petrol-700 dark:text-petrol-300 font-semibold whitespace-nowrap">
                       {move.startup}f
                     </td>
 
                     {/* Active */}
-                    <td className="py-2.5 px-2 text-center text-rose-600 dark:text-rose-400 font-bold whitespace-nowrap">
+                    <td className="py-2.5 px-2 text-center text-carmine-600 dark:text-carmine-400 font-medium whitespace-nowrap">
                       {move.activeDisplay ? `${move.activeDisplay}f` : move.isNonHitting ? '-' : `${move.active}f`}
                     </td>
 
                     {/* Recovery */}
-                    <td className="py-2.5 px-2 text-center text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                    <td className="py-2.5 px-2 text-center text-stone-600 dark:text-stone-400 whitespace-nowrap">
                       {move.recoveryWhiff ? (
                         <div>
-                          <span className="text-slate-700 dark:text-slate-300 font-medium">{move.recovery}f</span>
-                          <div className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">
+                          <span className="text-stone-700 dark:text-stone-300">{move.recovery}f</span>
+                          <div className="text-[10px] text-ochre-600 dark:text-ochre-400">
                             {t.whiffRecPrefix} {move.recoveryWhiff}f
                           </div>
                         </div>
@@ -231,11 +217,11 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
                     </td>
 
                     {/* Whiff Total */}
-                    <td className="py-2.5 px-2 text-center font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                    <td className="py-2.5 px-2 text-center font-semibold text-stone-900 dark:text-stone-100 whitespace-nowrap">
                       {move.totalHit ? (
                         <div>
                           <span>{move.total}f</span>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">
+                          <div className="text-[10px] text-stone-400 dark:text-stone-500 font-normal">
                             {t.hitTotalPrefix} {move.totalHit}f
                           </div>
                         </div>
@@ -246,14 +232,14 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
 
                     {/* On Block */}
                     <td
-                      className={`py-2.5 px-2 text-center font-bold whitespace-nowrap ${
+                      className={`py-2.5 px-2 text-center whitespace-nowrap ${
                         move.category === 'throw' || move.isNonHitting || move.isNonBlockable
-                          ? 'text-slate-400 dark:text-slate-600'
+                          ? 'text-stone-300 dark:text-stone-700'
                           : move.onBlock > 0
-                          ? 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-sage-600 dark:text-sage-400 font-bold'
                           : move.onBlock === 0
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-slate-600 dark:text-slate-400'
+                          ? 'text-stone-900 dark:text-stone-100 font-semibold'
+                          : 'text-stone-500 dark:text-stone-400'
                       }`}
                     >
                       {move.category === 'throw' || move.isNonHitting || move.isNonBlockable
@@ -263,14 +249,14 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
 
                     {/* On Hit */}
                     <td
-                      className={`py-2.5 px-2 text-center font-bold whitespace-nowrap ${
+                      className={`py-2.5 px-2 text-center whitespace-nowrap ${
                         move.isNonHitting
-                          ? 'text-slate-400 dark:text-slate-600'
+                          ? 'text-stone-300 dark:text-stone-700'
                           : move.isKnockdown || move.isCrumple
-                          ? 'text-amber-600 dark:text-amber-400'
+                          ? 'text-carmine-600 dark:text-carmine-400 font-semibold'
                           : move.onHit < 0
-                          ? 'text-slate-600 dark:text-slate-400'
-                          : 'text-rose-600 dark:text-rose-400'
+                          ? 'text-stone-500 dark:text-stone-400'
+                          : 'text-petrol-700 dark:text-petrol-300 font-medium'
                       }`}
                     >
                       {move.isNonHitting
@@ -283,7 +269,13 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
                     </td>
 
                     {/* KD Adv */}
-                    <td className="py-2.5 px-2 text-center font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+                    <td
+                      className={`py-2.5 px-2 text-center whitespace-nowrap ${
+                        move.kdAdvantage || move.kdAdvantagePC
+                          ? 'text-ochre-700 dark:text-ochre-300 font-semibold'
+                          : 'text-stone-300 dark:text-stone-700'
+                      }`}
+                    >
                       {move.kdAdvantage
                         ? `+${move.kdAdvantage}f`
                         : move.kdAdvantagePC
@@ -292,27 +284,25 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
                     </td>
 
                     {/* Properties & Notes */}
-                    <td className="py-2.5 px-4 font-sans text-[11px] text-slate-600 dark:text-slate-400">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <td className="py-2.5 px-4 font-sans text-[11px] text-stone-500 dark:text-stone-400">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         {move.isRapidCancel && move.rapidCancelFrames && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-600/60 text-[10px] font-mono font-bold">
-                            <span>
-                              {t.rapidBadgePrefix}{' '}
-                              {move.rapidCancelFramesByTarget
-                                ? Object.entries(move.rapidCancelFramesByTarget)
-                                    .map(([k, v]) => `${k}:${v}f`)
-                                    .join('/')
-                                : `${move.rapidCancelFrames}f`}
-                              {move.rapidCancelTargets ? ` → ${move.rapidCancelTargets.join('/')}` : ''}
-                              {move.chainedTotal && move.chainedStartup
-                                ? ` ${t.rapidChainDetail(move.chainedStartup, move.chainedTotal)}`
-                                : ''}
-                            </span>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-ochre-50 dark:bg-ochre-900/35 text-ochre-800 dark:text-ochre-200 border border-dashed border-ochre-300 dark:border-ochre-600/60 text-[10px] font-mono font-medium">
+                            {t.rapidBadgePrefix}{' '}
+                            {move.rapidCancelFramesByTarget
+                              ? Object.entries(move.rapidCancelFramesByTarget)
+                                  .map(([k, v]) => `${k}:${v}f`)
+                                  .join('/')
+                              : `${move.rapidCancelFrames}f`}
+                            {move.rapidCancelTargets ? ` → ${move.rapidCancelTargets.join('/')}` : ''}
+                            {move.chainedTotal && move.chainedStartup
+                              ? ` ${t.rapidChainDetail(move.chainedStartup, move.chainedTotal)}`
+                              : ''}
                           </span>
                         )}
                         {move.recoveryWhiff && move.recoveryWhiff > move.recovery && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-[10px] font-mono font-bold">
-                            <span>{t.whiffPenaltyBadge(move.recoveryWhiff - move.recovery)}</span>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700 text-[10px] font-mono font-medium">
+                            {t.whiffPenaltyBadge(move.recoveryWhiff - move.recovery)}
                           </span>
                         )}
                         <span>{buildLocalizedMoveNotes(move, lang)}</span>
@@ -324,7 +314,7 @@ export const FrameDataExplorer: React.FC<FrameDataExplorerProps> = ({ character 
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   );
 };
