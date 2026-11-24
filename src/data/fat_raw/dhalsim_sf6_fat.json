@@ -241,7 +241,8 @@
           "The brief extended leg hurtbox on frame 15 of start-up (2F before active) is strike invincible (cannot counter-poke projectiles)",
           "The foot hurtbox is air strike invincible on frames 16-23",
           "Puts airborne opponents into a limited juggle state",
-          "Has natural juggle potential without Drive Rush (Juggle Limit: 1)"
+          "Has natural juggle potential without Drive Rush (Juggle Limit: 1)",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -1004,7 +1005,8 @@
           "Cannot hit cross-up (behind Dhalsim)",
           "Puts airborne opponents into a limited juggle state on Counter Hit and Punish Counter",
           "Has natural juggle potential without Drive Rush (Juggle Limit: 2)",
-          "Incurs 20% damage scaling penalty if used as the first hit of a combo"
+          "Incurs 20% damage scaling penalty if used as the first hit of a combo",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1047,7 +1049,8 @@
           "su"
         ],
         "extraInfo": [
-          "Mostly a combo / buffer tool that's fully cancelable with decent range"
+          "Mostly a combo / buffer tool that's fully cancelable with decent range",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "DB",
@@ -1131,7 +1134,8 @@
           "su"
         ],
         "extraInfo": [
-          "Primary combo tool that can also be a decent oki option"
+          "Primary combo tool that can also be a decent oki option",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1619,7 +1623,7 @@
           "After reappearing, there are 24 recovery frames (31 if teleporting backward)",
           "Values in parenthesis refer to teleporting backward",
           "Forward teleport with Kick stays in front, Punch goes behind the opponent (if opponent is not cornered)",
-          "Backward teleport is identical regardless of whether PPP or KKK is input",
+          "Backward teleport travels 1.5 units regardless of whether PPP or KKK is input (except when limited by the corner or edge of the screen)",
           "Modern Controls: Forward teleport always appears behind the opponent (cannot perform the f+KKK version)"
         ],
         "moveType": "special",
@@ -1695,7 +1699,8 @@
           "MP (Classic) / M (Modern): 0.044 speed",
           "HP (Classic) / H (Modern): 0.06 speed",
           "Hold down the button to get the improved version (releasing the button before frame 27 results in a regular fireball with 9F start-up after release)",
-          "Extended head hurtbox on frames 15-39 is Projectile invincible"
+          "Extended head hurtbox on frames 15-39 is Projectile invincible",
+          "Can be performed while OD Yoga Arch is on the screen (otherwise cannot be used while another Yoga Fire or Yoga Arch is active)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -1743,7 +1748,8 @@
           "LP (Classic) / L (Modern): 0.033 speed",
           "MP (Classic) / M (Modern): 0.044 speed",
           "HP (Classic) / H (Modern): 0.06 speed",
-          "Extended head hurtbox on frames 43-73 is Projectile invincible"
+          "Extended head hurtbox on frames 43-73 is Projectile invincible",
+          "Can be performed while OD Yoga Arch is on the screen (otherwise cannot be used while another Yoga Fire or Yoga Arch is active)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -1790,7 +1796,8 @@
           "LPMP (Classic) / LM (Modern): 0.033 speed",
           "LPHP (Classic) / LH (Modern): 0.044 speed",
           "MPHP (Classic) / MH (Modern): 0.06 speed",
-          "Extended head hurtbox on frames 13-41 is Projectile invincible"
+          "Extended head hurtbox on frames 13-41 is Projectile invincible",
+          "Cannot be performed while another Yoga Fire or Yoga Arch is active on-screen (but can be followed up immediately with a meterless Yoga Arch)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -1840,7 +1847,8 @@
           "HK (Classic) / hold Forward (Modern): 0.07 speed",
           "Upon hitting the floor, the projectile leaves a stationary hitbox on the ground for 10 frames",
           "Frame advantage listed refers to point blank upward hit",
-          "Puts airborne opponents into a free juggle state and does not increase the current juggle state"
+          "Puts airborne opponents into a free juggle state and does not increase the current juggle state",
+          "Can be performed while OD Yoga Fire is on the screen (otherwise cannot be used while another Yoga Fire or Yoga Arch is active)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -1896,7 +1904,8 @@
           "Projectile Speed on the bounces: 0.02",
           "Upon hitting the floor after the second bounce, the projectile leaves a stationary hitbox on the ground for 10 frames",
           "Frame advantage refers to point blank upward hit, and varies significantly depending on range (canceling into 236KK can create enough pushback for much better frame advantage)",
-          "Puts airborne opponents into a free juggle state and does not increase the current juggle state"
+          "Puts airborne opponents into a free juggle state and does not increase the current juggle state",
+          "Cannot be performed while another Yoga Fire or Yoga Arch is active on-screen (but can be followed up immediately with a meterless Yoga Fire)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2378,10 +2387,10 @@
           "Projectile is active until it reaches the floor",
           "If the projectile lands on the floor it creates a stationary projectile hitbox that lasts for 10 frames",
           "Frame advantage listed refers to the closest range minimum height verison (this move can be performed on the 2nd airborne jumping frame at the earliest)",
-          "Dhalsim can still perform his airborne normals, teleport, and float after the OD Yoga Comet, if he hasn't already done one previously during this jump (this allows for extended combos and pressure as Dhalsim lands)",
+          "After 44F aerial recovery, Dhalsim can perform another airborne normal / Teleport / Float / Yoga Comet for extended combos and pressure",
+          "Dhalsim can only perform one aerial Float or Teleport per jump, and can only use a follow-up Yoga Comet if the first one has dissipated (by making contact with the opponent or going off-screen)",
           "At minimum height, Dhalsim can teleport afterwards but is too low to go into Divekick or Float",
-          "Can perform another OD Yoga Comet mid-air if the first has dissipated (like going off-screen)",
-          "Can be performed from any jump",
+          "Can be performed from any jump direction",
           "Incurs 20% damage scaling when used as the first hit of a combo"
         ],
         "moveType": "special",
@@ -2393,7 +2402,7 @@
         "moveName": "Yoga Inferno",
         "plnCmd": "qcf,qcf+P",
         "numCmd": "236236P",
-        "ezCmd": "SP+H or f+SP+H / qcf,qcf+L",
+        "ezCmd": "SP+H or f+SP+H / qcf,qcf+L > b/n/f",
         "cmnName": "Super Art Level 1",
         "startup": 10,
         "active": "104(84)",
@@ -2440,7 +2449,7 @@
         "moveName": "Yoga Sunburst",
         "plnCmd": "qcb,qcb+K",
         "numCmd": "214214K",
-        "ezCmd": "b+SP+H / qcb,qcb+M (no MP version)",
+        "ezCmd": "b+SP+H / qcb,qcb+M > b/n/f",
         "cmnName": "Super Art Level 2",
         "startup": 7,
         "active": "~(142)+20",
@@ -2469,7 +2478,8 @@
           "Fully invincible on frames 1-9",
           "5-hit Super projectile hitbox",
           "Armor Break",
-          "Projectile speed and trajectory varies depending on button strength (LK (Classic) / L (Modern) having the shortest horizontal range and HK (Classic) / H (Modern) having the furthest)",
+          "Projectile speed and trajectory varies depending on button strength (LK having the shortest horizontal range and HK having the furthest)",
+          "In Modern, hold back for shortest distance / neutral for medium distance / forward for furthest distance",
           "LK (Classic) / L (Modern): 0.014 speed",
           "MK (Classic) / M (Modern): 0.021 speed",
           "HK (Classic) / H (Modern): 0.04 speed",
@@ -2487,7 +2497,7 @@
         "moveName": "Yoga Sunburst (hold)",
         "plnCmd": "qcb,qcb+K (hold)",
         "numCmd": "214214K (hold)",
-        "ezCmd": "b+SP+H / qcb,qcb+M (hold) (no MP version)",
+        "ezCmd": "b+SP+H / qcb,qcb+M (hold) > b/n/f",
         "cmnName": "Super Art Level 2 (hold)",
         "startup": "23(71)",
         "recovery": 58,
@@ -2515,7 +2525,7 @@
           "7-9 hit Super projectile hitbox (7 hits of partial charge, 9 hits of full charge)",
           "Armor Break",
           "Projectile speed and trajectory varies depending on button strength (LK (Classic) / L (Modern) having the shortest horizontal range and HK (Classic) / H (Modern) having the furthest)",
-          "In Modern, hold back for shortest distance and forward for furthest distance",
+          "In Modern, hold back for shortest distance / neutral for medium distance / forward for furthest distance",
           "LK (Classic) / L (Modern): 0.014 speed",
           "MK (Classic) / M (Modern): 0.021 speed",
           "HK (Classic) / H (Modern): 0.04 speed",

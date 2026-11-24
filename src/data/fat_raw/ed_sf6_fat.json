@@ -87,7 +87,8 @@
           "tc"
         ],
         "extraInfo": [
-          "Combo tool mostly with a Target Combo follow-up (HP) that's a staple in a lot of Ed's combos"
+          "Combo tool mostly with a Target Combo follow-up (HP) that's a staple in a lot of Ed's combos",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -135,7 +136,8 @@
           "Combos into crouch MK on Punish Counter even from max range",
           "HP can be held to initiate the Psycho Knuckle or release it early for a normal Stand HP instead",
           "Goes into two different levels of Psycho Knuckle (30F hold for level 1 | 60F hold for level 2)",
-          "The start-up when the HP button is released ranges from 4-8F depending on how late/early it is released"
+          "The start-up when the HP button is released ranges from 4-8F depending on how late/early it is released",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -175,7 +177,7 @@
           "tc"
         ],
         "extraInfo": [
-          "One!",
+          "\"One!\"",
           "Fantastic range for a light normal that also has a hit confirmable Target Combo extension makes this a solid poke tool in close/mid range",
           "Ed extends his hurtboxes forward A LOT for 3F before active frames begin, making this button very susceptible to counterpokes",
           "Hurtbox extensions on frames 3-5 are projectile invincible",
@@ -272,7 +274,8 @@
         "extraInfo": [
           "Whiffs on crouch",
           "Close range combo / frametrap tool as well as an optional anti-air",
-          "Recovers very fast for a Heavy normal"
+          "Recovers very fast for a Heavy normal",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -358,7 +361,8 @@
         "extraInfo": [
           "Hits low (functions like other characters' crouch MK)",
           "A little bit stubby compared to most crouch MK",
-          "Incurs a 20% damage scaling penalty if used as the first hit of a combo"
+          "Incurs a 20% damage scaling penalty if used as the first hit of a combo",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -486,7 +490,8 @@
           "Great range and fully cancelable combo / poke tool as well as being a situational anti-air",
           "Whiffs on crouchers from further away",
           "+3F extra recovery frame (19F) on whiff",
-          "Extends a wide hurtbox on whiff until the end of recovery"
+          "Extends a wide hurtbox on whiff until the end of recovery",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -911,7 +916,7 @@
         "atkLvl": "H",
         "followUp": true,
         "extraInfo": [
-          "One, Two!",
+          "\"One, Two!\"",
           "+3 on Hit and safe on block (-3) makes this a great poke / bully tool especially against opponents in Burnout",
           "Third hit (LK) is hit confirmable after seeing if the first hits were blocked or not"
         ],
@@ -953,7 +958,7 @@
         "atkLvl": "H",
         "followUp": true,
         "extraInfo": [
-          "One, Two, Three!",
+          "\"One, Two, Three!\"",
           "Leaves Ed up close on hit with +1 frame advantage for pressure",
           "Being hit confirmable makes this a great poke / bully tool"
         ],
@@ -1185,8 +1190,8 @@
         "active": 3,
         "recovery": 23,
         "total": 30,
-        "onHit": "KD +24",
-        "onPC": "HKD +24",
+        "onHit": "KD +17",
+        "onPC": "HKD +17",
         "dmg": "1200(2040)",
         "dmgScaling": "20% Immediate",
         "range": 0.8,
@@ -1196,7 +1201,8 @@
         "OppSoH": 1400,
         "atkLvl": "T",
         "extraInfo": [
-          "Throw Loop (only when cornered): Dash up for pseudo strike/throw mix (can Drive Rush to get a real strike/throw mix)",
+          "Back Throw oki: basic meaties like f+HP or MK Flicker, and can Drive Rush with crouch MK / stand MP / stand HP for pressure or with stand LK for an auto-timed tick throw",
+          "Drive Rush oki does not give a true strike/throw mixup, and Ed cannot block reversals with 7F startup or faster even when whiffing stand LP (this whiff also leaves Ed point blank at -7 if the opponent does nothing)",
           "Punish Counter gives +70% (2040) damage, Hard Knockdown (denies back-roll option on wake-up), depletes 1 bar of Drive gauge from the opponent, and builds twice as much Super gauge for the attacker",
           "Throw Escape builds 0.5 Drive bars for the defender (randomly assigned if throws are input simultaneously)"
         ],
@@ -1582,9 +1588,9 @@
         "extraInfo": [
           "2-hit OD Projectile hitbox",
           "Projectile speed varies depending on button strength",
-          "LP (Classic) / L (Modern): 0.05 speed",
+          "LP (Classic) / L (Modern): 0.04 speed",
           "MP (Classic) / M (Modern): 0.1 speed",
-          "HP (Classic) / H (Modern): 0.15 speed",
+          "HP (Classic) / H (Modern): 0.175 speed",
           "Gains +4 extra KD (+50 KD) if used point-blank after an OD Psycho Spark hit"
         ],
         "moveType": "special",
@@ -1635,7 +1641,7 @@
           "The cancel into SA3 must be delayed a little bit in order to juggle properly",
           "Has -5F less recovery frames (23F) on hit and block",
           "Incurs 30% damage scaling penalty if used as the first hit of a combo",
-          "Incurs 20% damage scaling penalty if used in the middle of a combo"
+          "Counts as 2 hits of damage scaling when used during a combo"
         ],
         "moveType": "special",
         "moveMotion": "DP",
@@ -1763,7 +1769,7 @@
         "OppSoB": "374 (187x2)",
         "atkLvl": "H",
         "extraInfo": [
-          "Fully invincible on frames 1-16 (gains extended invincibility on HIT for the follow-up swing)",
+          "Fully invincible on frames 1-16 (gains extended invincibility on HIT for the follow-up swing",
           "Cannot hit cross-up (behind Ed)",
           "Has +5F extra recovery frames (41F) on hit or block",
           "Framedata listed refers to the version that plays out on whiff (performs an extra attack on hit or block)",
@@ -1790,6 +1796,7 @@
         "onPP": -16,
         "dmg": "800 (200x2*400)",
         "chp": "200 (50x2*100)",
+        "dmgScaling": "30% Start",
         "hcWinSpCa": "30 su",
         "hitstun": "36 total",
         "blockstun": "28 total",
@@ -1812,7 +1819,8 @@
         "extraInfo": [
           "3 hits",
           "Carries over Counter-Hit / Punish Counter bonus frame advantage to all hits",
-          "Puts airborne opponents into a limited juggle state on hit"
+          "Puts airborne opponents into a limited juggle state on hit",
+          "Incurs 30% damage scaling penalty if used as the first hit of a combo"
         ],
         "moveType": "special",
         "moveMotion": "QCB",
@@ -1924,7 +1932,7 @@
         "onPP": -21,
         "dmg": "1400 (150x8*200)",
         "chp": "259 (37x7)",
-        "dmgScaling": "Combo (2 hits)",
+        "dmgScaling": "30% Start / Combo (2 hits)",
         "hcWinSpCa": "61~85 su",
         "blockstun": "48 total",
         "hitstop": "7x2*10*15",
@@ -1946,9 +1954,11 @@
         ],
         "extraInfo": [
           "9 hits (7 hits on block/whiff)",
-          "Puts the opponent into a limited juggle state on the final 9th hit (the first 8 hits keep the opponent grounded and maintain the current juggle state on airborne opponents)",
+          "Puts the opponent into a limited juggle state on the final 9th hit (the first 8 hits keep the opponent grounded and maintain the current juggle state on airborne opponents",
           "Can be canceled into SA2/SA3 on the last 2 hits (Ed gets different SA2 combo routes depending on which hit is canceled from)",
-          "All 4-frame normals can punish this move on block, and can interrupt its startup when canceled from Ed's light normals"
+          "All 4-frame normals can punish this move on block, and can interrupt its startup when canceled from Ed's light normals",
+          "Incurs 30% damage scaling penalty if used as the first hit of a combo",
+          "Counts as 2 hits of damage scaling when used during a combo"
         ],
         "moveType": "special",
         "moveMotion": "QCB",
@@ -2049,14 +2059,15 @@
           "2-hit Projectile hitbox",
           "Can pierce through 1-hit projectile and grab the opponent (trades with 2-hit projectiles)",
           "Pulls the opponent into a limited juggle state on hit (Juggle Start is higher (JS3) on airborne opponents)",
-          "Pulls the opponent towards Ed on block (+4 on block for pressure)",
+          "Pulls the opponent a short distance towards Ed on block (+4 on block for pressure)",
           "The charge animation is cancelable into the Kill Rush command dash (Forward or Back) on frames 16-115",
           "Can be held up to 115 frames at which point the follow-up Flicker automatically executes (120F total start-up)",
           "Good oki tool since it allows Ed to continue pressure while also piercing through Supers that are not fully invincible",
           "Recovery frames listed refers to the version that plays out on whiff (Ed only performs the follow-up pull on hit and block)",
           "Extends a forward hurtbox for the entire move duration (this hurtbox is projectile invincible until the active frames)",
           "Parry reduces the distance that Flicker pulls the opponent in, alleviating some of the pressure / mixups that Ed would otherwise get on block",
-          "Perfect Parry causes a screen freeze unlike most projectiles, and prevents the opponent from being pulled in"
+          "Perfect Parry causes a screen freeze unlike most projectiles, and prevents the opponent from being pulled in",
+          "Incurs 20% damage scaling penatly if used as the first hit of a combo (also incurs 15% damage scaling penalty when used during a combo)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2160,14 +2171,15 @@
           "2-hit Projectile hitbox",
           "Can pierce through 1-hit projectile and grab the opponent (trades with 2-hit projectiles)",
           "Pulls the opponent into a limited juggle state on hit (Juggle Start is higher (JS3) on airborne opponents)",
-          "Pulls the opponent towards Ed on block (+4 on block for pressure)",
+          "Pulls the opponent a short distance towards Ed on block (+4 on block for pressure)",
           "The charge animation is cancelable into the Kill Rush command dash (Forward or Back) on frames 16-115",
           "Can be held up to 115 frames at which point the follow-up Flicker automatically executes (120F total start-up)",
           "Good oki tool since it allows Ed to continue pressure while also piercing through Supers that are not fully invincible",
           "Recovery frames listed refers to the version that plays out on whiff (Ed only performs the follow-up pull on hit and block)",
           "Extends a forward hurtbox for the entire move duration (this hurtbox is projectile invincible until the active frames)",
           "Parry reduces the distance that Flicker pulls the opponent in, alleviating some of the pressure / mixups that Ed would otherwise get on block",
-          "Perfect Parry causes a screen freeze unlike most projectiles, and prevents the opponent from being pulled in"
+          "Perfect Parry causes a screen freeze unlike most projectiles, and prevents the opponent from being pulled in",
+          "Incurs 20% damage scaling penatly if used as the first hit of a combo (also incurs 15% damage scaling penalty when used during a combo)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2257,7 +2269,8 @@
           "Can be held up to 115 frames at which point the follow-up Flicker automatically executes (120F total start-up)",
           "Recovery frames listed refers to the version that plays out on whiff (Ed only performs the follow-up pull on hit)",
           "Knockdown Advantage varies greatly depending on how high it connects to the opponent (the higher it hits the higher the KDA is)",
-          "Extends a forward hurtbox for the entire move duration (this hurtbox is projectile invincible until the active frames)"
+          "Extends a forward hurtbox for the entire move duration (this hurtbox is projectile invincible until the active frames)",
+          "Incurs 20% damage scaling penatly if used as the first hit of a combo (also incurs 15% damage scaling penalty when used during a combo)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2312,7 +2325,9 @@
           "Good oki tool since it allows Ed to continue pressure while also piercing through Supers that are not fully invincible",
           "Recovery frames listed refers to the version that plays out on whiff (Ed only performs the follow-up pull on hit and block)",
           "Parry reduces the distance that Flicker pulls the opponent in, alleviating some of the pressure / mixups that Ed would otherwise get on block",
-          "Perfect Parry causes a screen freeze unlike most projectiles, and prevents the opponent from being pulled in"
+          "Perfect Parry causes a screen freeze unlike most projectiles, and prevents the opponent from being pulled in",
+          "Incurs 20% damage scaling penalty if used as the first hit of a combo",
+          "Counts as 2 hits of damage scaling when used during a combo"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2384,7 +2399,9 @@
         "extraInfo": [
           "f+P must be input early (frames 1-11 of Kill Rush dash)",
           "Cannot hit cross-up (behind Ed)",
-          "Launches the opponent into a limited juggle state on hit"
+          "Launches the opponent into a limited juggle state on hit",
+          "Incurs 20% damage scaling penalty if used as the first hit of a combo",
+          "Counts as 2 hits of damage scaling when used during a combo"
         ],
         "moveType": "special",
         "moveMotion": "F",
@@ -2432,7 +2449,9 @@
         "extraInfo": [
           "f+P must be input late (frames 13-24 of Kill Rush dash)",
           "Cannot hit cross-up (behind Ed)",
-          "Launches the opponent into a limited juggle state on hit (sometimes results in better juggle opportunities than Kill Switch Break)"
+          "Launches the opponent into a limited juggle state on hit (sometimes results in better juggle opportunities than Kill Switch Break)",
+          "Doesn't have any additional damage scaling when used during a combo like the faster Kill Switch Break follow-up",
+          "Incurs 20% damage scaling penalty if used as the first hit of a combo"
         ],
         "moveType": "special",
         "moveMotion": "F",
@@ -2507,7 +2526,7 @@
         "moveName": "Psycho Cannon",
         "plnCmd": "qcb,qcb+P",
         "numCmd": "214214P",
-        "ezCmd": "b+SP+H / qcb,qcb+M",
+        "ezCmd": "b+SP+H / qcb,qcb+M > b/n/f",
         "cmnName": "Super Art Level 2",
         "startup": 8,
         "recovery": 27,
@@ -2585,7 +2604,7 @@
           "Depletes 1.5 Drive Bars on hit for the opponent",
           "Super cinematic time regenerates ~2.2 Drive Bars for Ed",
           "Can trade on active frames 15-19 (runs out of invincibility) dealing only 500 damage since it doesn't transition into the cinematic version",
-          "Incurs 30% damage scaling when canceled into from qcf+LK/MK Flickers"
+          "Incurs 10% damage scaling when canceled into from specials (20% when canceled from LP Psycho Uppercut / 30% when canceled into from LK/MK Flickers)"
         ],
         "moveType": "super",
         "moveMotion": "DQCF",
@@ -2626,7 +2645,8 @@
           "Critical Art does +500 extra damage over regular version",
           "Depletes 2 Drive Bars on hit for the opponent",
           "Super cinematic time regenerates ~2.2 Drive Bars for Ed",
-          "Can trade on active frames 15-19 (runs out of invincibility) dealing only 500 damage since it doesn't transition into the cinematic version"
+          "Can trade on active frames 15-19 (runs out of invincibility) dealing only 500 damage since it doesn't transition into the cinematic version",
+          "Incurs 10% damage scaling when canceled into from specials (20% when canceled from LP Psycho Uppercut / 30% when canceled into from LK/MK Flickers)"
         ],
         "moveType": "super",
         "moveMotion": "DQCF",

@@ -83,8 +83,9 @@
           "su"
         ],
         "extraInfo": [
-          "Main frametrap and excellent poke due to the forward travel during startup",
-          "+4F extra recovery frames (17F) on whiff"
+          "Core combo / pressure tool as well as an excellent poke / bully tool due to the forward travel during startup",
+          "+4F extra recovery frames (17F) on whiff",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -138,7 +139,8 @@
           "Decent poke on the last 4 active frames",
           "The brief extended hurtbox on frame 10 is strike invincible (cannot counter-poke projectiles)",
           "Can cancel all active frames into Hundred Hand Slap if the Sumo Spirit buff is active",
-          "Honda's strongest meterless route into Taiho Cannon Lift (very important combo tool)"
+          "Honda's strongest meterless route into Taiho Cannon Lift (very important combo tool)",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -234,8 +236,8 @@
         "onHit": -1,
         "onPC": 3,
         "onBlock": "-5(-9)",
-        "DRoH": "17(15)",
-        "DRoB": "10(11)",
+        "DRoH": "17*15",
+        "DRoB": "10*11",
         "onPP": "-27(-24)",
         "dmg": "800 (400*400)",
         "hcWinSpCa": "18(21*) 1st / 34 total",
@@ -262,13 +264,15 @@
         "extraInfo": [
           "Forces stand on hit",
           "Both hits are fully cancelable",
-          "Values in parentheses refer to second hit only",
-          "Whiffs on crouch from further away (crouch hitbox only hits up close)",
           "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits",
+          "Values in parentheses refer to second hit only",
           "First hits put airborne opponents into a free juggle state",
           "Second hit puts airborne opponents into a limited juggle state",
-          "Second hit can be used as an anti-air (not the best though)",
-          "Can frame trap into Teppo Double Slap on block when canceled on the 1st hit"
+          "Second hit can be used as a situational anti-air (not the best though)",
+          "Second hit whiffs on crouch from further away (crouch hitbox only hits up close) resulting in -9 on block (usually -5 on block if the second hit is blocked standing)",
+          "Can frame trap into Teppo Double Slap on block when canceled on the 1st hit",
+          "First hit combos naturally into Drive Impact when canceled (great option to force Burnout)",
+          "Second hit combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a Perfect Parry or after confirming the Counter-hit)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -356,7 +360,8 @@
         ],
         "extraInfo": [
           "Great buffer and poke tool with very strong hitbox priority",
-          "Topmost hurtboxes on frames 1-11 are vulnerable only to airborne attacks (this is to discourage its use as an anti-air)"
+          "Topmost hurtboxes on frames 1-11 are vulnerable only to airborne attacks (this is to discourage its use as an anti-air)",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -457,7 +462,7 @@
         "recovery": 17,
         "total": 28,
         "onHit": 6,
-        "onPC": 9,
+        "onPC": 10,
         "onBlock": -2,
         "onPP": -18,
         "dmg": 500,
@@ -1641,7 +1646,7 @@
         "extraInfo": [
           "Takes 40 frames to charge (holds charge for 10F after leaving charge)",
           "Invincible to airborne strikes on frames 6-16",
-          "Airborne on frames 18-40 on whiff (Forced Knockdown state)",
+          "Airborne on frames 18-40 on whiff (Forced Knockdown state",
           "Travels full screen",
           "Deals less damage (1300) after the first 4 active frames (after Honda goes airborne)",
           "Only the first 4 active frames (while Honda is still grounded) can cancel into Super",
@@ -2025,7 +2030,10 @@
         "recovery": "44 total",
         "total": 44,
         "extraInfo": [
-          "Can cancel into Teppo Double Slap on frame 13 or Taiho Cannon Lift on frame 14 (until the end of recovery)"
+          "Can cancel into Teppo Double Slap on frame 13 or Taiho Cannon Lift on frame 14 (until the end of recovery)",
+          "Movement Speed: 0.052 / frame",
+          "Total distance traveled: 2.22",
+          "0.63 is the minimun distance traveled (13 frames) before canceling into Teppo Double Slap follow-up"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2070,6 +2078,7 @@
           "su3"
         ],
         "extraInfo": [
+          "Can sometimes be favorable to not do the last follow-up slap after this, since this ender gives better KDA (Knockdown Advantage) for better oki and safe jump setups as well",
           "Puts the opponent into a limited juggle state on hit",
           "High pushback on block, keeping Honda outside throw range when spaced out",
           "Very disjointed hitbox on the slaps, making it a useful approach tool"
@@ -2110,7 +2119,8 @@
         "OppSoB": 250,
         "atkLvl": "H",
         "extraInfo": [
-          "Not cancelable into Level 3 Super"
+          "This last follow-up deals more damage overall but has worse oki options than the prior Double Slap ender",
+          "Not cancelable into Level 3 Super like the prior Double Slap ender"
         ],
         "moveType": "special",
         "moveMotion": "N",
@@ -2174,7 +2184,10 @@
         "DGain": -20000,
         "extraInfo": [
           "Can cancel into the Slap follow-ups (P) from frames 13-27",
-          "Can cancel into the Lift follow-up (d+P) 2F earlier on frames 11-27"
+          "Can cancel into the Lift follow-up (d+P) 2F earlier on frames 11-27",
+          "Movement Speed: 0.067 / frame",
+          "Total distance traveled: 2.17",
+          "0.79 is the minimun distance traveled (13 frames) before canceling into Teppo Double Slap follow-up"
         ],
         "moveType": "special",
         "moveMotion": "QCF",

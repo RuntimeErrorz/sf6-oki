@@ -86,7 +86,8 @@
         ],
         "extraInfo": [
           "Main combo starter",
-          "Has a b+HP Target Combo follow-up"
+          "Has a b+HP Target Combo follow-up",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -133,7 +134,8 @@
           "Decent whiff punish tool with its Punish Counter stagger effect (+14 on Punish Counter)",
           "Situational anti-air on the later 2 active frames",
           "There is a brief extended hurtbox on frame 6 of start-up (1F before active) that is strike invincible (cannot counter-poke projectiles)",
-          "Incurs 20% damage scaling penalty if used as the first hit of a combo"
+          "Incurs 20% damage scaling penalty if used as the first hit of a combo",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -224,10 +226,10 @@
         "plnCmd": "HK",
         "numCmd": "5HK",
         "ezCmd": "H",
-        "startup": 13,
+        "startup": 12,
         "active": 3,
         "recovery": 21,
-        "total": 36,
+        "total": 35,
         "onHit": 4,
         "onPC": 8,
         "onBlock": -4,
@@ -834,7 +836,8 @@
           "su"
         ],
         "extraInfo": [
-          "Combo / buffer tool"
+          "Combo / buffer tool",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -957,8 +960,9 @@
         "atkLvl": "H",
         "extraInfo": [
           "Throw invincible and crushes lows on frames 4-28",
+          "Very long range poke tool that beats both lows and throws and is pretty safe on block if spaced out properly (some very fast Supers with good range can punish it spaced out)",
           "Knocks down (+29 KD) grounded opponents on Counter-Hit",
-          "Causes a crumple state against grounded opponents on Punish Counter",
+          "Causes a crumple state against grounded opponents on Punish Counter (opponent is in an airborne state for +9 frames before being knocked down)",
           "Puts airborne opponents into a limited juggle state on Counter-Hit / Punish Counter",
           "The brief extended leg hurtbox on frame 16 of start-up (1F before active) is strike invincible (cannot counter-poke projectiles)"
         ],
@@ -1136,7 +1140,7 @@
         "recovery": 21,
         "total": 42,
         "onHit": 1,
-        "onPC": "KD +47",
+        "onPC": "KD +46",
         "onBlock": -5,
         "onPP": -22,
         "fullDmg": "1140 (500*640)",
@@ -1157,7 +1161,7 @@
           "Second hit (f+MP) is an Overhead",
           "Second hit (f+MP) spikes down airborne opponents",
           "5F gap on block (can trade with 5F normals trying to punish the crouch MK on block",
-          "Counter-hit / Punish Counter puts the opponent into a limited juggle OTG bounce state)",
+          "Counter-hit / Punish Counter puts the opponent into a limited juggle OTG state (can be followed up with LK / MK / OD Flash Kick juggles, with LK being by far the most consistent due to range)",
           "Second hit maintains the Counter-hit / Punish Counter state from the initial crouch MK"
         ],
         "moveType": "normal",
@@ -1696,7 +1700,7 @@
         "chp": "250 (125*125)",
         "dmgScaling": "20% Start",
         "hcWinSpCa": 11,
-        "blockstun": "32 total",
+        "blockstun": "15*21 (32 total)",
         "hitstop": "5*6",
         "jugLimit": "7*8",
         "jugIncr": "1*2",
@@ -1770,7 +1774,8 @@
           "Cannot hit cross-up (behind Guile)",
           "Inputting the up + kick within 3 frames of each other results in a Flash Kick which gets +200 damage (20% extra)",
           "Deals 200 less damage (800 normal | 1000 perfect) on active frames 3-6",
-          "Incurs a 30% damage scaling penalty if used as the first hit of a combo (like in high hitting anti-air scenarios)"
+          "Incurs a 30% damage scaling penalty if used as the first hit of a combo (like in high hitting anti-air scenarios)",
+          "2nd active frame extends a wide combo-only hitbox (makes it more consistent than MK/OD versions in specific combo routes, like crouch MK > f+MP OTG bounce)"
         ],
         "moveType": "special",
         "moveMotion": "U",
@@ -2026,8 +2031,8 @@
         "onPP": -2,
         "dmg": "500 (250*250)",
         "chp": "126 (63*63)",
-        "hitstun": 25,
-        "blockstun": "23 total",
+        "hitstun": "17*17 (25)",
+        "blockstun": "15*15 (23 total)",
         "hitstop": "4*4",
         "jugLimit": "1*1",
         "jugIncr": "1*1",
@@ -2172,15 +2177,15 @@
         "total": 39,
         "onHit": "KD +57",
         "onPC": "KD +57",
-        "onBlock": -4,
+        "onBlock": 1,
         "onPP": -3,
         "SA2oH": "KD +68",
-        "SA2oB": 11,
+        "SA2oB": 16,
         "dmg": "600 (300*300)",
         "chp": "150 (75*75)",
         "hcWinSpCa": 6,
-        "blockstun": "21 total",
-        "hitstop": "5*5",
+        "blockstun": "18*18 (26 total)",
+        "hitstop": "5*4",
         "jugLimit": "1*1",
         "jugIncr": "1*1",
         "jugStart": "2 (air: 1*1)",
@@ -2200,10 +2205,11 @@
         "projectile": true,
         "extraInfo": [
           "Allows for follow-up Sonic Boom even without charging it",
-          "Both hits put opponents into a limited juggle state",
           "Button combination determines the movement speed of the projectile",
           "Projectile Speed: LP+MP 0.0025 / LP+HP 0.005 / MP+HP 0.01",
-          "The Modern control shortcut performs the medium (L+H) version"
+          "The Modern control shortcut performs the medium (L+H) version",
+          "Both hits put opponents into a limited juggle state",
+          "Plus on block and virtually zero pushback on block makes this a strong pressure and oki tool"
         ],
         "moveType": "special",
         "moveMotion": "QCB",
@@ -2328,9 +2334,9 @@
         "dmgScaling": "30% Minimum",
         "blockstun": "56(67) total",
         "hitstop": "2x6 / 1*10x5",
-        "jugLimit": 99,
-        "jugIncr": 99,
-        "jugStart": 1,
+        "jugLimit": "100 (HP: 99)",
+        "jugIncr": "101 (HP: 100)",
+        "jugStart": "1 (HP: 100)",
         "range": "?",
         "DDoH": "(5000) 720x6*680",
         "DDoB": "(2520) 360x7",
@@ -2350,7 +2356,9 @@
           "Armor Break",
           "Depletes 0.5 Drive Bar on hit for the opponent",
           "Cannot be performed while Sonic Blade (QCB special) is active on screen",
-          "First 3 active frames of the grounded version (LP/MP) has very short range on opponents not already in a combo, effectively making this Super 11F start-up when trying to use it as a Punish Tool from a distance"
+          "First 3 active frames of the grounded version (LP/MP) has very short range on opponents not already in a combo, effectively making this Super 11F start-up when trying to use it as a Punish Tool from a distance",
+          "3F safer on block (-23) if the close range hitbox doesn't connect on startup (making it no longer Drive Impact punishable)",
+          "HP (Classic) / L (Modern) version can be followed up into the other LP/MP versions of this move for double SA1 juggles, provided that the initial HP (Classic) / L (Modern)  version hit a grounded opponent and started the juggle"
         ],
         "moveType": "super",
         "moveMotion": "FBF",

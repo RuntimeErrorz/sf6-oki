@@ -336,7 +336,7 @@
           "su"
         ],
         "extraInfo": [
-          "Plus frames on blocked jab (this is unique to Zangief) and a true blockstring when chained into crouch LP or crouch LK, allowing Zangief to pressure better with his light chains than the rest of the roster",
+          "Plus frames on block jab and a true blockstring when chained into crouch LP or crouch LK, allowing Zangief to pressure better with his light chains than the rest of the roster",
           "Chains into stand LP / crouch LP / crouch LK",
           "Only 3F start-up when chained into",
           "Incurs 20% damage scaling penalty if used as the first hit of a combo",
@@ -497,7 +497,7 @@
         "OppSoB": 175,
         "atkLvl": "L",
         "extraInfo": [
-          "Low poke with the furthest range and best hitbox priority of any crouch MK in the game",
+          "An excellent low poke with the furthest range and best hitbox priority of any crouch MK in the game",
           "Incurs 20% damage scaling penalty if used as the first hit of a combo"
         ],
         "moveType": "normal",
@@ -998,7 +998,8 @@
           "+2F extra recovery frames (17F) on whiff",
           "Puts airborne opponents into a limited juggle state",
           "Incurs 25% damage scaling penalty if used as the first hit of a combo",
-          "Counts as 2 hits of damage scaling when combo'd into"
+          "Counts as 2 hits of damage scaling when combo'd into",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "F",
@@ -1197,8 +1198,12 @@
         "onHit": 4,
         "onPC": 8,
         "onBlock": -3,
+        "DRoH": 12,
+        "DRoB": 5,
         "onPP": -18,
         "dmg": 500,
+        "dmgScaling": "20% Start",
+        "hcWinSpCa": 15,
         "hcWinTc": 22,
         "hitstun": 24,
         "blockstun": 17,
@@ -1213,12 +1218,17 @@
         "OppSoB": 175,
         "atkLvl": "L",
         "xx": [
+          "sp",
+          "su",
           "tc"
         ],
         "extraInfo": [
-          "Lifts up most of his leg hurtboxes on frames 5-9 making this a very strong tool against low attacks",
-          "All the follow-up stomps can be performed on whiff",
-          "2F blockstring gap between each stomp"
+          "Lifts up most of his leg hurtboxes on frames 5-9 making this a strong tool against low attacks (a Low attack that also crushes other Lows)",
+          "2F blockstring gap between each stomp",
+          "Cannot perform the 2nd stomp follow-up if the 1st hit whiffs",
+          "2nd hit of the TC can whiff at farther ranges",
+          "Incurs 20% damage scaling penalty if used as the first hit of a combo",
+          "Has strong synergy with held Stand HP which is primarily countered by low pokes"
         ],
         "moveType": "normal",
         "moveMotion": "DD",
@@ -1244,7 +1254,7 @@
         "DRoH": 6,
         "DRoB": 5,
         "onPP": -20,
-        "fullDmg": "1000 (500*500)",
+        "fullDmg": "900 (500*400)",
         "dmg": 500,
         "hcWinSpCa": "45(16)",
         "hcWinTc": "23*",
@@ -1269,8 +1279,8 @@
         "followUp": true,
         "extraInfo": [
           "This second MK combos naturally, but requires Counter-Hit to combo into the third MK hit",
-          "Can be performed on whiff",
-          "2F blockstring gap between each stomp"
+          "2F blockstring gap between each stomp",
+          "Cannot be performed if the 1st stomp whiffs, but can continue into the 3rd stomp if this hit whiffs (this leaves a 14F gap on hit / 21F gap on block)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -1448,7 +1458,7 @@
           "Deals 300 extra damage (1500) over normal throw (1200) but sacrifices throw loop oki (but can still oki with meaty strikes)",
           "Punish Counter gives +70% (2550) damage, Hard Knockdown (denies back-roll option on wake-up), depletes 1 bar of Drive gauge from the opponent, and builds twice as much Super gauge for the attacker",
           "Throw Escape builds 0.5 Drive bars for the defender (randomly assigned if throws are input simultaneously)",
-          "Builds more Super meter than a standard throw"
+          "Builds more Super meter than a standard throw-"
         ],
         "moveType": "throw",
         "moveMotion": "D",
@@ -1757,7 +1767,8 @@
           "Can hold forward or back to move around slightly during the Lariat.",
           "Connects only once on hit, but four times on block, though all hits but the first whiff vs crouching opponents.",
           "Cannot hit cross-up (behind Zangief)",
-          "Launches opponent into a free juggle state on hit if only the last hit connects (requires specific combo / punish setups)"
+          "Launches opponent into a free juggle state on hit if only the last hit connects (requires specific combo / punish setups)",
+          "Canceling into Lariat from a normal expands the lower hitbox and increases Zangief's forward movement for consistency in combos and whiff punishes"
         ],
         "moveType": "special",
         "moveMotion": "N",
@@ -1782,7 +1793,7 @@
         "dmg": "1700 (700*1000)",
         "chp": "1175 (175*250x4)",
         "hcWinSpCa": 18,
-        "blockstun": "17*14*17x3 (40 total)",
+        "blockstun": "17*14*17*22*17 (40 total)",
         "hitstop": "15x5",
         "jugLimit": "1*3x4",
         "jugIncr": "1*10x4",
@@ -1807,7 +1818,7 @@
           "Can hold forward or back to move around slightly during the Lariat.",
           "First hit keeps the opponent grounded and can be canceled into SA3 for a combo",
           "Connects only twice on hit, five times on stand block, and three times on crouch block with a 1F gap before the final hit",
-          "Zangief's most effective chip-out tool in Burnout (675 total damage on crouch block) with increased pushback on the final hit making it relatively safe if spaced out",
+          "Zangief's most effective chip-out tool in Burnout (675 total damage on crouch block) with increased pushback on the final hit making it relatively safe (-8) if spaced out",
           "Cannot hit cross-up (behind Zangief)",
           "If the second hit juggle is staggered, Zangief can go for more powerful follow-ups such as OD Air SPD or SA1",
           "Only the first hit is cancelable into Level 2 Super Art",
@@ -1885,7 +1896,7 @@
         "moveName": "HP Screw Piledriver",
         "plnCmd": "360+HP",
         "numCmd": "4268HP",
-        "ezCmd": "SP / 360+H",
+        "ezCmd": "SP or f+SP / 360+H",
         "cmnName": "HP SPD",
         "startup": 5,
         "active": 3,
@@ -1916,7 +1927,7 @@
         "moveName": "OD Screw Piledriver",
         "plnCmd": "360+PP",
         "numCmd": "4268PP",
-        "ezCmd": "Auto SP / 360+AA",
+        "ezCmd": "Auto SP or f+SP / 360+AA",
         "cmnName": "OD SPD",
         "startup": 5,
         "active": 3,
@@ -2038,7 +2049,8 @@
           "Range: 1.14",
           "This is the up close version that plays out in close proximity (has the fastest start-up and more damage, but slightly less KDA and switches sides with the opponent)",
           "Can be input with the HK button at any range (deals 300 less damage but allows it to connect at some ranges where Siberian Express would come out instead)",
-          "Deals +15% extra damage (3335) on Punish Counter",
+          "HK version can function as a shorter range and slower startup Command Grab up close, but instead gives stronger oki options (as well as swapping sides) than his regular SPD (Screw Piledriver)",
+          "Deals +15% extra damage (LK/MK: 3335 / HK: 2990) on Punish Counter",
           "Incurs 10% damage scaling onto itself when combo'd into"
         ],
         "moveType": "command-grab",
@@ -2069,6 +2081,7 @@
         "extraInfo": [
           "Range: 1.14",
           "This is the up close version that only plays out in close proximity (has the fastest start-up and more damage, but slightly less KDA and switches sides with the opponent)",
+          "Can function as a shorter range and slower startup OD Command Grab up close, but instead gives stronger oki options (as well as swapping sides) than his OD SPD (Screw Piledriver)",
           "Deals +15% extra damage (3680) on Punish Counter"
         ],
         "moveType": "command-grab",

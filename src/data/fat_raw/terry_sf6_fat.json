@@ -133,7 +133,9 @@
           "First hit has less range than the second (only the second hit will connect outside of close range)",
           "2F less recovery (16F) on block",
           "Hitstop for the second hit is +3 extra (13F) if the first hit whiffs",
-          "Leaves Terry slightly outside throw range when blocked out of Drive Rush (but he can microwalk to throw while beating 4F normals)"
+          "Leaves Terry slightly outside throw range when blocked out of Drive Rush (but he can microwalk to throw while beating 4F normals)",
+          "First hit combos naturally into Drive Impact when canceled (great option to force Burnout)",
+          "Second hit combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -390,7 +392,8 @@
           "Only cancelable on the first two active frames",
           "Cancel window can be delayed manually when canceling into OD Power Wave to adjust positioning during combos and create more combo routes",
           "Short horizontal range (can only be combo'd into from up close)",
-          "+4F extra total animation (35F) on whiff or when active frames 3-6 connect on hit or block (framedata listed in parentheses, shorter overall duration if active frames 1-2 connect on hit or block)"
+          "+4F extra total animation (35F) on whiff or when active frames 3-6 connect on hit or block (framedata listed in parentheses, shorter overall duration if active frames 1-2 connect on hit or block)",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -854,7 +857,7 @@
         "extraInfo": [
           "Launches opponent into a limited juggle state",
           "Counts as 2 hits of damage scaling when both hits land",
-          "Not a natural combo (requires at least a Counter-Hit or Drive Rush)",
+          "Not a natural combo (requires at least a Counter-Hit, Drive Rush, juggle state, or meaty stand MP)",
           "4F gap on block (5F attacks trade)"
         ],
         "moveType": "normal",
@@ -877,7 +880,7 @@
         "total": 80,
         "onHit": "KD +22~25",
         "onPC": "KD +22~25",
-        "dmg": "2210 (2350)",
+        "dmg": "2210 (2350) {1300 (1500)}",
         "hitstop": "11*13*12*8",
         "jugLimit": "0*4*50*60",
         "jugIncr": "1*45*0*1",
@@ -890,10 +893,11 @@
         "extraInfo": [
           "Only possible to perform on hit",
           "Great combo extension tool that gives decent corner carry and oki",
-          "Last hit (Power Dunk!) can be manually delayed to hit a 2-frame Just Frame window to deal 140 extra damage (2350 total) and get increased drive / super gain (this Just Frame version is indicated by an increased screen shake and hitstop upon impact)",
-          "Power Dunk follow-up is on a 6F cancel window and the Just Frame input is on frames 3-4 on that window, while frames 1-2 and 5-6 result in a regular Power Dunk",
-          "Try using visual queues to help with the Just Frame timing, for example pressing the button when Terry's kicking leg touches the ground",
-          "KDA (Knockdown Advantage) varies depending on how delayed the Power Dunk is performed (less KDA the more it is delayed)"
+          "Last hit (Power Dunk!) can be manually delayed to hit a 3-frame Just Frame window to deal 140 extra damage (2350 total) and get increased drive / super gain (this Just Frame version is indicated by an increased screen shake and hitstop upon impact)",
+          "Power Dunk follow-up is on a 6F cancel window and the Just Frame input is on frames 2-4 on that window, while frames 1 and 5-6 result in a regular Power Dunk",
+          "Try using visual cues to help with the Just Frame timing, for example pressing the button when Terry's kicking leg touches the ground",
+          "KDA (Knockdown Advantage) varies depending on how delayed the Power Dunk is performed (less KDA the more it is delayed)",
+          "The Just Frame version always has a consistent KDA of +24"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -1558,17 +1562,17 @@
         "active": "2(10)2",
         "recovery": 23,
         "total": 46,
-        "onHit": 2,
-        "onPC": 6,
+        "onHit": 3,
+        "onPC": 7,
         "onBlock": -5,
         "onPP": -23,
-        "dmg": "900 (500*400)",
-        "chp": "225 (125*100)",
+        "dmg": "900 (300*600)",
+        "chp": "225 (75*150)",
         "dmgScaling": "30% Start",
         "hcWinSpCa": "36 / 13",
         "hcWinNotes": "*Both hits / 2nd hit only",
-        "hitstun": "39(27)",
-        "blockstun": "32(20)",
+        "hitstun": "20*28 (40 total)",
+        "blockstun": "15*20 (32 total)",
         "hitstop": "11*10",
         "jugLimit": "8*9",
         "jugIncr": "1*1",
@@ -1586,9 +1590,9 @@
           "su3"
         ],
         "extraInfo": [
-          "Second hit is an Overhead (effectively 22 frame start-up if the first hit whiffs)",
+          "Second hit is an Overhead (effectively 22 frame start-up if the first hit whiffs) with decent range that can also be spaced out to be +4 on hit, and then combo'd into stand LP in the corner",
           "Fast but short range special that's useful for light confirms and maintaining grounded pressure after a light confirm",
-          "Leaves Terry in throw range on hit with a +2 strike / throw / shimmy mixup",
+          "Leaves Terry in throw range on hit with a +3 strike / throw / shimmy mixup (can also backdash to be at least +10 if the opponent techs a throw for a sweep / SA1 punish)",
           "Cancels into SA3 on the second hit only"
         ],
         "moveType": "special",
@@ -1612,12 +1616,12 @@
         "onPC": "KD +33",
         "onBlock": -5,
         "onPP": -23,
-        "dmg": "1400 (400x2*600)",
+        "dmg": "1600 (400x2*800)",
         "chp": "200 (100*100)",
         "dmgScaling": "20% Start",
         "hcWinSpCa": "36 / 13",
         "hcWinNotes": "*Both hits / 2nd hit only",
-        "blockstun": "32(20)",
+        "blockstun": "15*20 (32 total)",
         "hitstop": "11*10*19",
         "jugLimit": "8*9*10",
         "jugIncr": "1*1*1",
@@ -1640,7 +1644,8 @@
           "Third hit puts opponent into a limited juggle state",
           "Third hit only comes out on HIT",
           "Only SA2/SA3 cancelable on the first 2 hits",
-          "Framedata listed refers to the version that plays out on block or whiff (Terry performs an extra knockdown attack on HIT only)"
+          "Framedata listed refers to the version that plays out on block or whiff (Terry performs an extra knockdown attack on HIT only)",
+          "Gives solid damage and oki from Terry's light normal hitconfirms"
         ],
         "moveType": "special",
         "moveMotion": "QCB",
@@ -2348,7 +2353,8 @@
           "Launches opponent into a wall bounce on hit",
           "Cancelable into any other special move on HIT only on frames 20-39 (36F hit confirm window)",
           "Knockdown advantage varies depending on the opponent's distance from the wall (higher KDA the further away from the wall they are when hit)",
-          "Causes a regular knockdown if used twice in a combo"
+          "Causes a regular knockdown if used twice in a combo",
+          "Wall bounce will not occur if Terry cancels the recovery into Crack Shoot midscreen at a specific timing (this can scroll the screen and prevent the opponent from reaching the wall)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",

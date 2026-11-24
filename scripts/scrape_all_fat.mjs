@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { execFileSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,145 +11,87 @@ if (!fs.existsSync(FAT_RAW_DIR)) {
   fs.mkdirSync(FAT_RAW_DIR, { recursive: true });
 }
 
-// Map of charId to SF6 hashtag and character name in FAT
+// Map of local charId -> official FAT character key in SF6FrameData.json
 const CHARACTER_MAPPINGS = {
-  aki: { hashtag: '#SF6_AKI', name: 'A.K.I.' },
-  akuma: { hashtag: '#SF6_AKUMA', name: 'Akuma' },
-  bison: { hashtag: '#SF6_MBISON', name: 'M. Bison' },
-  blanka: { hashtag: '#SF6_BLANKA', name: 'Blanka' },
-  cammy: { hashtag: '#SF6_CAMMY', name: 'Cammy' },
-  chunli: { hashtag: '#SF6_CHUNLI', name: 'Chun-Li' },
-  deejay: { hashtag: '#SF6_DEEJAY', name: 'Dee Jay' },
-  dhalsim: { hashtag: '#SF6_DHALSIM', name: 'Dhalsim' },
-  ed: { hashtag: '#SF6_ED', name: 'Ed' },
-  ehonda: { hashtag: '#SF6_EHONDA', name: 'E. Honda' },
-  elena: { hashtag: '#SF6_ELENA', name: 'Elena' },
-  guile: { hashtag: '#SF6_GUILE', name: 'Guile' },
-  jamie: { hashtag: '#SF6_JAMIE', name: 'Jamie' },
-  jp: { hashtag: '#SF6_JP', name: 'JP' },
-  juri: { hashtag: '#SF6_JURI', name: 'Juri' },
-  ken: { hashtag: '#SF6_KEN', name: 'Ken' },
-  kimberly: { hashtag: '#SF6_KIMBERLY', name: 'Kimberly' },
-  lily: { hashtag: '#SF6_LILY', name: 'Lily' },
-  luke: { hashtag: '#SF6_LUKE', name: 'Luke' },
-  mai: { hashtag: '#SF6_MAI', name: 'Mai' },
-  manon: { hashtag: '#SF6_MANON', name: 'Manon' },
-  marisa: { hashtag: '#SF6_MARISA', name: 'Marisa' },
-  rashid: { hashtag: '#SF6_RASHID', name: 'Rashid' },
-  ryu: { hashtag: '#SF6_RYU', name: 'Ryu' },
-  terry: { hashtag: '#SF6_TERRY', name: 'Terry' },
-  alex: { hashtag: '#SF6_ALEX', name: 'Alex' },
-  viper: { hashtag: '#SF6_Cviper', name: 'C.Viper' },
-  sagat: { hashtag: '#SF6_SAGAT', name: 'Sagat' },
-  ingrid: { hashtag: '#SF6_INGRID', name: 'Ingrid' },
-  yasmine: { hashtag: '#SF6_YASMINE', name: 'Yasmine' },
-  zangief: { hashtag: '#SF6_ZANGIEF', name: 'Zangief' },
+  aki: { fatKey: 'A.K.I.', hashtag: '#SF6_AKI', name: 'A.K.I.' },
+  akuma: { fatKey: 'Akuma', hashtag: '#SF6_AKUMA', name: 'Akuma' },
+  alex: { fatKey: 'Alex', hashtag: '#SF6_ALEX', name: 'Alex' },
+  arjun: { fatKey: 'Arjun', hashtag: '#SF6_ARJUN', name: 'Arjun' },
+  bison: { fatKey: 'M.Bison', hashtag: '#SF6_MBISON', name: 'M. Bison' },
+  blanka: { fatKey: 'Blanka', hashtag: '#SF6_BLANKA', name: 'Blanka' },
+  cammy: { fatKey: 'Cammy', hashtag: '#SF6_CAMMY', name: 'Cammy' },
+  chunli: { fatKey: 'Chun-Li', hashtag: '#SF6_CHUNLI', name: 'Chun-Li' },
+  deejay: { fatKey: 'Dee Jay', hashtag: '#SF6_DEEJAY', name: 'Dee Jay' },
+  dhalsim: { fatKey: 'Dhalsim', hashtag: '#SF6_DHALSIM', name: 'Dhalsim' },
+  ed: { fatKey: 'Ed', hashtag: '#SF6_ED', name: 'Ed' },
+  ehonda: { fatKey: 'E.Honda', hashtag: '#SF6_EHONDA', name: 'E. Honda' },
+  elena: { fatKey: 'Elena', hashtag: '#SF6_ELENA', name: 'Elena' },
+  guile: { fatKey: 'Guile', hashtag: '#SF6_GUILE', name: 'Guile' },
+  ingrid: { fatKey: 'Ingrid', hashtag: '#SF6_INGRID', name: 'Ingrid' },
+  jamie: { fatKey: 'Jamie', hashtag: '#SF6_JAMIE', name: 'Jamie' },
+  jp: { fatKey: 'JP', hashtag: '#SF6_JP', name: 'JP' },
+  juri: { fatKey: 'Juri', hashtag: '#SF6_JURI', name: 'Juri' },
+  ken: { fatKey: 'Ken', hashtag: '#SF6_KEN', name: 'Ken' },
+  kimberly: { fatKey: 'Kimberly', hashtag: '#SF6_KIMBERLY', name: 'Kimberly' },
+  lily: { fatKey: 'Lily', hashtag: '#SF6_LILY', name: 'Lily' },
+  luke: { fatKey: 'Luke', hashtag: '#SF6_LUKE', name: 'Luke' },
+  mai: { fatKey: 'Mai', hashtag: '#SF6_MAI', name: 'Mai' },
+  manon: { fatKey: 'Manon', hashtag: '#SF6_MANON', name: 'Manon' },
+  marisa: { fatKey: 'Marisa', hashtag: '#SF6_MARISA', name: 'Marisa' },
+  rashid: { fatKey: 'Rashid', hashtag: '#SF6_RASHID', name: 'Rashid' },
+  ryu: { fatKey: 'Ryu', hashtag: '#SF6_RYU', name: 'Ryu' },
+  sagat: { fatKey: 'Sagat', hashtag: '#SF6_SAGAT', name: 'Sagat' },
+  terry: { fatKey: 'Terry', hashtag: '#SF6_TERRY', name: 'Terry' },
+  viper: { fatKey: 'C.Viper', hashtag: '#SF6_Cviper', name: 'C.Viper' },
+  yasmine: { fatKey: 'Yasmine', hashtag: '#SF6_YASMINE', name: 'Yasmine' },
+  zangief: { fatKey: 'Zangief', hashtag: '#SF6_ZANGIEF', name: 'Zangief' },
 };
 
-function sanitizeJson(raw) {
-  return raw
-    .replace(/\\x([0-9a-fA-F]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
-    .replace(/\\'/g, "'")
-    .replace(/\\\\"/g, '\\"');
-}
+const FAT_JSON_URL = 'https://raw.githubusercontent.com/D4RKONION/FAT/master/src/js/constants/framedata/SF6FrameData.json';
 
-function extractMatchingBraces(str, startIndex) {
-  let depth = 0;
-  let inString = false;
-  let escape = false;
-  let stringChar = '';
-
-  for (let i = startIndex; i < str.length; i++) {
-    const char = str[i];
-    if (escape) {
-      escape = false;
-      continue;
-    }
-    if (char === '\\') {
-      escape = true;
-      continue;
-    }
-    if (inString) {
-      if (char === stringChar) {
-        inString = false;
-      }
-      continue;
-    }
-    if (char === '"' || char === "'") {
-      inString = true;
-      stringChar = char;
-      continue;
-    }
-    if (char === '{') {
-      depth++;
-    } else if (char === '}') {
-      depth--;
-      if (depth === 0) {
-        return str.slice(startIndex, i + 1);
-      }
-    }
-  }
-  return '';
+function fetchOfficialFATJson() {
+  console.log('Fetching official FAT SF6FrameData.json from D4RKONION/FAT...');
+  const raw = execFileSync(
+    'curl.exe',
+    ['-sSL', '--retry', '3', '--compressed', FAT_JSON_URL],
+    { encoding: 'utf8', maxBuffer: 30 * 1024 * 1024 }
+  );
+  return JSON.parse(raw);
 }
 
 async function scrapeAll() {
-  console.log('Fetching FAT Online master bundle...');
-  let bundle = '';
-  const cachedBundlePath = path.join(__dirname, '..', 'scratch', 'fat_bundle.js');
-  if (fs.existsSync(cachedBundlePath)) {
-    bundle = fs.readFileSync(cachedBundlePath, 'utf8');
-    console.log('Loaded master bundle from scratch/fat_bundle.js (size:', bundle.length, ')');
-  } else {
-    try {
-      const res = await fetch('https://fullmeter.com/fatonline/static/js/main.d4c6003e.js');
-      bundle = await res.text();
-      console.log('Fetched bundle size from network:', bundle.length);
-    } catch (err) {
-      console.warn('Network fetch failed:', err.message);
-      throw err;
-    }
-  }
+  const sf6Data = fetchOfficialFATJson();
+  const fatChars = Object.keys(sf6Data);
+  console.log(`Loaded official FAT SF6FrameData.json (${fatChars.length} characters).\n`);
 
   let successCount = 0;
 
   for (const [charId, info] of Object.entries(CHARACTER_MAPPINGS)) {
-    const hashIdx = bundle.indexOf(`"${info.hashtag}"`);
-    if (hashIdx === -1) {
-      console.warn(`❌ Hashtag not found for ${charId}: ${info.hashtag}`);
+    const charObj = sf6Data[info.fatKey];
+    if (!charObj) {
+      console.warn(`❌ Character not found in FAT SF6FrameData.json: ${charId} (key: ${info.fatKey})`);
       continue;
     }
 
-    // In FAT bundle, hashtag is at the end of stats block inside the character object
-    // Scan backward to find the character's root `"moves":{"normal":` or start
-    // Let's find the character start by looking backwards from hashIdx
-    const movesIdx = bundle.lastIndexOf('{"moves":', hashIdx);
-    if (movesIdx === -1) {
-      console.warn(`❌ Moves start not found for ${charId}`);
-      continue;
-    }
+    const outPath = path.join(FAT_RAW_DIR, `${charId}_sf6_fat.json`);
+    fs.writeFileSync(outPath, JSON.stringify(charObj, null, 2), 'utf8');
+    const normalCount = Object.keys(charObj.moves?.normal || {}).length;
+    console.log(`✅ [${charId.padEnd(8)}] Saved ${info.name.padEnd(10)} (${normalCount} moves, fDash=${charObj.stats?.fDash}, bDash=${charObj.stats?.bDash}, nJump=${charObj.stats?.nJump})`);
+    successCount++;
+  }
 
-    const charRaw = extractMatchingBraces(bundle, movesIdx);
-    if (!charRaw) {
-      console.warn(`❌ Failed to extract braces for ${charId}`);
-      continue;
-    }
-
-    const clean = sanitizeJson(charRaw);
-    try {
-      const parsed = JSON.parse(clean);
-      const outPath = path.join(FAT_RAW_DIR, `${charId}_sf6_fat.json`);
-      fs.writeFileSync(outPath, JSON.stringify(parsed, null, 2), 'utf8');
-      const normalCount = Object.keys(parsed.moves?.normal || {}).length;
-      const specialCount = Object.keys(parsed.moves?.special || {}).length;
-      console.log(`✅ [${charId}] Extracted ${info.name} (${normalCount} normals, ${specialCount} specials)`);
-      successCount++;
-    } catch (e) {
-      console.error(`❌ Parse error for [${charId}]:`, e.message);
-      fs.writeFileSync(path.join(FAT_RAW_DIR, `${charId}_sf6_fat_raw.js`), charRaw, 'utf8');
+  // Warn if FAT added any new characters not yet in CHARACTER_MAPPINGS
+  const mappedKeys = new Set(Object.values(CHARACTER_MAPPINGS).map(c => c.fatKey));
+  for (const k of fatChars) {
+    if (!mappedKeys.has(k)) {
+      console.warn(`⚠️ Unmapped new FAT character detected: ${k}`);
     }
   }
 
-  console.log(`\n🎉 Total characters extracted from FAT Online: ${successCount} / ${Object.keys(CHARACTER_MAPPINGS).length}`);
+  console.log(`\n🎉 Total characters synchronized from official FAT: ${successCount} / ${Object.keys(CHARACTER_MAPPINGS).length}`);
 }
 
-scrapeAll().catch(console.error);
+scrapeAll().catch((err) => {
+  console.error('❌ FAT scrape failed:', err);
+  process.exit(1);
+});

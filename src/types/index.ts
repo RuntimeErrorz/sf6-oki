@@ -29,7 +29,8 @@ export type CharacterId =
   | 'viper'
   | 'alex'
   | 'ingrid'
-  | 'yasmine';
+  | 'yasmine'
+  | 'arjun';
 
 export type MoveCategory = 
   | 'normal' 
@@ -48,10 +49,13 @@ export interface MoveData {
   category: MoveCategory;
   startup: number;
   active: number;
-  recovery: number; // recovery on hit/block (e.g. 14 for Luke 2MP)
-  recoveryWhiff?: number; // recovery on whiff (e.g. 16 for Luke 2MP)
-  total: number; // total whiff frames: (startup - 1) + active + (recoveryWhiff ?? recovery)
-  totalHit?: number; // total frames on hit/block: (startup - 1) + active + recovery
+  activeDisplay?: string; // Raw FAT multi-hit active string, e.g. "2(3)2" or "2*3"
+  activeFrames?: number[]; // Exact 1-indexed active frame numbers for multi-hit moves (e.g. [16,17,21,22])
+  lastHitActiveStart?: number; // 1-indexed first active frame of the final hit in a multi-hit move (e.g. 22 for Ryu 6HP "2*3" st=20)
+  recovery: number; // recovery on hit/block (e.g. 11 for Ryu 5MP)
+  recoveryWhiff?: number; // recovery on whiff when whiff penalty applies (e.g. 13 for Ryu 5MP)
+  total: number; // total whiff frames: FAT whiff total (or (startup - 1) + active + recovery)
+  totalHit?: number; // total frames on hit/block when different from whiff total
   onBlock: number;
   onHit: number;
   onPC?: number; // Punish counter
@@ -65,9 +69,20 @@ export interface MoveData {
   saCost?: number; // 1, 2, 3 for SA
   requiresResource?: boolean; // True if requires Denjin, Fuha, Drink, etc.
   resourceNameZh?: string; // e.g. "电刃练气", "风破存豆", "绝品酒"
+  isFollowUp?: boolean; // True for TC 2nd/3rd hits, rekka follow-ups, stance attacks (cannot whiff standalone)
+  isAirMove?: boolean; // True for jumping/aerial moves
+  isNonHitting?: boolean; // True for stances, charges, drinks, teleports, counters/parries (not meaty strike attacks)
+  isNonBlockable?: boolean; // True when FAT has no block frame data (e.g. anti-air-only moves, traps, counters)
+  isTravelingProjectile?: boolean; // True for moving projectiles (Sand Blast, Kikoken, Saihasho, etc.) whose meaty timing depends on spacing & travel speed
   isRapidCancel?: boolean;
-  chainWhiffCancelRecovery?: number; // Explicit recovery duration when cancelled on whiff into another light normal
-  chainWhiffEarlyCancel?: boolean; // Set to false if move cannot cancel early on whiff (e.g. Ryu 2LK)
+  rapidCancelFrames?: number; // Exact RE Engine frames consumed before chained follow-up starts (_StartFrame + 1)
+  rapidCancelWindowEnd?: number; // End of RE Engine rapid cancel window (_EndFrame)
+  rapidCancelTargets?: string[]; // Exact valid chained target inputs (e.g. ['5LP','2LP','2LK'])
+  rapidCancelFramesByTarget?: Record<string, number>; // Per-target cancel frames (e.g. Dhalsim 5LP -> 2LP:11f, 5LP:12f)
+  chainedStartup?: number; // Chained (_B) variant startup (e.g. Zangief 5LP: 4f vs standalone 7f)
+  chainedTotal?: number; // Chained (_B) variant total frames (e.g. Zangief 5LP: 15f vs standalone 18f)
+  chainedRapidCancelFrames?: number; // Frames consumed by _B variant when chained into _C (3-hit chain)
+  chainedRapidCancelFramesByTarget?: Record<string, number>;
   isSpecialCancel?: boolean;
   isDriveRushCancel?: boolean;
   notes?: string;
@@ -99,8 +114,14 @@ export interface FrameKillAction {
   recovery?: number;
   recoveryWhiff?: number;
   isRapidCancel?: boolean;
-  chainWhiffCancelRecovery?: number;
-  chainWhiffEarlyCancel?: boolean;
+  rapidCancelFrames?: number;
+  rapidCancelWindowEnd?: number;
+  rapidCancelTargets?: string[];
+  rapidCancelFramesByTarget?: Record<string, number>;
+  chainedStartup?: number;
+  chainedTotal?: number;
+  chainedRapidCancelFrames?: number;
+  chainedRapidCancelFramesByTarget?: Record<string, number>;
   rapidCancelDuration?: number;
   note?: string;
 }
@@ -125,7 +146,7 @@ export interface MeatyCalculation {
   beats4fMash: boolean; // Gap <= 3 or Frame 1 Meaty
   beatsJump: boolean; // Frame 1 meaty or gap < 4
   beatsWakeupThrow: boolean; // Frame 1 meaty hits before throw startup
-  isMeatyThrow: boolean; // Target is throw and connects on frame 3 (wake up 2f throw invul accounted for)
+  isMeatyThrow: boolean; // Target is throw and connects on wakeup frame 2 (SF6 1f wakeup throw invul accounted for)
   isSafeJump: boolean; // For jump setups: safe against 9f/10f/11f reversals
   isPlusOnBlock: boolean; // effectiveOnBlock > 0
   hasRapidCancelChain?: boolean; // Sequence utilizes light rapid cancel chain

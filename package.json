@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "data:scrape": "node scripts/scrape_all_fat.mjs",
-    "data:sync": "node scripts/scrape_all_fat.mjs && node scripts/sync_from_fat.mjs",
+    "data:rapid": "node scripts/scrape_rapid_cancel.mjs",
+    "data:sync": "node scripts/scrape_all_fat.mjs && node scripts/scrape_rapid_cancel.mjs && node scripts/sync_from_fat.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "deploy": "node scripts/deploy_gh_pages.mjs"

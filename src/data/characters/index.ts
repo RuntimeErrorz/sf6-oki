@@ -40,6 +40,7 @@ import { ingridData } from './ingrid';
 
 // Year 4 DLC Characters (Release Order)
 import { yasmineData } from './yasmine';
+import { arjunData } from './arjun';
 
 /**
  * SF6 Official Character Order
@@ -90,6 +91,7 @@ export const ALL_CHARACTERS: CharacterProfile[] = [
 
   // --- Year 4 DLC ---
   yasmineData,
+  arjunData,
 ];
 
 export const CHARACTER_MAP: Record<CharacterId, CharacterProfile> = {
@@ -124,5 +126,6 @@ export const CHARACTER_MAP: Record<CharacterId, CharacterProfile> = {
   alex: alexData,
   ingrid: ingridData,
   yasmine: yasmineData,
+  arjun: arjunData,
 };
 

@@ -122,7 +122,8 @@
           "su"
         ],
         "extraInfo": [
-          "Decent poke tool that's fully cancelable"
+          "Decent poke tool that's fully cancelable",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -348,14 +349,14 @@
         "total": "35(37)",
         "onHit": 5,
         "onPC": 9,
-        "onBlock": -6,
+        "onBlock": -4,
         "onPP": -22,
         "dmg": 900,
         "dmgScaling": "20% Start",
         "hcWinSpCa": 17,
         "hcWinNotes": "*Super only",
         "hitstun": 29,
-        "blockstun": 18,
+        "blockstun": 20,
         "hitstop": 13,
         "range": "1.663~1.748",
         "DDoH": 8000,
@@ -371,7 +372,7 @@
         ],
         "extraInfo": [
           "Decent poke / punish tool that's cancelable into all Super Arts and combos into stand HP on Punish Counter (if close enough to the opponent)",
-          "A lot of pushback on hit and block",
+          "A lot of pushback on hit and block (only punishable on block if used point blank against long-reaching 4F lights)",
           "Incurs 20% hit damage scaling penalty if used as the first hit of a combo",
           "+2F extra recovery frames (23F) on whiff",
           "Topmost hurtboxes on frames 8-14 are projectile invincible (avoids Sagat's MP/HP Tiger Shot)"
@@ -1013,7 +1014,8 @@
           "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits",
           "One of Rashid's main combo / juggle tools",
           "Decent range and combos on Punish Counter makes this a decent whiff punish tool",
-          "Wind enhancement on frames 3-10: Full-screen range"
+          "Wind enhancement on frames 3-10: Full-screen range",
+          "Combos into Drive Impact on Punish Counter when first hit is canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "F",
@@ -1069,8 +1071,8 @@
         "active": 4,
         "recovery": "20(23)",
         "total": "39(42)",
-        "onHit": "2(5)",
-        "onPC": "6(9)",
+        "onHit": "3(6)",
+        "onPC": "7(10)",
         "onBlock": "-3(0)",
         "onPP": "-22(-19)",
         "dmg": 900,
@@ -1092,11 +1094,11 @@
         "atkLvl": "H",
         "extraInfo": [
           "Low crushes on frames 7-19 (but not actually airborne)",
-          "Great tool against low attacks as it combos into MP on Punish Counter",
+          "Great tool against low attacks as it combos into crouch MK or stand/crouch MP on Punish Counter",
           "Great option to use out of Drive Rush with huge range, plus frames, as well as low crushing low attack checks on the way",
           "+3F extra recovery frames (23F) on whiff",
           "Incurs 20% hit damage scaling penalty if used as the first hit of a combo",
-          "Can be spaced out to hit on later active frames (up to +5 oH / +0 oB)",
+          "Can be spaced out to hit on later active frames (up to +6 oH / +0 oB)",
           "Wind Enhancement on frames 6-19: Full-screen range"
         ],
         "moveType": "normal",
@@ -1679,7 +1681,7 @@
           "su3"
         ],
         "extraInfo": [
-          "Invincible to airborne strikes on frames 3-11",
+          "Invincible to airborne strikes on frames 3-17",
           "Airborne on frames 9-96 (Forced Knockdown state)",
           "Cannot hit cross-up (behind Rashid)",
           "Travels full-screen",

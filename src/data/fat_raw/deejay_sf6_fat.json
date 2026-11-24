@@ -133,7 +133,8 @@
           "Situational anti-air when used at range",
           "Active frames 3-6 whiff on crouching opponents (don't try to use this against crouching opponents from further away)",
           "Only cancelable on the first 2 active frames and deals 100 less damage (700) on active frames 3-6",
-          "Incurs 20% damage scaling penalty if used as the first hit of a combo"
+          "Incurs 20% damage scaling penalty if used as the first hit of a combo",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -354,7 +355,8 @@
           "Has very good hitbox priority against low attacks",
           "+1F extra recovery frame (15F) on whiff",
           "Fully cancelable and hit confirmable (19F hit confirm window) makes this Dee Jay's best buffer tool in neutral",
-          "Hitconfirm window is shorter when canceled into MP Machine Gun Upper (13F) or OD Sobat Kick (18F) due to their slower startup"
+          "Hitconfirm window is shorter when canceled into MP Machine Gun Upper (13F) or OD Sobat Kick (18F) due to their slower startup",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -763,6 +765,7 @@
         "moveName": "Party in the Air",
         "plnCmd": "j+MP > j+HP",
         "numCmd": "8MP > 8HP",
+        "ezCmd": "u+M > u+M",
         "cmnName": "Air Target Combo",
         "fullStartup": "6+8",
         "startup": 8,
@@ -834,7 +837,7 @@
           "Framedata listed in parentheses (X) refers to when used against crouching opponents",
           "Strong oki / meaty tool",
           "Cancelable into all Supers",
-          "Puts airborne opponents into a limited juggle OTG bounce (juggles into all Supers when canceled)",
+          "Puts airborne opponents into a limited juggle OTG bounce (can be followed up with any Super cancel, or OD Jackknife / OD Jus Cool on a high connect anti-air)",
           "First 3 active frames have very strong anti-air hitboxes (although extremely slow start-up for an anti-air)"
         ],
         "moveType": "normal",
@@ -889,7 +892,8 @@
           "First hit puts airborne opponents into a juggle state on hit (second hit air resets them)",
           "Both hits put airborne opponents into a limited juggle state on Punish Counter",
           "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits",
-          "Second hit still does 800 damage by itself it the first hit whiffs"
+          "Second hit still does 800 damage by itself it the first hit whiffs",
+          "Combos naturally into Drive Impact when the first hit is canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -2233,7 +2237,7 @@
         "followUp": true,
         "extraInfo": [
           "Overhead",
-          "Invincible to throws on frames 12-26",
+          "Throw invincible on frames 12-26",
           "Low crushes on start-up frames 12-22 of the Overhead follow-up",
           "Causes a HKD on hit for follow-up mixups, while also being +1 on block allowing for continued pressure",
           "Causes a limited OTG juggle state on Punish Counter",
@@ -2474,7 +2478,7 @@
         "followUp": true,
         "extraInfo": [
           "Overhead",
-          "Invincible to throws on frames 10-22",
+          "Throw invincible on frames 10-22",
           "Low crushes on start-up frames 12-22 of the Overhead follow-up",
           "Keeps the opponent grounded on hit for follow-up combos while also being completely safe on block",
           "Active frames 1-2 can only hit airborne opponents (functionally 21F startup on standing / 22F startup on crouching)",

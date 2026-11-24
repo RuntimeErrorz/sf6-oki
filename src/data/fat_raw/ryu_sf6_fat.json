@@ -125,7 +125,8 @@
         "extraInfo": [
           "Fantastic combo / poke tool that's hit confirmable with a lot of active frames",
           "Forces stand (vital for the HP > HK target combo follow-up)",
-          "Shoto stand HP privilege"
+          "Shoto stand HP privilege",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -378,7 +379,8 @@
           "Solid anti-air",
           "Cannot hit cross-up (behind Ryu)",
           "Only cancelable on the first active frame",
-          "Deals 5F less hitstun after the first active frame resulting in worse frame advantage on hit beyond the first active frame (can't get any meaty combos on oki)"
+          "Deals 5F less hitstun after the first active frame resulting in worse frame advantage on hit beyond the first active frame (can't get any meaty combos on oki)",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -462,6 +464,7 @@
           "Standard shoto crouch MK",
           "If blocked, Ryu can safely cancel into Hadoken while recovering in time to counter Drive Impact",
           "Incurs a 20% damage scaling penalty if used as the first hit of a combo",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)",
           "Footsies!"
         ],
         "moveType": "normal",
@@ -790,7 +793,8 @@
           "Only cancelable on the first active frame",
           "OK anti-air option",
           "Deals 8F less hitstun after the first active frame (don't try to use this as a meaty tool on oki, it's actually punishable on HIT then)",
-          "Last 2 active frames whiff on crouching opponents"
+          "Last 2 active frames whiff on crouching opponents",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -882,7 +886,8 @@
           "First hit forces stand on hit",
           "First hit puts airborne opponents into a limited juggle state",
           "Second hit puts airborne opponents into a limited OTG juggle state (usually +14 KD)",
-          "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits"
+          "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits",
+          "Combos into Drive Impact on Punish Counter when second hit is canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "B",

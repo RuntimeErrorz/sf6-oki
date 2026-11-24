@@ -201,18 +201,18 @@
         "active": 3,
         "recovery": "18(20)",
         "total": "28(30)",
-        "onHit": 4,
-        "onPC": 8,
+        "onHit": 5,
+        "onPC": 9,
         "onBlock": -3,
         "onPP": -19,
-        "FeintOH": 4,
+        "FeintOH": 5,
         "FeintOB": -3,
-        "FFdashOH": "-10(-7)",
+        "FFdashOH": "-9(-6)",
         "FFdashOB": "-17(-14)",
         "dmg": 700,
         "hcWinSpCa": "*15",
         "hcWinNotes": "*Super Jump",
-        "hitstun": 25,
+        "hitstun": 26,
         "blockstun": 18,
         "hitstop": 11,
         "range": 1.57,
@@ -228,8 +228,10 @@
           "sj"
         ],
         "extraInfo": [
-          "+2F extra recovery frames (20F) on whiff",
-          "Strong poke and whiff punish tool that can be Super Jump canceled for more damage"
+          "Strong poke and whiff punish tool that can be Super Jump canceled for more damage",
+          "Combos into 2HP when SJC'd (Super Jump canceled) after a whiff punishing something (Punish Counter)",
+          "Counter-hit allows a link to SA2 or a SJC into LP Seismic Hammer",
+          "+2F extra recovery frames (20F) on whiff"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -377,7 +379,8 @@
         ],
         "extraInfo": [
           "Great hitstun for a 6F medium normal (combos into OD Seismic Hammer)",
-          "Topmost hurtboxes on frames 1-8 are vulnerable only to airborne attacks (this is to discourage its use as an anti-air)"
+          "Topmost hurtboxes on frames 1-8 are vulnerable only to airborne attacks (this is to discourage its use as an anti-air)",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -425,7 +428,8 @@
         "extraInfo": [
           "Forces stand on hit",
           "Viper's main special cancelable poke and combo tool (combos naturally into meterless Seismic Hammer)",
-          "Viper's core tool for FFF (Fierce Feint Fierce) combo routes"
+          "Viper's core tool for FFF (Fierce Feint Fierce) combo routes",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -472,7 +476,8 @@
         "extraInfo": [
           "Chains into stand LP / crouch LP / crouch LK",
           "Incurs 20% damage scaling penalty if used as the first hit of a combo",
-          "Crazy good frame advantages for a crouch LK"
+          "Crazy good frame advantages for a crouch LK",
+          "Pseudo-special-cancelable due to Super Jump (this SJC has relaxed execution requirements and can be performed with a simple Up input from a crouching state)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -516,7 +521,7 @@
           "sj"
         ],
         "extraInfo": [
-          "Long range low poke (furthest range crouch MK in the game that's still pseudo-special-cancelable) that can be Super Jump canceled for a combo extension",
+          "Long range low poke (furthest range crouch MK in the game that's still pseudo-special-cancelable) that can be Super Jump canceled for a combo extension (this SJC has relaxed execution requirements and can be performed with a simple Up input from a crouching state)",
           "Incurs 20% damage scaling penalty if used as the first hit of a combo",
           "Has good advantage on block when used from Drive Rush (but the high pushback keeps C. Viper out of throw range)"
         ],
@@ -541,7 +546,7 @@
         "dmg": 900,
         "blockstun": 21,
         "hitstop": 13,
-        "jugLimit": 0,
+        "jugLimit": 1,
         "jugIncr": 1,
         "jugStart": 1,
         "range": 1.89,
@@ -556,7 +561,8 @@
         "extraInfo": [
           "+4F extra recovery frames (29F) on block",
           "Cannot be Super Jump canceled for safety",
-          "Punish Counter sets up a KD +45 safe jump using High Jump normals"
+          "Punish Counter sets up a KD +45 safe jump using High Jump normals",
+          "Has some Juggle potential naturally without Drive Rush (like after OD Seismo for a meterless combo extension)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -1171,15 +1177,15 @@
         "active": 4,
         "recovery": 23,
         "total": 43,
-        "onHit": "1(4)",
-        "onPC": "5(8)",
+        "onHit": "2(5)",
+        "onPC": "6(9)",
         "onBlock": "-4(-1)",
         "onPP": "-25(-22)",
         "dmg": 900,
         "chp": 225,
         "hcWinSpCa": 18,
         "hcWinNotes": "*SA3 or follow-up",
-        "hitstun": 28,
+        "hitstun": 29,
         "blockstun": 23,
         "hitstop": 13,
         "jugLimit": 3,
@@ -1203,6 +1209,7 @@
           "Can be used to slip past certain Projectiles (C. Viper can get clipped in the back by the slower Projectiles) and potentially convert into a full combo on Punish Counter",
           "Solid range for a neutral tool but must be spaced to remain safe on block",
           "Does not count as a Low attack (despite looking like it might)",
+          "+2 on hit and keeps the opponent in range for a strike / throw pressure afterwards",
           "Startup is cancelable into feint after 12F",
           "Cancelable into Tracer Combination (f+PP) on hit or block"
         ],
@@ -1979,22 +1986,22 @@
         "total": 52,
         "onHit": "KD +53",
         "onPC": "KD +53",
-        "onBlock": -8,
+        "onBlock": -6,
         "onPP": -23,
         "FeintOH": "KD +61",
-        "FeintOB": 0,
+        "FeintOB": 2,
         "FFdashOH": "KD +47(+50)",
-        "FFdashOB": "-14(-11)",
+        "FFdashOB": "-12(-9)",
         "dmg": 900,
         "chp": 225,
         "dmgScaling": "20% Start",
         "hcWinSpCa": "8(*18)",
         "hcWinNotes": "*Super Jump",
-        "blockstun": 26,
+        "blockstun": 28,
         "hitstop": 10,
         "jugLimit": 1,
         "jugIncr": 1,
-        "jugStart": 2,
+        "jugStart": 1,
         "DDoH": 7000,
         "DDoB": 2000,
         "DGain": -20000,
@@ -2013,8 +2020,8 @@
           "1-hit OD projectile",
           "Covers a wide distance in front of C. Viper (~50% screen)",
           "Puts opponents into a limited juggle state",
-          "Cannot be feint canceled",
-          "Super Jump cancelable on hit/block only",
+          "Cannot be feint canceled unlike the meterless version",
+          "Super Jump cancelable on hit/block only (SJC is +2 on block and in throw range afterwards if used point-blank)",
           "Important combo extension from Crouch MP",
           "Incurs 20% damage scaling penalty if used as the first hit of a combo",
           "Hitbox is low to the ground, allowing opponent to block when landing from an empty jump"
@@ -2065,7 +2072,8 @@
           "Only the second hit causes a Knockdown (can sometimes trade on the first hit, which can result in a follow-up combo for C. Viper)",
           "Focus + Dash cancel can be a useful way to deal with projectiles at some ranges when the Drive gauge is too low to parry",
           "Useful tool against Drive Impact while in Burnout (though the armor starts too late to work in most DI cancel blockstrings)",
-          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)"
+          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)",
+          "This move cannot be performed if input while still holding down any Punch button on Classic Controls (this is to help prevent accidentally getting this move instead of a SJC feint)"
         ],
         "moveType": "special",
         "movesList": "Special",
@@ -2112,7 +2120,8 @@
           "Crumples the opponent on Punish Counter (airborne state, +8 before opponent falls to the ground)",
           "Only the first hit gains extra damage on Punish Counter",
           "Only the second hit causes a Knockdown (can sometimes trade on the first hit, which can result in a follow-up combo for C. Viper)",
-          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)"
+          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)",
+          "This move cannot be performed if input while still holding down any Punch button on Classic Controls (this is to help prevent accidentally getting this move instead of a SJC feint)"
         ],
         "moveType": "special",
         "i": 49
@@ -2158,7 +2167,8 @@
           "Crumples the opponent on hit (airborne state, +25 before opponent falls to the ground)",
           "Only the first hit gains extra damage on Punish Counter",
           "Only the second hit causes a Knockdown (can sometimes trade on the first hit, which can result in a follow-up combo for C. Viper)",
-          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)"
+          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)",
+          "This move cannot be performed if input while still holding down any Punch button on Classic Controls (this is to help prevent accidentally getting this move instead of a SJC feint)"
         ],
         "moveType": "special",
         "i": 50
@@ -2204,7 +2214,8 @@
           "Buttons can be held to extend the armor and dash cancel frames (up to frame 57) and changing various properties of the move (see the lvl 2 / lvl 3 versions of this move for more details)",
           "Only the first hit gains extra damage on Punish Counter",
           "Only the second hit causes a Knockdown (can sometimes trade on the first hit, which can result in a follow-up combo for C. Viper)",
-          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)"
+          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)",
+          "This move cannot be performed if input while still holding down any Punch button on Classic Controls (this is to help prevent accidentally getting this move instead of a SJC feint)"
         ],
         "moveType": "special",
         "movesList": "Special",
@@ -2251,7 +2262,8 @@
           "Crumples the opponent on Punish Counter (airborne state, +8 before opponent falls to the ground)",
           "Only the first hit gains extra damage on Punish Counter",
           "Only the second hit causes a Knockdown (can sometimes trade on the first hit, which can result in a follow-up combo for C. Viper)",
-          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)"
+          "-17 on Punish Counter if only the first hit reaches the opponent (e.g. absorbing a ranged Dhalsim poke)",
+          "This move cannot be performed if input while still holding down any Punch button on Classic Controls (this is to help prevent accidentally getting this move instead of a SJC feint)"
         ],
         "moveType": "special",
         "i": 52
@@ -2347,6 +2359,7 @@
           "This High Jump functions like OD Specials, momentarily freezing the Drive Gauge's passive build-up, but still allowing C. Viper to build back some of the Drive Gauge she just spent on the follow-up hits",
           "Because the pre-jump frames 2-6 are Special cancelable, it means C. Viper can effectively make all her normals (except Sweep, Overhead, and f+HK) Special cancelable (even when they're not Special cancelable normals)",
           "The upwards direction has to be input no later than 8F after any downwards direction in order to execute this Super Jump",
+          "Execution requirements are relaxed when canceled from a normal that is not otherwise special-cancelable (most notably crouch MK / crouch LK which can perform a SJC by tapping Up from a crouching state)",
           "Can perform safe jump setups with High Jump (requires KD Advantage of +45)",
           "BUG?: Burn Kicks (grounded or airborne) cannot be easily buffered into like all the other Specials performed from a Super Jump Cancel, but rather the Kick input has to be delayed until after the Super Jump script starts, and the Grounded Burn Kick versions can only be executed if the Kick is input on frames 2-3 of the pre-jump frames (this is a 2F window that's required for many of C. Viper's optimal damage conversions - For some reason, there is no button buffer accepted on frame 1 of the Super Jump script)"
         ],

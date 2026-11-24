@@ -122,7 +122,8 @@
           "Large but brief hurtbox extension 1F before active frames which is strike invincible (cannot counter-poke projectiles)",
           "Causes a crumple-like state on Punish Counter (opponent is in a grounded state for +5 frames before going airborne)",
           "Puts airborne opponents into a limited juggle state on Punish Counter",
-          "Lily's most important combo tool after a stand LP Punish Counter"
+          "Lily's most important combo tool after a stand LP Punish Counter",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -386,7 +387,8 @@
           "Cannot hit cross-up (behind Lily)",
           "Puts airborne opponents into a limited juggle state on Counter-Hit or Punish Counter",
           "Hit confirmable even on just the second hit by itself",
-          "This button alone can win tournaments"
+          "This button alone can win tournaments",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -879,7 +881,8 @@
           "su"
         ],
         "extraInfo": [
-          "Good range with incredibly strong hitbox priority, fully cancelable and hit confirmable makes this a key normal for Lily in the neutral and in her combos"
+          "Good range with incredibly strong hitbox priority, fully cancelable and hit confirmable makes this a key normal for Lily in the neutral and in her combos",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -930,7 +933,8 @@
           "Quite far range for a fully cancelable normal",
           "Forces stand on hit",
           "Not an anti-air (sadly you can't homerun your enemies)",
-          "Puts airborne opponents into a limited juggle state (the follow-up HP hits can all juggle afterwards as well)"
+          "Puts airborne opponents into a limited juggle state (the follow-up HP hits can all juggle afterwards as well)",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "F",

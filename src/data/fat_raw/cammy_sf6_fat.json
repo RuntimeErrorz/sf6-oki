@@ -118,7 +118,8 @@
         "extraInfo": [
           "Great whiff punish and combo tool with strong hitbox priority",
           "Good starter from Drive Rush that maintains significant forward momentum",
-          "Hit confirmable into the HK Target Combo"
+          "Hit confirmable into the HK Target Combo",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -553,7 +554,7 @@
           "Puts airborne opponents into a limited juggle state",
           "Cancelable into Cannon Strike (Divekick) and Level 2 Super",
           "Low blockstun leads to an interruptible blockstring gap when canceled",
-          "Shifts the normal jumping hurtbox upward during start-up (helps with avoiding some attacks)"
+          "Projectile invincible on lower body (legs) on frames 6-28"
         ],
         "moveType": "normal",
         "moveMotion": "U",
@@ -589,7 +590,8 @@
         "airmove": true,
         "extraInfo": [
           "Spikes down airborne opponents",
-          "Good hitbox priority for vertical approach"
+          "Great hitbox priority for vertical approach",
+          "Projectile invincible on lower body (legs) on frames 8-35"
         ],
         "moveType": "normal",
         "moveMotion": "U",
@@ -656,7 +658,7 @@
         "airmove": true,
         "extraInfo": [
           "Good air-to-air",
-          "Shifts the normal jumping hurtbox upward during start-up (helps with avoiding some attacks)"
+          "Projectile invincible on lower body (legs) on frames 7-30"
         ],
         "moveType": "normal",
         "moveMotion": "U",
@@ -688,7 +690,8 @@
         "atkLvl": "M",
         "airmove": true,
         "extraInfo": [
-          "Decent air-to-air and good hitbox priority for a horizontal approach"
+          "Decent air-to-air and good hitbox priority for a horizontal approach",
+          "Projectile invincible on lower body (back leg) on frames 10-35"
         ],
         "moveType": "normal",
         "moveMotion": "U",
@@ -737,7 +740,8 @@
           "Good anti-air against vertical approaches",
           "Combos into naturally from jabs",
           "Plus on block and can frame trap into stand / crouch LP with much better strike/throw pressure when used out of Drive Rush",
-          "Leads into the HK target combo launcher (17F hit confirm window if you're cracked out on Red Bull)"
+          "Although this move has strong frame advantage against grounded opponents, active frames 4-5 whiff on Crouching opponents as Cammy punches above her head (if you want to meaty with it, keep in mind active frame 3 is the last frame that can connect on a crouching opponent, resulting in +6 on Hit / +3 on Block)",
+          "Leads into the HK target combo launcher (17F hit confirm window)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1992,7 +1996,8 @@
         "extraInfo": [
           "Airborne on frames 7-40 (Forced Knockdown state)",
           "Lower body Projectile invincible on frames 7-40",
-          "Trajectory depends on button strength",
+          "Trajectory depends on button strength (LP: Higher and shorter range | MP: Medium height and range | HP: Low height and far range)",
+          "Modern Controls: Trajectory depends on direction (db+SP: Higher and shorter range | d+SP: Medium height and range | df+SP: Low height and far range)",
           "Cancelable into follow-ups on frames 20-40"
         ],
         "moveType": "special",
@@ -2032,6 +2037,7 @@
           "Airborne on frames 7-40 (Forced Knockdown state)",
           "Lower body Projectile invincible on frames 7-40",
           "Trajectory depends on button combinations (LP+MP = LP | LP+HP = MP | MP+HP=HP)",
+          "Modern Controls: Trajectory depends on direction (db+Auto SP: Higher and shorter range | d+Auto SP: Medium height and range | df+Auto SP: Low height and far range)",
           "Cancelable into enhanced OD follow-ups on frames 20-40"
         ],
         "moveType": "special",

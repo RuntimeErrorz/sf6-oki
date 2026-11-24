@@ -65,7 +65,7 @@
         "SA2oB": 3,
         "onPP": -16,
         "dmg": 700,
-        "hcWinSpCa": 15,
+        "hcWinSpCa": 16,
         "hcWinNotes": "*Super only",
         "hitstun": 21,
         "blockstun": 14,
@@ -133,7 +133,8 @@
           "Mostly a combo tool (hitboxes not ideal for poking or anti-airing)",
           "Forces stand",
           "Last 2 active frames whiff on grounded opponents (only hits the air above Blanka)",
-          "+5F extra recovery frames (22F) on whiff"
+          "+5F extra recovery frames (22F) on whiff",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -232,7 +233,8 @@
         ],
         "extraInfo": [
           "+3F extra recovery frames (20F) on whiff",
-          "Forward movement and low pushback makes it useful in some cancel routes"
+          "Forward movement and low pushback makes it useful in some cancel routes",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -271,7 +273,7 @@
         "extraInfo": [
           "Forces stand",
           "Combo tool as well as a solid anti-air on later active frames and also a good oki / meaty tool",
-          "Launches airborne opponents into a limited juggle state on Counter-Hit / Punish Counter",
+          "Launches airborne opponents into a limited juggle state on Counter-Hit / Punish Counter (much higher launch height on Punish Counter)",
           "Active frames 7-9 can hit cross-up (behind Blanka) unlike most anti-air tools in the game",
           "The brief extended leg hurtbox on frame 6 of start-up (1F before active) is strike invincible (cannot counter-poke projectiles)",
           "3F fewer recovery frames (15F) on block/parry"
@@ -503,7 +505,8 @@
         "extraInfo": [
           "Good frame advantage on hit for a cancelable crouch MK (can be used as a combo tool)",
           "+2F extra recovery frames (18F) on whiff",
-          "Incurs 20% damage scaling penalty if used as the first hit of a combo"
+          "Incurs 20% damage scaling penalty if used as the first hit of a combo",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -555,6 +558,7 @@
         "onHit": "3~9",
         "onPC": "7~13",
         "onBlock": "-1~5",
+        "onPP": "-8(-2)",
         "dmg": 300,
         "hitstun": 13,
         "blockstun": 9,
@@ -587,6 +591,7 @@
         "onHit": "5~11 (KD)",
         "onPC": "9~15 (KD)",
         "onBlock": "1~7",
+        "onPP": "-8(-2)",
         "dmg": 700,
         "hcWinSpCa": "until land",
         "hitstun": 15,
@@ -625,6 +630,7 @@
         "onHit": "5~15 (KD)",
         "onPC": "9~19 (KD)",
         "onBlock": "1~11",
+        "onPP": "-12(-2)",
         "dmg": 800,
         "hitstun": 19,
         "blockstun": 15,
@@ -660,6 +666,7 @@
         "onHit": "10~15 (KD)",
         "onPC": "14~19 (KD)",
         "onBlock": "6~11",
+        "onPP": "-7(-2)",
         "dmg": 800,
         "hitstun": 19,
         "blockstun": 15,
@@ -695,6 +702,7 @@
         "onHit": "5~9",
         "onPC": "9~13",
         "onBlock": "1~5",
+        "onPP": "-6(-2)",
         "dmg": 300,
         "hitstun": 19,
         "blockstun": 15,
@@ -730,6 +738,7 @@
         "onHit": "7~13",
         "onPC": "11~17",
         "onBlock": "3~9",
+        "onPP": "-8(-2)",
         "dmg": 500,
         "hitstun": 13,
         "blockstun": 9,
@@ -762,6 +771,7 @@
         "onHit": "8~15",
         "onPC": "12~19",
         "onBlock": "4~11",
+        "onPP": "-9(-2)",
         "dmg": 800,
         "hitstun": 17,
         "blockstun": 13,
@@ -870,8 +880,8 @@
         "cmnName": "b+MK",
         "startup": 9,
         "active": 6,
-        "recovery": 12,
-        "total": 26,
+        "recovery": "12(16)",
+        "total": "26(30)",
         "onHit": 8,
         "onPC": 12,
         "onBlock": 2,
@@ -905,12 +915,14 @@
         "extraInfo": [
           "No head hurtbox on frames 1-3",
           "Head hurtbox is invincible to airborne strikes on frames 4-14",
+          "+4F extra recovery (16F) on whiff",
           "Blanka's main frametrap / combo tool / anti-air",
           "Tons of active frames and good frame advantage makes this a very strong oki / meaty tool",
           "Has a very lenient cancel window making this very easy to hit confirm (20F hit confirm window)",
           "Pretty good horizontal anti-air",
           "This button does everything",
-          "Whiffs on crouching from further away (needs to be up close for the crouch hitbox to connect)"
+          "Whiffs on crouching from further away (needs to be up close for the crouch hitbox to connect)",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1435,7 +1447,7 @@
         "startup": 10,
         "active": "2(3)2(3)2~",
         "recovery": "15(17)",
-        "total": "25(38~95)",
+        "total": "25(38)",
         "onHit": "KD +39",
         "onPC": "KD +39",
         "onBlock": -3,
@@ -1464,7 +1476,7 @@
           "Strike hitbox",
           "+2F extra recovery frames (17F) on whiff",
           "Total duration is only 25F on hit/block since Blanka goes straight into recovery frames on hit/block and skips the later hits",
-          "Can hold the button down for extra electricity hits on whiff only",
+          "Can hold the button down for extra electricity hits on whiff only (these extended active frames have improved properties if they connect with the opponent)",
           "Activates Blanka Chan dolls to start running towards the opponent"
         ],
         "moveType": "special",
@@ -1472,6 +1484,60 @@
         "moveButton": "P",
         "movesList": "Special",
         "i": 38
+      },
+      "Electric Thunder (hold)": {
+        "moveName": "Electric Thunder (hold)",
+        "plnCmd": "qcb+P (hold)",
+        "numCmd": "214P (hold)",
+        "ezCmd": "SP / qcb+A (hold)",
+        "cmnName": "Electricity (hold)",
+        "startup": "10(23~)",
+        "active": "2(3)2(3)2(1)2(3)2(3)2(3)2(2)3(3)2(3)2(3)2(3)2(3)2(3)2(3)2",
+        "recovery": 16,
+        "total": "37~95",
+        "onHit": "KD +41",
+        "onPC": "KD +41",
+        "onBlock": 2,
+        "onPP": -14,
+        "dmg": "1000 (400*600)",
+        "chp": "310 (60x4*70)",
+        "hcWinSpCa": 40,
+        "blockstun": "14*14*14*21",
+        "hitstop": "5*5*5*18(21)",
+        "jugLimit": "1*10",
+        "jugIncr": "2*0",
+        "jugStart": 1,
+        "range": 1.07,
+        "DDoH": "7500 (5000*2500)",
+        "DDoB": "6000 (1500x4)",
+        "DGain": "3500 (1500*2000) / 6000 (1500x4)",
+        "SelfSoH": "1000 (500x2)",
+        "SelfSoB": "1000 (250x4)",
+        "OppSoH": "700 (350x2)",
+        "OppSoB": "500 (125x4)",
+        "atkLvl": "H",
+        "xx": [
+          "su3"
+        ],
+        "projectile": true,
+        "extraInfo": [
+          "Can only be performed by whiffing the first 3 hits of Electric Thunder (extension will not come out if any of the first 3 hits connect)",
+          "Mainly used as a meaty on the opponent's wakeup (requires at least +21 knockdown advantage)",
+          "Button must be held at least 23 frames (startup is functionally 23F to get the extended version)",
+          "Fully held attack has 15 hits but ends immediately upon releasing the button (holding for exactly 22F starts the held version but ends before any active frames come out, resulting in a 1F faster whiff animation than the unheld version)",
+          "Projectile hitbox (but triggers screen freeze with 1F recovery when Perfect Parried like a strike)",
+          "On block, hits 4 times regardless of which active frame connects and deals a good amount of Drive Gauge damage",
+          "Very useful pressure tool against burned out opponents (leaves Blanka +6 on Block and deals significant chip damage, and can only lose to fully invincible Level 2 or Level 3 Supers)",
+          "On hit, transitions to a 2nd launching hit and gives the same +41 KD advantage regardless of which active frame connects (2nd hit extends a huge hitbox to ensure it connects)",
+          "Puts opponent into a limited juggle state (can juggle into Vertical Roll or Level 1 Super)",
+          "Has a lenient hitconfirm window to cancel into Level 3 Super",
+          "When absorbed by armor, hits rapidly in succession before transitioning to the on-hit version when armor is broken",
+          "Activates Blanka Chan dolls to start running towards the opponent"
+        ],
+        "moveType": "special",
+        "moveMotion": "QCB",
+        "moveButton": "P",
+        "i": 39
       },
       "OD Electric Thunder": {
         "moveName": "OD Electric Thunder",
@@ -1517,13 +1583,13 @@
           "+2F extra recovery frames (17F) on whiff",
           "Total duration is only 25F on block since Blanka goes straight into recovery frames on block and skips the extra hits",
           "On Hit; Blanka does a follow-up hit that launches the opponent into a limited juggle state (and greatly extends the hit confirm cancel window)",
-          "Can hold the button down for extra electricity hits on whiff only",
+          "Can hold the button down for extra electricity hits on whiff only (does not enhance the properties like the held meterless version)",
           "Activates Blanka Chan dolls to start bouncing 3 times and then start running towards the opponent (the doll can hit the target once with each bounce)"
         ],
         "moveType": "special",
         "moveMotion": "QCB",
         "moveButton": "2P",
-        "i": 39
+        "i": 40
       },
       "LP Rolling Attack": {
         "moveName": "LP Rolling Attack",
@@ -1572,7 +1638,7 @@
         "moveButton": "LP",
         "chargeDirection": "B",
         "movesList": "Special",
-        "i": 40
+        "i": 41
       },
       "MP Rolling Attack": {
         "moveName": "MP Rolling Attack",
@@ -1620,7 +1686,7 @@
         "moveMotion": "F",
         "moveButton": "MP",
         "chargeDirection": "B",
-        "i": 41
+        "i": 42
       },
       "HP Rolling Attack": {
         "moveName": "HP Rolling Attack",
@@ -1668,7 +1734,7 @@
         "moveMotion": "F",
         "moveButton": "HP",
         "chargeDirection": "B",
-        "i": 42
+        "i": 43
       },
       "OD Rolling Attack": {
         "moveName": "OD Rolling Attack",
@@ -1725,7 +1791,7 @@
         "moveMotion": "F",
         "moveButton": "2P",
         "chargeDirection": "B",
-        "i": 43
+        "i": 44
       },
       "LK Vertical Rolling Attack": {
         "moveName": "LK Vertical Rolling Attack",
@@ -1770,7 +1836,7 @@
         "moveButton": "LK",
         "chargeDirection": "D",
         "movesList": "Special",
-        "i": 44
+        "i": 45
       },
       "MK Vertical Rolling Attack": {
         "moveName": "MK Vertical Rolling Attack",
@@ -1814,7 +1880,7 @@
         "moveMotion": "U",
         "moveButton": "MK",
         "chargeDirection": "D",
-        "i": 45
+        "i": 46
       },
       "HK Vertical Rolling Attack": {
         "moveName": "HK Vertical Rolling Attack",
@@ -1858,7 +1924,7 @@
         "moveMotion": "U",
         "moveButton": "HK",
         "chargeDirection": "D",
-        "i": 46
+        "i": 47
       },
       "OD Vertical Rolling Attack": {
         "moveName": "OD Vertical Rolling Attack",
@@ -1901,7 +1967,7 @@
         "moveMotion": "U",
         "moveButton": "2K",
         "chargeDirection": "D",
-        "i": 47
+        "i": 48
       },
       "LK Backstep Rolling Attack": {
         "moveName": "LK Backstep Rolling Attack",
@@ -1941,7 +2007,7 @@
         "moveMotion": "HCB",
         "moveButton": "LK",
         "movesList": "Special",
-        "i": 48
+        "i": 49
       },
       "MK Backstep Rolling Attack": {
         "moveName": "MK Backstep Rolling Attack",
@@ -1981,7 +2047,7 @@
         "moveType": "special",
         "moveMotion": "HCB",
         "moveButton": "MK",
-        "i": 49
+        "i": 50
       },
       "HK Backstep Rolling Attack": {
         "moveName": "HK Backstep Rolling Attack",
@@ -2020,7 +2086,7 @@
         "moveType": "special",
         "moveMotion": "HCB",
         "moveButton": "HK",
-        "i": 50
+        "i": 51
       },
       "OD Backstep Rolling Attack": {
         "moveName": "OD Backstep Rolling Attack",
@@ -2070,7 +2136,7 @@
         "moveType": "special",
         "moveMotion": "HCB",
         "moveButton": "2K",
-        "i": 51
+        "i": 52
       },
       "Aerial Rolling Attack (air)": {
         "moveName": "Aerial Rolling Attack (air)",
@@ -2116,7 +2182,7 @@
         "moveButton": "1P",
         "chargeDirection": "B",
         "movesList": "Special",
-        "i": 52
+        "i": 53
       },
       "OD Aerial Rolling Attack (air)": {
         "moveName": "OD Aerial Rolling Attack (air)",
@@ -2162,7 +2228,7 @@
         "moveMotion": "F",
         "moveButton": "2P",
         "chargeDirection": "B",
-        "i": 53
+        "i": 54
       },
       "LK Wild Hunt": {
         "moveName": "LK Wild Hunt",
@@ -2191,7 +2257,7 @@
         "moveMotion": "QCF",
         "moveButton": "LK",
         "movesList": "Special",
-        "i": 54
+        "i": 55
       },
       "MK Wild Hunt": {
         "moveName": "MK Wild Hunt",
@@ -2219,7 +2285,7 @@
         "moveType": "special",
         "moveMotion": "QCF",
         "moveButton": "MK",
-        "i": 55
+        "i": 56
       },
       "HK Wild Hunt": {
         "moveName": "HK Wild Hunt",
@@ -2247,7 +2313,7 @@
         "moveType": "special",
         "moveMotion": "QCF",
         "moveButton": "HK",
-        "i": 56
+        "i": 57
       },
       "OD Wild Hunt": {
         "moveName": "OD Wild Hunt",
@@ -2281,7 +2347,7 @@
         "moveType": "special",
         "moveMotion": "QCF",
         "moveButton": "2K",
-        "i": 57
+        "i": 58
       },
       "Blanka-chan Bomb": {
         "moveName": "Blanka-chan Bomb",
@@ -2312,7 +2378,7 @@
         "moveMotion": "DD",
         "moveButton": "1P",
         "movesList": "Special",
-        "i": 58
+        "i": 59
       },
       "Blanka-chan Bomb (Charge)": {
         "moveName": "Blanka-chan Bomb (Charge)",
@@ -2351,7 +2417,7 @@
         ],
         "moveType": "special",
         "movesList": "Special",
-        "i": 59
+        "i": 60
       },
       "Blanka-chan Bomb (OD Charge)": {
         "moveName": "Blanka-chan Bomb (OD Charge)",
@@ -2394,7 +2460,7 @@
         ],
         "moveType": "special",
         "movesList": "Special",
-        "i": 60
+        "i": 61
       },
       "Blanka-chan Bomb (SA1 Charge)": {
         "moveName": "Blanka-chan Bomb (SA1 Charge)",
@@ -2434,7 +2500,7 @@
         ],
         "moveType": "special",
         "movesList": "Special",
-        "i": 61
+        "i": 62
       },
       "Shout of Earth": {
         "moveName": "Shout of Earth",
@@ -2468,7 +2534,7 @@
         "extraInfo": [
           "Strike and Throw invincible on frames 1-9",
           "Armor Break",
-          "Projectile hitbox that hits on both sides of Blanka (the hitbox is low enough to the ground for Empty jumps to safely block it)",
+          "Projectile hitbox that hits on both sides of Blanka (the hitbox is low to the ground and can lose to Empty Jumps or Low Crush attacks)",
           "Depletes 0.5 Drive Bar on hit for the opponent",
           "Significantly better KD Advantage when juggled into",
           "Activates Blanka-chan dolls and sends them flying towards the opponent hitting 5 times and making this Super plus on block (minimum +8 on block)",
@@ -2478,7 +2544,7 @@
         "moveMotion": "DQCF",
         "moveButton": "1P",
         "movesList": "Super",
-        "i": 62
+        "i": 63
       },
       "Lightning Beast": {
         "moveName": "Lightning Beast",
@@ -2507,7 +2573,7 @@
         "moveButton": "1P",
         "antiAirMove": true,
         "movesList": "Super",
-        "i": 63
+        "i": 64
       },
       "Ground Shave Cannonball": {
         "moveName": "Ground Shave Cannonball",
@@ -2546,7 +2612,7 @@
         "moveMotion": "DQCF",
         "moveButton": "1K",
         "movesList": "Super",
-        "i": 64
+        "i": 65
       },
       "Ground Shave Cannonball (Critical Art)": {
         "moveName": "Ground Shave Cannonball (Critical Art)",
@@ -2586,7 +2652,7 @@
         "moveMotion": "DQCF",
         "moveButton": "1K",
         "movesList": "Super",
-        "i": 65
+        "i": 66
       }
     },
     "Super Install": {
@@ -2605,14 +2671,14 @@
         "chp": 100,
         "hcWinSpCa": 41,
         "hcWinNotes": "*Rolling Cannon followup; reaching the ground ends cancel window",
-        "DDoH": 2000,
-        "DDoB": 1000,
-        "DGain": "1000(500)",
         "blockstun": "17(18)",
         "hitstop": 15,
         "jugLimit": 99,
         "jugIncr": 2,
         "jugStart": 1,
+        "DDoH": 2000,
+        "DDoB": 1000,
+        "DGain": "1000(500)",
         "atkLvl": "H",
         "xx": [
           "sp"
@@ -2654,17 +2720,17 @@
         "onPP": -14,
         "dmg": 900,
         "chp": 225,
-        "DDoH": 5000,
-        "DDoB": 2000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 13,
         "hitstop": "18 / 15(14)",
         "jugLimit": 1,
         "jugIncr": 2,
         "jugStart": 1,
         "range": "0.71~1.07",
+        "DDoH": 5000,
+        "DDoB": 2000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "xx": [
           "su3"
@@ -2673,7 +2739,7 @@
           "Strike hitbox",
           "+2F extra recovery frames (17F) on whiff",
           "Total duration is only 25F on hit/block since Blanka goes straight into recovery frames on hit/block and skips the later hits",
-          "Can hold the button down for extra electricity hits on whiff only",
+          "Can hold the button down for extra electricity hits on whiff only (these extended active frames have improved properties if they connect with the opponent)",
           "Activates Blanka Chan dolls to start running towards the opponent"
         ],
         "moveType": "special",
@@ -2681,6 +2747,58 @@
         "moveButton": "P",
         "movesList": "Special",
         "i": 38
+      },
+      "Electric Thunder (hold)": {
+        "moveName": "Electric Thunder (hold)",
+        "plnCmd": "qcb+P (hold)",
+        "numCmd": "214P (hold)",
+        "ezCmd": "SP / qcb+A (hold)",
+        "cmnName": "Electricity (hold)",
+        "startup": "10(23~)",
+        "active": "2(3)2(3)2(1)2(3)2(3)2(3)2(2)3(3)2(3)2(3)2(3)2(3)2(3)2(3)2",
+        "recovery": 16,
+        "total": "37~95",
+        "onHit": "KD +41",
+        "onPC": "KD +41",
+        "onBlock": 2,
+        "onPP": -14,
+        "dmg": "1100 (500*600)",
+        "chp": "335 (60x4*95)",
+        "hcWinSpCa": 40,
+        "blockstun": "14*14*14*21",
+        "hitstop": "5*5*5*18(21)",
+        "jugLimit": "1*10",
+        "jugIncr": "2*0",
+        "jugStart": 1,
+        "range": 1.07,
+        "DDoH": "7500 (5000*2500)",
+        "DDoB": "6000 (1500x4)",
+        "DGain": "3500 (1500*2000) / 6000 (1500x4)",
+        "OppSoH": "700 (350x2)",
+        "OppSoB": "500 (125x4)",
+        "atkLvl": "H",
+        "xx": [
+          "su3"
+        ],
+        "projectile": true,
+        "extraInfo": [
+          "Can only be performed by whiffing the first 3 hits of Electric Thunder (extension will not come out if any of the first 3 hits connect)",
+          "Mainly used as a meaty on the opponent's wakeup (requires at least +21 knockdown advantage)",
+          "Button must be held at least 23 frames (startup is functionally 23F to get the extended version)",
+          "Fully held attack has 15 hits but ends immediately upon releasing the button (holding for exactly 22F starts the held version but ends before any active frames come out, resulting in a 1F faster whiff animation than the unheld version)",
+          "Projectile hitbox (but triggers screen freeze with 1F recovery when Perfect Parried like a strike)",
+          "On block, hits 4 times regardless of which active frame connects",
+          "Very useful pressure tool against burned out opponents (leaves Blanka +6 on Block and deals significant chip damage, and can only lose to fully invincible Level 2 or Level 3 Supers)",
+          "On hit, transitions to a 2nd launching hit and gives the same +41 KD advantage regardless of which active frame connects (2nd hit extends a huge hitbox to ensure it connects)",
+          "Puts opponent into a limited juggle state (can juggle into Vertical Roll or Level 1 Super)",
+          "Has a lenient hitconfirm window to cancel into Level 3 Super",
+          "When absorbed by armor, hits rapidly in succession before transitioning to the on-hit version when armor is broken",
+          "Activates Blanka Chan dolls to start running towards the opponent"
+        ],
+        "moveType": "special",
+        "moveMotion": "QCB",
+        "moveButton": "P",
+        "i": 39
       },
       "OD Electric Thunder": {
         "moveName": "OD Electric Thunder",
@@ -2698,17 +2816,17 @@
         "onPP": -14,
         "dmg": "(1100) 500*600",
         "chp": 125,
-        "DDoH": "2500*2500 (5000)",
-        "DDoB": 4000,
-        "DGain": -20000,
-        "OppSoH": "350*350 (700)",
-        "OppSoB": 125,
         "blockstun": 20,
         "hitstop": "15*25 / 20",
         "jugLimit": "1*10",
         "jugIncr": "3*0",
         "jugStart": "1*1",
         "range": "1.07~1.15",
+        "DDoH": "2500*2500 (5000)",
+        "DDoB": 4000,
+        "DGain": -20000,
+        "OppSoH": "350*350 (700)",
+        "OppSoB": 125,
         "atkLvl": "H",
         "xx": [
           "su3"
@@ -2719,13 +2837,13 @@
           "+2F extra recovery frames (17F) on whiff",
           "Total duration is only 25F on block since Blanka goes straight into recovery frames on block and skips the extra hits",
           "On Hit; Blanka does a follow-up hit that launches the opponent into a limited juggle state (and greatly extends the hit confirm cancel window)",
-          "Can hold the button down for extra electricity hits on whiff only",
+          "Can hold the button down for extra electricity hits on whiff only (does not enhance the properties like the held meterless version)",
           "Activates Blanka Chan dolls to start bouncing 3 times and then start running towards the opponent (3-hit OD version)"
         ],
         "moveType": "special",
         "moveMotion": "QCB",
         "moveButton": "2P",
-        "i": 39
+        "i": 40
       },
       "LP Rolling Attack": {
         "moveName": "LP Rolling Attack",
@@ -2746,17 +2864,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "58(56)",
         "hcWinNotes": "*Rolling Cannon OnHit(Block)",
-        "DDoH": 5000,
-        "DDoB": 4000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 20,
         "hitstop": 20,
         "jugLimit": 3,
         "jugIncr": 1,
         "jugStart": 3,
         "range": "0.558~1.67",
+        "DDoH": 5000,
+        "DDoB": 4000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "xx": [
           "su3"
@@ -2776,7 +2894,7 @@
         "moveButton": "LP",
         "chargeDirection": "B",
         "movesList": "Special",
-        "i": 40
+        "i": 41
       },
       "MP Rolling Attack": {
         "moveName": "MP Rolling Attack",
@@ -2797,17 +2915,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "58(56)",
         "hcWinNotes": "*Rolling Cannon OnHit(Block)",
-        "DDoH": 5000,
-        "DDoB": 4000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 20,
         "hitstop": 20,
         "jugLimit": 3,
         "jugIncr": 1,
         "jugStart": 3,
         "range": "1.072~2.556",
+        "DDoH": 5000,
+        "DDoB": 4000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "xx": [
           "su3"
@@ -2827,7 +2945,7 @@
         "moveMotion": "F",
         "moveButton": "MP",
         "chargeDirection": "B",
-        "i": 41
+        "i": 42
       },
       "HP Rolling Attack": {
         "moveName": "HP Rolling Attack",
@@ -2848,17 +2966,17 @@
         "dmgScaling": "20% Start / 10% Immediate",
         "hcWinSpCa": "58(56)",
         "hcWinNotes": "*Rolling Cannon OnHit(Block)",
-        "DDoH": 5000,
-        "DDoB": 6000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 20,
         "hitstop": 20,
         "jugLimit": 3,
         "jugIncr": 1,
         "jugStart": 3,
         "range": "0.85~3.79",
+        "DDoH": 5000,
+        "DDoB": 6000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "xx": [
           "su3"
@@ -2878,7 +2996,7 @@
         "moveMotion": "F",
         "moveButton": "HP",
         "chargeDirection": "B",
-        "i": 42
+        "i": 43
       },
       "OD Rolling Attack": {
         "moveName": "OD Rolling Attack",
@@ -2899,17 +3017,17 @@
         "dmgScaling": "20% Start",
         "hcWinSpCa": 42,
         "hcWinNotes": "*Rolling Cannon on block only",
-        "DDoH": 5000,
-        "DDoB": 10000,
-        "DGain": -20000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 20,
         "hitstop": "20(17)",
         "jugLimit": 1,
         "jugIncr": 1,
         "jugStart": 2,
         "range": "1.478~4.94",
+        "DDoH": 5000,
+        "DDoB": 10000,
+        "DGain": -20000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "xx": [
           "su3"
@@ -2932,7 +3050,7 @@
         "moveMotion": "F",
         "moveButton": "2P",
         "chargeDirection": "B",
-        "i": 43
+        "i": 44
       },
       "LK Vertical Rolling Attack": {
         "moveName": "LK Vertical Rolling Attack",
@@ -2953,17 +3071,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "60(51)",
         "hcWinNotes": "*Rolling Cannon OnHit(Block)",
-        "DDoH": 5000,
-        "DDoB": 4000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 18,
         "hitstop": 20,
         "jugLimit": 3,
         "jugIncr": 3,
         "jugStart": 1,
         "range": "0.63 (1st)",
+        "DDoH": 5000,
+        "DDoB": 4000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "extraInfo": [
           "Trajectory: 45° degree up-forward",
@@ -2983,7 +3101,7 @@
         "moveButton": "LK",
         "chargeDirection": "D",
         "movesList": "Special",
-        "i": 44
+        "i": 45
       },
       "MK Vertical Rolling Attack": {
         "moveName": "MK Vertical Rolling Attack",
@@ -3004,17 +3122,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "60(52)",
         "hcWinNotes": "*Rolling Cannon OnHit(Block)",
-        "DDoH": 5000,
-        "DDoB": 4000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 18,
         "hitstop": 20,
         "jugLimit": 3,
         "jugIncr": 3,
         "jugStart": 1,
         "range": "0.59 (1st)",
+        "DDoH": 5000,
+        "DDoB": 4000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "extraInfo": [
           "Trajectory: 65° degree up-forward",
@@ -3032,7 +3150,7 @@
         "moveMotion": "U",
         "moveButton": "MK",
         "chargeDirection": "D",
-        "i": 45
+        "i": 46
       },
       "HK Vertical Rolling Attack": {
         "moveName": "HK Vertical Rolling Attack",
@@ -3053,17 +3171,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "60(52)",
         "hcWinNotes": "*Rolling Cannon OnHit(Block)",
-        "DDoH": 5000,
-        "DDoB": 4000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 18,
         "hitstop": 20,
         "jugLimit": 3,
         "jugIncr": 3,
         "jugStart": 1,
         "range": "0.50 (1st)",
+        "DDoH": 5000,
+        "DDoB": 4000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "extraInfo": [
           "Trajectory: 90° degree straight up",
@@ -3081,7 +3199,7 @@
         "moveMotion": "U",
         "moveButton": "HK",
         "chargeDirection": "D",
-        "i": 46
+        "i": 47
       },
       "OD Vertical Rolling Attack": {
         "moveName": "OD Vertical Rolling Attack",
@@ -3102,16 +3220,16 @@
         "dmgScaling": "40% Start / 10% Immediate",
         "hcWinSpCa": 82,
         "hcWinNotes": "*Rolling Cannon on hit only",
-        "DDoB": 4000,
-        "DGain": -20000,
-        "OppSoH": "350*350 (700)",
-        "OppSoB": 125,
         "blockstun": 18,
         "hitstop": "14*12 / 20",
         "jugLimit": "6*8",
         "jugIncr": "1*10",
         "jugStart": "1*1",
         "range": "0.85 (1st)",
+        "DDoB": 4000,
+        "DGain": -20000,
+        "OppSoH": "350*350 (700)",
+        "OppSoB": 125,
         "atkLvl": "H",
         "extraInfo": [
           "Trajectory: 75° degree up-forward",
@@ -3128,7 +3246,7 @@
         "moveMotion": "U",
         "moveButton": "2K",
         "chargeDirection": "D",
-        "i": 47
+        "i": 48
       },
       "LK Backstep Rolling Attack": {
         "moveName": "LK Backstep Rolling Attack",
@@ -3148,17 +3266,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "22(18)",
         "hcWinNotes": "*Rolling Cannon",
-        "DDoH": 5000,
-        "DDoB": 8000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "hitstun": 20,
         "blockstun": 14,
         "hitstop": 15,
         "jugLimit": 5,
         "jugIncr": 1,
         "jugStart": 1,
+        "DDoH": 5000,
+        "DDoB": 8000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "extraInfo": [
           "Can hit cross-up",
@@ -3171,7 +3289,7 @@
         "moveMotion": "HCB",
         "moveButton": "LK",
         "movesList": "Special",
-        "i": 48
+        "i": 49
       },
       "MK Backstep Rolling Attack": {
         "moveName": "MK Backstep Rolling Attack",
@@ -3192,17 +3310,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "23(19)",
         "hcWinNotes": "*Rolling Cannon",
-        "DDoH": 5000,
-        "DDoB": 8000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "hitstun": 20,
         "blockstun": 14,
         "hitstop": 15,
         "jugLimit": 5,
         "jugIncr": 1,
         "jugStart": 1,
+        "DDoH": 5000,
+        "DDoB": 8000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "extraInfo": [
           "Can hit cross-up",
@@ -3214,7 +3332,7 @@
         "moveType": "special",
         "moveMotion": "HCB",
         "moveButton": "MK",
-        "i": 49
+        "i": 50
       },
       "HK Backstep Rolling Attack": {
         "moveName": "HK Backstep Rolling Attack",
@@ -3234,17 +3352,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "22(18)",
         "hcWinNotes": "*Rolling Cannon",
-        "DDoH": 5000,
-        "DDoB": 8000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "hitstun": 19,
         "blockstun": 15,
         "hitstop": 15,
         "jugLimit": 5,
         "jugIncr": 1,
         "jugStart": 1,
+        "DDoH": 5000,
+        "DDoB": 8000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "extraInfo": [
           "Can hit cross-up",
@@ -3256,7 +3374,7 @@
         "moveType": "special",
         "moveMotion": "HCB",
         "moveButton": "HK",
-        "i": 50
+        "i": 51
       },
       "OD Backstep Rolling Attack": {
         "moveName": "OD Backstep Rolling Attack",
@@ -3277,11 +3395,6 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "36(19)",
         "hcWinNotes": "*Rolling Cannon, downward hit only",
-        "DDoH": "1000*2000x2 (5000)",
-        "DDoB": "2000*4000x2 (10000)",
-        "DGain": -20000,
-        "OppSoH": "210*245x2 (700)",
-        "OppSoB": "75*87x2 (249)",
         "hitstun": "21(18)",
         "blockstun": "17*17(14)",
         "hitstop": "12*13*15",
@@ -3289,6 +3402,11 @@
         "jugIncr": "1*1*1",
         "jugStart": "1*1*1",
         "range": "0.733 (1st)",
+        "DDoH": "1000*2000x2 (5000)",
+        "DDoB": "2000*4000x2 (10000)",
+        "DGain": -20000,
+        "OppSoH": "210*245x2 (700)",
+        "OppSoB": "75*87x2 (249)",
         "atkLvl": "H",
         "extraInfo": [
           "Can hit cross-up",
@@ -3300,7 +3418,7 @@
         "moveType": "special",
         "moveMotion": "HCB",
         "moveButton": "2K",
-        "i": 51
+        "i": 52
       },
       "Aerial Rolling Attack (air)": {
         "moveName": "Aerial Rolling Attack (air)",
@@ -3320,17 +3438,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "22(17)",
         "hcWinNotes": "*Rolling Cannon; no cancel at minimum height",
-        "DDoH": 5000,
-        "DDoB": 4000,
-        "DGain": 2000,
-        "OppSoH": 700,
-        "OppSoB": 250,
         "blockstun": 16,
         "hitstop": 15,
         "jugLimit": 5,
         "jugIncr": 5,
         "jugStart": 1,
         "range": "?",
+        "DDoH": 5000,
+        "DDoB": 4000,
+        "DGain": 2000,
+        "OppSoH": 700,
+        "OppSoB": 250,
         "atkLvl": "H",
         "airmove": true,
         "extraInfo": [
@@ -3353,7 +3471,7 @@
         "moveButton": "1P",
         "chargeDirection": "B",
         "movesList": "Special",
-        "i": 52
+        "i": 53
       },
       "OD Aerial Rolling Attack (air)": {
         "moveName": "OD Aerial Rolling Attack (air)",
@@ -3373,17 +3491,17 @@
         "dmgScaling": "10% Start / 10% Immediate",
         "hcWinSpCa": "72(66) / 17",
         "hcWinNotes": "*Rolling Cannon, OnHit / OnBlock",
-        "DDoH": "2500*2500 (5000)",
-        "DDoB": 4000,
-        "DGain": -20000,
-        "OppSoH": "630*280 (910)",
-        "OppSoB": 225,
         "blockstun": 20,
         "hitstop": "15*13",
         "jugLimit": "6*7",
         "jugIncr": "1*0",
         "jugStart": "1*1",
         "range": "?",
+        "DDoH": "2500*2500 (5000)",
+        "DDoB": 4000,
+        "DGain": -20000,
+        "OppSoH": "630*280 (910)",
+        "OppSoB": 225,
         "atkLvl": "H",
         "airmove": true,
         "extraInfo": [
@@ -3405,7 +3523,7 @@
         "moveMotion": "F",
         "moveButton": "2P",
         "chargeDirection": "B",
-        "i": 53
+        "i": 54
       },
       "Shout of Earth": {
         "moveName": "Shout of Earth",
@@ -3424,22 +3542,22 @@
         "dmg": 2200,
         "chp": 500,
         "dmgScaling": "30% Minimum",
-        "DDoH": 5000,
-        "DDoB": 2500,
-        "SelfSoH": -10000,
-        "SelfSoB": -10000,
         "blockstun": 42,
         "hitstop": "[20]",
         "jugLimit": 99,
         "jugIncr": 1,
         "jugStart": 1,
         "range": "?",
+        "DDoH": 5000,
+        "DDoB": 2500,
+        "SelfSoH": -10000,
+        "SelfSoB": -10000,
         "atkLvl": "H",
         "projectile": true,
         "extraInfo": [
           "Strike and Throw invincible on frames 1-9",
           "Armor Break",
-          "Projectile hitbox that hits on both sides of Blanka (the hitbox is low enough to the ground for Empty jumps to safely block it)",
+          "Projectile hitbox that hits on both sides of Blanka (the hitbox is low to the ground and can lose to Empty Jumps or Low Crush attacks)",
           "Depletes 0.5 Drive Bar on hit for the opponent",
           "Significantly better KD Advantage when juggled into",
           "Activates Blanka-chan dolls and sends them flying towards the opponent hitting 5 times and making this Super plus on block (minimum +8 on block)",
@@ -3449,7 +3567,7 @@
         "moveMotion": "DQCF",
         "moveButton": "1P",
         "movesList": "Super",
-        "i": 62
+        "i": 63
       }
     }
   },

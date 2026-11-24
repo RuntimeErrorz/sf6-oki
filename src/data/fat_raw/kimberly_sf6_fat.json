@@ -86,7 +86,8 @@
           "tc"
         ],
         "extraInfo": [
-          "Has a MP > HP Target Combo follow-up (Bread and Butter combo tool)"
+          "Has a MP > HP Target Combo follow-up (Bread and Butter combo tool)",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -132,7 +133,8 @@
           "Strong poke and shimmy tool that's hit confirmable (17F hit confirm window)",
           "Incredibly strong whiff punish tool with its forward movement and big staggering state on Punish Counter (+23) which allows Kimberly to combo with whatever she wants",
           "The edge of the hitbox is raised upward, making it more vulnerable to low-profile pokes",
-          "The brief extended hand hurtbox on frame 8 of start-up (1F before active) is strike invincible (cannot counter-poke projectiles)"
+          "The brief extended hand hurtbox on frame 8 of start-up (1F before active) is strike invincible (cannot counter-poke projectiles)",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -394,7 +396,8 @@
           "Decent anti-air",
           "Can't hit cross-up (behind Kimberly)",
           "Has a lot of combo and juggle applications via Drive Rush",
-          "Kimberly's best button for Run Stop pressure"
+          "Kimberly's best button for Run Stop pressure",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -2830,6 +2833,7 @@
         "airmove": true,
         "extraInfo": [
           "Strike Throw (can be combo'd into)",
+          "Can be input during any jump direction (unlike most airborne specials that are limited to forward and/or neutral jumps)",
           "Can be input via the Tiger Knee motion to perform it instantly off the ground",
           "20F landing recovery frames on whiff (frames 1-15 are in a crouching state)"
         ],
@@ -2864,7 +2868,7 @@
         "airmove": true,
         "extraInfo": [
           "Strike Throw (can be combo'd into)",
-          "Incurs 20% damage scaling penalty if used as the first hit of a combo",
+          "Can be input during any jump direction (unlike most airborne specials that are limited to forward and/or neutral jumps)",
           "Can be input via the Tiger Knee motion to perform it instantly off the ground",
           "Puts the opponent into a limited juggle state (OTG bounce)",
           "20F landing recovery frames on whiff (frames 1-15 are in a crouching state)",
@@ -3001,7 +3005,7 @@
         "moveName": "Soaring Bushin Scramble (air)",
         "plnCmd": "qcb,qcb+P (air)",
         "numCmd": "214214P (air)",
-        "ezCmd": "b+SP+H / qcb,qcb+M (air)",
+        "ezCmd": "SP+H / qcb,qcb+M (air)",
         "cmnName": "Super Art Level 2 (air)",
         "startup": "13(2)",
         "active": "until landing",
@@ -3208,7 +3212,8 @@
           "tc"
         ],
         "extraInfo": [
-          "Has a MP > HP Target Combo follow-up (Bread and Butter combo tool)"
+          "Has a MP > HP Target Combo follow-up (Bread and Butter combo tool)",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -3254,7 +3259,8 @@
           "Strong poke and shimmy tool that's hit confirmable (17F hit confirm window)",
           "Incredibly strong whiff punish tool with its forward movement and big staggering state on Punish Counter (+23) which allows Kimberly to combo with whatever she wants",
           "The edge of the hitbox is raised upward, making it more vulnerable to low-profile pokes",
-          "The brief extended hand hurtbox on frame 8 of start-up (1F before active) is strike invincible (cannot counter-poke projectiles)"
+          "The brief extended hand hurtbox on frame 8 of start-up (1F before active) is strike invincible (cannot counter-poke projectiles)",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -3516,7 +3522,8 @@
           "Decent anti-air",
           "Can't hit cross-up (behind Kimberly)",
           "Has a lot of combo and juggle applications via Drive Rush",
-          "Kimberly's best button for Run Stop pressure"
+          "Kimberly's best button for Run Stop pressure",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",

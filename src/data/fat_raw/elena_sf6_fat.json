@@ -344,7 +344,8 @@
         ],
         "extraInfo": [
           "Combo / Poke / Buffer tool with good range",
-          "Not an ideal anti-air despite looking like one"
+          "Not an ideal anti-air despite looking like one",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -394,10 +395,12 @@
           "Core combo and anti-air tool",
           "Forces stand on hit (important for Rhino Horn combo routes)",
           "Cannot hit cross-up (behind Elena)",
-          "Either hit causes an air reset when used as an anti-air (results in very little frame advantage if the first hit connects)",
+          "Second hit puts airborne opponents into a limited juggle state (this won't connect when the first hit causes an air reset) giving Elena some combo potential when anti-airing early with crouch HP so only the 2nd hit connects",
+          "Both hits connect after a Drive Impact crumple or wall splat for improved juggle damage",
+          "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits",
           "Special / Drive Rush cancel occurs on the second hit (even if this hit whiffs)",
           "Incurs 20% damage scaling penalty if used as the first hit of a combo",
-          "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits"
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -454,13 +457,13 @@
         "total": "27(29)",
         "onHit": 4,
         "onPC": 8,
-        "onBlock": -4,
+        "onBlock": -3,
         "onPP": -19,
         "dmg": 600,
         "dmgScaling": "20% Start",
         "hcWinTc": 15,
         "hitstun": 23,
-        "blockstun": 17,
+        "blockstun": 18,
         "hitstop": 11,
         "range": "1.669~1.726",
         "DDoH": 4000,
@@ -477,7 +480,8 @@
         "extraInfo": [
           "+2F extra recovery frames (18F) on whiff or block",
           "Incurs 20% damage scaling penalty if used as the first hit of a combo",
-          "Links into crouch LP, but is always punishable by the opponent's 4F normal at this range"
+          "Moves forward on startup for a more consistent link into crouch LP",
+          "Decent pressure tool with Drive Rush that leaves Elena +1 on block slightly out of throw range"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -2008,16 +2012,16 @@
         "ezCmd": "d+Auto SP",
         "cmnName": "OD Roll (Whirl)",
         "startup": "15(18)",
-        "recovery": "34 total",
-        "total": 34,
+        "recovery": "29 total",
+        "total": 29,
         "DGain": -20000,
         "extraInfo": [
-          "Gives Elena instant access to the Lynx Whirl (enhanced) follow-ups without requiring a second roll (very useful for combos / pressure / punishing projectiles)",
+          "Gives Elena instant access to the Lynx Whirl (enhanced) follow-ups without requiring a second roll (very useful for combos / pressure / punishing projectiles",
           "Projectile invincible on frames 8-26",
           "Crouch size hurtbox (but still in a Standing state) on frames 3-26",
-          "Total distance traveled: 2.02",
-          "0.93 is the minimun distance traveled (15 frames) before canceling into f+LK Leopard Snap follow-up",
-          "1.19 is the minimum distance traveled (18 frames) before canceling into all the other follow-ups (f+MK Harvest Circle / f+HK Mallet Smash) including additional rolls (Lynx Whirl)",
+          "Total distance traveled: 2.075",
+          "1.01 is the minimun distance traveled (15 frames) before canceling into f+LK Leopard Snap follow-up",
+          "1.28 is the minimum distance traveled (18 frames) before canceling into all the other follow-ups (f+MK Harvest Circle / f+HK Mallet Smash) including additional rolls (Lynx Whirl)",
           "Start-up frames (15/18) refer to the minimum amount of frames that must play out before Elena can execute the follow-ups (Leopard Snap; f+LK follow-up can be executed 3 frames earlier than all the other follow-ups)"
         ],
         "moveType": "special",
@@ -2109,7 +2113,7 @@
         "followUp": true,
         "extraInfo": [
           "Projectile invincible on frames 1-10 (not factoring in the Projectile invincibility frames from the prior Lynx Song roll)",
-          "Extended kick hurtbox is invincible to airborne strikes on frames 8-10 (during the active frames) to help with anti-airing",
+          "Head and extended kick hurtboxes are invincible to airborne strikes on frames 8-10 (during the active frames) to help with anti-airing",
           "Combo / Projectile punish / Situational anti-air tool",
           "Elena loses her Crouch size hurtboxes from the prior Lynx Song (Roll) immediately when she transition into this follow-up",
           "Launches the opponent into a limited juggle state on hit",
@@ -2303,7 +2307,7 @@
         "followUp": true,
         "extraInfo": [
           "Projectile invincible on frames 1-10 (not factoring in the Projectile invincibility frames from the prior Lynx Whirl roll)",
-          "Extended kick hurtbox is invincible to airborne strikes on frames 8-10 (during the active frames) to help with anti-airing",
+          "Head and extended kick hurtboxes are invincible to airborne strikes on frames 8-10 (during the active frames) to help with anti-airing",
           "+2F extra recovery frames (16F) on whiff and block",
           "Combo / Projectile punish / Situational anti-air tool",
           "Elena loses her Crouch size hurtboxes from the prior Lynx Whirl (enhanced Roll) immediately when she transition into this follow-up",

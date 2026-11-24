@@ -84,7 +84,8 @@
           "tc"
         ],
         "extraInfo": [
-          "Primary combo / frametrap tool which also leads into Overhead / Low Target Combo follow-ups"
+          "Primary combo / frametrap tool which also leads into Overhead / Low Target Combo follow-ups",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -100,14 +101,14 @@
         "active": 3,
         "recovery": "17(20)",
         "total": "38(41)",
-        "onHit": "4(6)",
+        "onHit": "5(7)",
         "onPC": "17(19)",
         "onBlock": "1(3)",
         "onPP": "-18(-16)",
         "dmg": 1000,
         "dmgScaling": "20% Start",
         "hcWinSpCa": "17 su (PC: 29)",
-        "hitstun": 24,
+        "hitstun": 25,
         "blockstun": 21,
         "hitstop": 13,
         "jugLimit": 10,
@@ -388,7 +389,8 @@
           "Forces stand on hit",
           "Slow anti-air with very strong anti-air hitbox priority on frames 12-15 but cannot hit cross-up (behind M. Bison)",
           "Launches airborne opponents into a limited juggle state on Counter-Hit / Punish Counter",
-          "Only cancelable on the first 2 active frames"
+          "Only cancelable on the first 2 active frames",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -835,7 +837,8 @@
         "extraInfo": [
           "Forces stand on hit",
           "Primary combo / frametrap / oki tool with very short horizontal range",
-          "Minimal pushback on hit or block is ideal for combos and keeping up-close pressure on block"
+          "Minimal pushback on hit or block is ideal for combos and keeping up-close pressure on block",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "movesList": "Command Normal",
@@ -1240,7 +1243,7 @@
         "jugIncr": 0,
         "jugStart": 1,
         "DDoH": 5000,
-        "DDoB": 3000,
+        "DDoB": "3000(5000)",
         "DGain": 2000,
         "SelfSoH": 500,
         "SelfSoB": 250,
@@ -1255,7 +1258,8 @@
           "Psycho Mine detonates by itself 300 frames (5 seconds) after it is applied",
           "Launches the opponent into a free juggle state on hit (limited juggle state if the opponent is already in the middle of a juggle)",
           "The detonation does not Armor Break, meaning armor moves can be used to blow through the detonation (can also parry the explosion when it triggers)",
-          "The self-detonation counts as a separate hit for damage scaling (unlike the automatic detonation from special moves)"
+          "The self-detonation counts as a separate hit for damage scaling (unlike the automatic detonation from special moves)",
+          "Deals more Drive damage on block when triggered by Backfist Combo or Devil Reverse"
         ],
         "i": 32
       },
@@ -1468,7 +1472,7 @@
         "jugStart": 1,
         "range": "1.239~1.64",
         "DDoH": "8000 (2500x2*3000)",
-        "DDoB": "9000 (3000x3)",
+        "DDoB": "11000 (3000x2*5000)",
         "DGain": "4000 (1000x2*2000)",
         "SelfSoH": "1300 (400x2*500)",
         "SelfSoB": "650 (200x2*250)",
@@ -1516,7 +1520,7 @@
         "jugStart": 1,
         "range": "1.705~2.205",
         "DDoH": "8000 (2500x2*3000)",
-        "DDoB": "9000 (3000x3)",
+        "DDoB": "11000 (3000x2*5000)",
         "DGain": "4500 (1250x2*2000)",
         "SelfSoH": "1700 (600x2*500)",
         "SelfSoB": "850 (300x2*250)",
@@ -1563,7 +1567,7 @@
         "jugStart": 1,
         "range": "2.363~3.088",
         "DDoH": "8000 (2500x2*3000)",
-        "DDoB": "9000 (3000x3)",
+        "DDoB": "11000 (3000x2*5000)",
         "DGain": "4500 (1250x2*2000)",
         "SelfSoH": "1500/1600 (500*500/600*500)",
         "SelfSoB": "750 (250x3)",
@@ -1596,12 +1600,12 @@
         "active": "2(19)1(26)1*1",
         "recovery": 44,
         "total": 107,
-        "onHit": "KD +48",
-        "onPC": "KD +48",
+        "onHit": "KD +55",
+        "onPC": "KD +55",
         "onBlock": -3,
         "onPP": -29,
-        "dmg": 1700,
-        "chp": 425,
+        "dmg": 1800,
+        "chp": 450,
         "hcWinSpCa": "103 su",
         "hcWinNotes": "*4th hit",
         "blockstun": "91 total",
@@ -1611,7 +1615,7 @@
         "jugStart": "1x4",
         "range": "1.745~3.523",
         "DDoH": "10000 (2000x2*3000x2)",
-        "DDoB": "12000 (3000x4)",
+        "DDoB": "14000 (3000x3*5000)",
         "DGain": -20000,
         "SelfSoH": "1500 (300x2*400*500)",
         "SelfSoB": "750 (150x2*200*250)",
@@ -1623,7 +1627,7 @@
           "su3"
         ],
         "extraInfo": [
-          "Launches opponent into limited juggle state on hit which leads into combo extensions",
+          "Launches opponent into limited juggle state on hit which leads into combo extensions anywhere on the screen (notably HP Backfist for another Psycho Mine or OD Double Knee Press for further juggles)",
           "Does not grant frame advantage on block unlike all the other Psycho Mine triggers",
           "Third hit triggers Psycho Mine detonation even on Perfect Parry (punishable 5F gap before explosion hits)"
         ],
@@ -2248,7 +2252,8 @@
           "Still does the follow-up knee on whiff (don't try to whiff punish this to early)",
           "Only cancelable on the second hit (not many uses for this cancel outside of getting through Drive Impact)",
           "Launches the opponent into a limited juggle state on hit",
-          "Counts as 2 hits of damage scaling"
+          "Counts as 2 hits of damage scaling",
+          "First hit causes an OTG bounce on high airborne opponents if the second hit whiffs (prevents the final hit from dropping in juggles)"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2289,17 +2294,18 @@
         "numCmd": "28KK",
         "ezCmd": "d+Auto SP / d,u+AA",
         "cmnName": "OD Rise",
-        "startup": "16~42",
+        "startup": "16~47",
         "recovery": "5 land",
-        "total": 55,
+        "total": 54,
         "DGain": -20000,
         "extraInfo": [
           "Takes 40 frames to charge (holds charge for 10F after leaving charge)",
           "Invincible to throws on frames 1-8",
-          "Airborne on frames 9-50",
-          "Follow-ups possible on frames 17-43 (2F faster than the meterless version)",
+          "Airborne on frames 9-49",
+          "Follow-ups possible on frames 17-47 (2F faster than the meterless version)",
           "Follow-ups will become their respective OD versions without spending any additional Drive Gauge",
-          "Leaps full-screen homing towards the opponent's positioning",
+          "Leaps full-screen homing towards the opponent's position",
+          "Horizontal travel speed depends on distance from opponent (much faster than HK Shadow Rise if performed from long range)",
           "Crouching state on the last landing recovery frame"
         ],
         "moveType": "movement-special",
@@ -2366,7 +2372,7 @@
         "recovery": "12 land",
         "onHit": "HKD +27",
         "onPC": "HKD +27",
-        "onBlock": "4(7)",
+        "onBlock": "4(9)",
         "onPP": "-16(-11)",
         "dmg": "2000(1200)",
         "chp": 100,
@@ -2391,7 +2397,8 @@
           "Transitions into a cinematic follow-up on a grounded hit (this causes the Psycho Mine to dissipate as well)",
           "Puts airborne opponents into a limited OTG juggle state, dealing 800 less damage",
           "Lands near the opponent on block (does not bounce off into follow-ups like the meterless version)",
-          "Forced Knockdown state while airborne"
+          "Forced Knockdown state while airborne",
+          "Can get better advantage on block by inputting it as late as possible before landing"
         ],
         "moveType": "special",
         "moveMotion": "N",
@@ -2564,7 +2571,7 @@
         "jugStart": 4,
         "range": 1.27,
         "DDoH": "10500 (5000*2500*3000)",
-        "DDoB": "12000 (6000*3000x2)",
+        "DDoB": "14000 (6000*3000*5000)",
         "DGain": "5750 (2500*1250*2000)",
         "SelfSoH": "2300 (1200*600*500)",
         "SelfSoB": "1150 (600*300*250)",
@@ -2611,7 +2618,7 @@
         "jugStart": 4,
         "range": 1.3,
         "DDoH": "13000 (3500x2*3000x2)",
-        "DDoB": "13000 (4000*3000x3)",
+        "DDoB": "15000 (4000*3000x2*5000)",
         "DGain": -20000,
         "SelfSoH": "2100 (800*400x2*500)",
         "SelfSoB": "1050 (400*200x2*250)",

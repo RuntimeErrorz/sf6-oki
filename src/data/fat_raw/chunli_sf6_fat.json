@@ -220,7 +220,8 @@
         "extraInfo": [
           "Cannot hit crouching",
           "Solid anti-air",
-          "Cannot hit cross-up (behind Chun-Li)"
+          "Cannot hit cross-up (behind Chun-Li)",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -415,7 +416,8 @@
           "Cannot hit cross-up (behind Chun-Li)",
           "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits",
           "First hit puts airborne opponents into a limited juggle state (second hit air resets them, but can whiff in certain scenarios)",
-          "Cancelable into Serenity Stream (Crouch Stance) with 11F start-up (much worse frame advantage noted in parantheses if you don't immediately do a follow-up from the stance)"
+          "Cancelable into Serenity Stream (Crouch Stance) with 11F start-up (much worse frame advantage noted in parantheses if you don't immediately do a follow-up from the stance)",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -997,7 +999,8 @@
         ],
         "extraInfo": [
           "Short range combo / frametrap tool",
-          "Cancelable into Serenity Stream (Crouch Stance) with 11F start-up (much worse frame advantage noted in parantheses if you don't immediately do a follow-up from the stance)"
+          "Cancelable into Serenity Stream (Crouch Stance) with 11F start-up (much worse frame advantage noted in parantheses if you don't immediately do a follow-up from the stance)",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1276,14 +1279,14 @@
         "total": 51,
         "onHit": 2,
         "onPC": 6,
-        "onBlock": -3,
+        "onBlock": 1,
         "DRoH": 13,
-        "DRoB": 8,
+        "DRoB": 12,
         "onPP": -19,
         "dmg": "900 (400*500)",
         "hcWinSpCa": 27,
-        "hitstun": "31 total",
-        "blockstun": "26 total",
+        "hitstun": "20*23 (31 total)",
+        "blockstun": "16*22 (30 total)",
         "hitstop": "4*12",
         "range": "1.40~1.677",
         "DDoH": "6000 (3000*3000)",
@@ -1306,7 +1309,9 @@
           "Crouch state on first 5F of start-up",
           "Exits Crouch Stance",
           "Fully cancelable (rare property for an Overhead)",
-          "Stance moves do not require charge for specials when canceling"
+          "Plus on block and leaves Chun-Li inside throw range (becomes much more powerful against burned out opponents)",
+          "Stance moves do not require charge for specials when canceling",
+          "Combos into Drive Impact on Punish Counter when canceled (can force Burnout in niche situations, like after an opponent taps Parry but continues to hold crouch block)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -2043,7 +2048,7 @@
         "jugLimit": "1x4",
         "jugIncr": "0x3*1",
         "jugStart": "0x3*1",
-        "range": 1.69,
+        "range": "1.67~1.76",
         "DDoH": 5000,
         "DDoB": "4000 (1000x4)",
         "DGain": "2000 (500x4)",
@@ -2087,7 +2092,7 @@
         "jugLimit": "1x5",
         "jugIncr": "0x4*1",
         "jugStart": "0x4*1",
-        "range": 1.88,
+        "range": "1.88~2.02",
         "DDoH": 5000,
         "DDoB": "4000 (800x5)",
         "DGain": "2000 (400x5)",
@@ -2132,7 +2137,7 @@
         "jugLimit": "1x5",
         "jugIncr": "0x4*1",
         "jugStart": "0x4*1 (Crumple: -1 / PC air: 0)",
-        "range": 1.635,
+        "range": "1.745~1.865",
         "DDoH": 5000,
         "DDoB": "4000 (800x5)",
         "DGain": -20000,
@@ -2150,7 +2155,8 @@
           "Carries over Counter-Hit bonus frame advantage to all hits",
           "Can be followed up on hit / block with an extension by pressing 2 kick buttons (KK) again",
           "Puts the opponent into a Crumple state on a grounded Punish Counter that leads to all sorts of combo extensions (+11 before opponent becomes airborne, followed by airborne juggle frames)",
-          "Puts airborne opponents into a limited juggle state (free juggle state on airborne Punish Counter)"
+          "Puts airborne opponents into a limited juggle state (free juggle state on airborne Punish Counter)",
+          "Long range makes it a useful midscreen juggle option after HK Lightning Kicks"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2560,14 +2566,14 @@
         "total": 45,
         "onHit": "KD +21",
         "onPC": "KD +21",
-        "onBlock": -5,
+        "onBlock": -4,
         "onPP": -21,
         "dmg": 700,
         "chp": 175,
         "dmgScaling": "20% Start",
         "hcWinSpCa": 16,
         "hitstun": 23,
-        "blockstun": 18,
+        "blockstun": 19,
         "hitstop": 13,
         "jugLimit": 5,
         "jugIncr": 1,
@@ -2591,8 +2597,8 @@
           "Crouching state during recovery frames",
           "Incurs a 20% damage scaling penalty if used as the first hit of a combo",
           "Can be spaced safely at max range against most characters and is always safe in Burnout",
-          "Cancel into SA3 does not combo due to the knockdown (but still useful for Burnout chip damage or punishing Drive Impact armor)",
-          "Gives a very short OTG bounce when juggled into for improved KD advantage (but not enough to combo into SA3)"
+          "Cancel into SA3 does not combo on grounded opponents due to the quick knockdown (but still useful for Burnout chip damage or punishing Drive Impact armor)",
+          "Gives a very short OTG bounce when juggled into that gives improved KD advantage or a cancel into SA3"
         ],
         "moveType": "special",
         "moveMotion": "QCB",
@@ -2807,13 +2813,13 @@
         "chp": 113,
         "blockstun": 16,
         "hitstop": "3*8",
-        "jugLimit": "1*2",
+        "jugLimit": "2*2",
         "jugIncr": "0*10",
         "jugStart": "1*10",
         "range": "1.038 (1st)",
         "DDoH": 5000,
         "DDoB": 3000,
-        "DGain": "2000 (1000*1000)",
+        "DGain": "4000 (2000*2000)",
         "SelfSoH": "1000 (500*500)",
         "SelfSoB": 250,
         "OppSoH": "700 (350*350)",
@@ -2823,7 +2829,8 @@
           "Invincible against airborne strikes on frames 1-10",
           "Airborne on frames 8-51 (Forced Knockdown state)",
           "Cannot hit cross-up (behind Chun-Li)",
-          "Chun-Li is in a crouching state during the final recovery frame"
+          "Chun-Li is in a crouching state during the final recovery frame",
+          "Builds twice as much drive gauge on hit compared to the other non-OD versions of Tenshokyaku"
         ],
         "moveType": "special",
         "moveMotion": "DD",
@@ -2862,6 +2869,7 @@
         "atkLvl": "H",
         "extraInfo": [
           "Invincible against airborne strikes on frames 1-10",
+          "Throw invincible on frames 8-9",
           "Airborne on frames 8-69 (Forced Knockdown state)",
           "Cannot hit cross-up (behind Chun-Li)",
           "Chun-Li is in a crouching state during the final recovery frame"

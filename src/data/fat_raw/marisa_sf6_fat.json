@@ -1193,7 +1193,8 @@
         "followUp": true,
         "extraInfo": [
           "Low follow-up",
-          "Hits crouching opponents (the other HK follow-up does not) and keeps the opponent closer for better oki options mid-screen"
+          "Hits crouching opponents (the other HK follow-up does not) and keeps the opponent closer for better oki options mid-screen",
+          "Marisa is in a crouching state during recovery but has standing-sized hurtboxes (can be punished by some moves that normally whiff on crouching, but Marisa will still be crouching unless a Force Stand move is used)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -1292,7 +1293,8 @@
           "Short range but a fantastic combo / pressure / bully tool",
           "+3F extra recovery frames (24F) on whiff",
           "Has some Juggle potential naturally without Drive Rush",
-          "Similar functionality to f+HK (Knee) but with faster start-up at much less range"
+          "Similar functionality to f+HK (Knee) but with faster start-up at much less range",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1346,7 +1348,8 @@
           "Does not benefit extra +1 frame advantage on Hit / Block even if it connects on the second active frame (always +13 oH / 4 oB",
           "Puts airborne opponents into a limited juggle state",
           "Has some Juggle potential naturally without Drive Rush",
-          "Similar functionality to f+HK (Knee) but with faster start-up at much less range"
+          "Similar functionality to f+HK (Knee) but with faster start-up at much less range",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1535,7 +1538,8 @@
           "Good range and fully cancelable with great frame advantage makes this a fantastic combo / pressure / bully tool",
           "Has some Juggle potential naturally without Drive Rush",
           "Similar functionality to b+HP (Magna Bunker) but double the range at the cost of slower start-up",
-          "Great whiff punish tool that moves forward ensuring a link into b+HP for huge damage"
+          "Great whiff punish tool that moves forward ensuring a link into b+HP for huge damage",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "F",
@@ -1590,7 +1594,8 @@
           "Has slightly further range when held fully",
           "Puts airborne opponents into a limited juggle state",
           "Has some Juggle potential naturally without Drive Rush",
-          "Similar functionality to b+HP (Magna Bunker) but double the range at the cost of slower start-up"
+          "Similar functionality to b+HP (Magna Bunker) but double the range at the cost of slower start-up",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "F",
@@ -1949,7 +1954,8 @@
           "Safe on block (-2) when used against an opponent in Burnout",
           "Costs 2 bars of Drive Gauge",
           "If the opponent tries to throw against a wake-up Drive Reversal, it causes a 12F screen freeze and refunds 1 bar of Drive gauge (but does not prevent Burnout)",
-          "Guaranteed to interrupt any Drive Rush canceled normal if performed immediately out of blockstun (unless the opponent reacts with an invincible move or counter)"
+          "Guaranteed to interrupt any Drive Rush canceled normal if performed immediately out of blockstun (unless the opponent reacts with an invincible move or counter)",
+          "Inflicts 4F less hitstop (16F) on block compared to most characters which affects the timing of the opponent's punish"
         ],
         "moveType": "drive",
         "moveMotion": "F",
@@ -3490,7 +3496,7 @@
           "Only triggers cinematic punch on first 3 active frames",
           "Cannot trigger the cinematic punch when hitting OTG",
           "Non-cinematic punch on remaining active frames deals 300 less damage (2600) and is only KD +17",
-          "Triggers a cinematic counter if the armor absorbs a strike or throw on frames 1-27 (projectiles do not trigger this)"
+          "Triggers a cinematic counter if the armor absorbs a strike (including armor breaks) or throw on frames 1-27 (projectiles do not trigger this)"
         ],
         "moveType": "super",
         "moveMotion": "DQCF",
@@ -3529,7 +3535,7 @@
           "Fully invincible on frames 1-10",
           "Armor Break",
           "Depletes 0.5 Drive Bar on hit for the opponent",
-          "This counterattack only activates if the armor absorbs a strike or throw on frames 1-27 on the held version of this Super",
+          "This counterattack only activates if the armor absorbs a strike (including armor breaks) or throw on frames 1-27 on the held version of this Super",
           "When this counter is triggered, it disables the opponent from canceling their move into anything else, making this counterattack guaranteed to punish them in time"
         ],
         "moveType": "super",

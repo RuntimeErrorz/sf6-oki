@@ -124,7 +124,8 @@
         ],
         "extraInfo": [
           "Fantastic combo / poke tool that's hit confirmable with a lot of active frames",
-          "Shoto stand HP privilege"
+          "Shoto stand HP privilege",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -213,7 +214,8 @@
         "extraInfo": [
           "Forces stand on hit making this an important combo / whiff punish tool",
           "Lots of active frames and good hitbox priority makes this a good button for counterpoking / buffering / oki",
-          "Deals more damage than most fully cancelable Medium buttons"
+          "Deals more damage than most fully cancelable Medium buttons",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -347,7 +349,8 @@
           "Fantastic combo / poke / buffer / pressure tool that even combos into itself",
           "Topmost hurtboxes on frames 1-8 are vulnerable only to airborne attacks (this is to discourage its use as an anti-air)",
           "+2 extra recovery frames (16F) on whiff",
-          "When spaced out properly (1.53~1.57) away from the opponent, you can delay cancel (usually a 2F window timing) into LK Tatsu (QCB+LK) and follow-up into MK Tatsu (QCB+MK) for good damage and oki"
+          "When spaced out properly (1.53~1.57) away from the opponent, you can delay cancel (usually a 2F window timing) into LK Tatsu (QCB+LK) and follow-up into MK Tatsu (QCB+MK) for good damage and oki",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -392,7 +395,8 @@
           "Good anti-air tool for vertical approaches but cannot hit cross-up (behind Akuma)",
           "Forces stand on hit making this an important combo / whiff punish tool as well",
           "Only cancelable on the first 3 active frames",
-          "Has +1 extra hitstun (28) on first 3 active frames"
+          "Has +1 extra hitstun (28) on first 3 active frames",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -1686,13 +1690,13 @@
         "total": "77(82)",
         "onHit": "KD +69",
         "onPC": "KD +69",
-        "onBlock": 20,
+        "onBlock": 21,
         "onPP": 22,
         "dmg": "1350 (250x3*600)",
         "chp": "336 (62x3*150)",
         "dmgScaling": "20% Start / Combo (2 hits)",
         "hcWinSpCa": 12,
-        "blockstun": "42 total",
+        "blockstun": "14x3*18 (43 total)",
         "hitstop": "5*5*5*10",
         "jugLimit": "1*1*1*6",
         "jugIncr": "0*0*0*2",
@@ -1719,7 +1723,7 @@
           "Extended arm hurtbox is Projectile invincible for as long as Akuma is charging the fireball (there's also an extended arms and leg hurtbox on frame 13 and until the end)",
           "Puts the opponent into a limited juggle state on hit",
           "+5 extra recovery frames (26F) when the projectile does not hit the opponent within the first 21 active frames",
-          "Extremely high block advantage allows Akuma to dash forward for +1 pressure or create a true blockstring with Drive Rush normals"
+          "Extremely high block advantage allows Akuma to dash forward for +2 strike / throw pressure or create a true blockstring with Drive Rush normals"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -1786,13 +1790,13 @@
         "total": "52(57)",
         "onHit": "KD +69",
         "onPC": "KD +69",
-        "onBlock": 20,
+        "onBlock": 21,
         "onPP": 22,
         "dmg": "1350 (250x3*600)",
         "chp": "336 (62x3*150)",
         "dmgScaling": "20% Start / Combo (2 hits)",
         "hcWinSpCa": 12,
-        "blockstun": "42 total",
+        "blockstun": "14x3*18 (43 total)",
         "hitstop": "5*5*5*10",
         "jugLimit": "1*1*1*6",
         "jugIncr": "0*0*0*2",
@@ -1817,7 +1821,7 @@
           "Extended arm hurtbox is Projectile invincible for as long as Akuma is charging the fireball (there's also an extended arms and leg hurtbox on frame 10 and until the end)",
           "Puts the opponent into a limited juggle state on hit",
           "+5 extra recovery frames (26F) when the projectile does not hit the opponent within the first 21 active frames",
-          "Extremely high block advantage allows Akuma to dash forward for +1 pressure or create a true blockstring with Drive Rush normals"
+          "Extremely high block advantage allows Akuma to dash forward for +2 strike / throw pressure or create a true blockstring with Drive Rush normals"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -1829,7 +1833,7 @@
         "moveName": "Zanku Hadoken",
         "plnCmd": "qcf+P (air)",
         "numCmd": "236P (air)",
-        "ezCmd": "qcf+A (air)",
+        "ezCmd": "SP / qcf+A (air)",
         "cmnName": "Air Fireball",
         "startup": 13,
         "recovery": "9(2) land",
@@ -2614,7 +2618,7 @@
         "atkLvl": "H",
         "extraInfo": [
           "Airborne on frames 8-72 (Forced Knockdown state)",
-          "Can hit crouch (unlike the LK/MK versions)",
+          "Can hit crouch (unlike the LK/MK versions) but cannot hit behind Akuma",
           "6F less recovery frames (35F instead of 41F) on HIT only"
         ],
         "moveType": "special",
@@ -2634,11 +2638,11 @@
         "total": 63,
         "onHit": "KD +47",
         "onPC": "KD +47",
-        "onBlock": -17,
-        "onPP": "-25(-49)",
+        "onBlock": "-17(-32)",
+        "onPP": "-25(-46)",
         "dmg": "1000 (200x3*100*300)",
         "chp": 250,
-        "blockstun": "34 total",
+        "blockstun": "34(17) total",
         "hitstop": "6*2*1*4*13",
         "jugLimit": "10*11*12*13*14",
         "jugIncr": "1x2*0x2*1",
@@ -2654,7 +2658,9 @@
         "atkLvl": "H",
         "extraInfo": [
           "Airborne on frames 5-44 (Forced Knockdown state)",
-          "Cannot hit crouch or behind Akuma",
+          "Can only hit crouching opponent on the 4th active frame of the first hit (effectively 16F start-up against crouching opponents with much worse block advantage)",
+          "Cannot combo naturally from light normals if the opponent is crouching",
+          "Cannot hit cross-up (behind Akuma)",
           "Performs an extra kick on HIT only that launches the opponent into a limited juggle state"
         ],
         "moveType": "special",
@@ -2666,7 +2672,7 @@
         "moveName": "Aerial Tatsumaki Zanku-kyaku",
         "plnCmd": "qcb+K (air)",
         "numCmd": "214K (air)",
-        "ezCmd": "qcb+A (air)",
+        "ezCmd": "b+SP / qcb+A (air)",
         "cmnName": "Air Tatsu",
         "startup": 11,
         "active": "2(5)2(5)2",
@@ -2715,7 +2721,7 @@
         "moveName": "OD Aerial Tatsumaki Zanku-kyaku",
         "plnCmd": "qcb+KK (air)",
         "numCmd": "214KK (air)",
-        "ezCmd": "qcb+AA (air)",
+        "ezCmd": "b+Auto SP / qcb+AA (air)",
         "cmnName": "OD Air Tatsu",
         "startup": 11,
         "active": "2(1)3(1)3(1)3(2)2",
@@ -3218,13 +3224,13 @@
         "numCmd": "6KKK",
         "ezCmd": "f+LMH",
         "cmnName": "Forward Teleport",
-        "startup": "23 (~)",
+        "startup": "21 (~)",
         "recovery": 51,
         "total": 51,
         "extraInfo": [
           "Distance travelled forward: 3.663 (about half-screen)",
           "No form of invincibility whatsoever",
-          "Can be canceled into Oboro Throw (Command Grab follow-up) on frames 24-38",
+          "Can be canceled into Oboro Throw (Command Grab follow-up) on frames 22-38",
           "No collision boxes on frames 17-35",
           "Can travel through the opponents attacks by shifting Akuma's hurtboxes into their bodies for a brief moment, or just by traveling through the opponent to the other side",
           "Command Grab follow-up can be executed from both sides of the opponent, even if Akuma has already travelled behind the opponent",
@@ -3242,10 +3248,10 @@
         "numCmd": "6KKK > LPLK",
         "ezCmd": "f+LMH > LM",
         "cmnName": "Forward Teleport > Command Grab",
-        "startup": "23+8",
+        "startup": "21+8",
         "active": 3,
         "recovery": 50,
-        "total": "60(83)",
+        "total": "60(81)",
         "onHit": "HKD +20",
         "onPC": "HKD +20",
         "dmg": "2200(2900)",
@@ -3260,7 +3266,7 @@
         "extraInfo": [
           "Command Grab",
           "Range: 1.076 + distance travelled (max range: 3.697)",
-          "Minimum total start-up of 31 frames (up to 45 if the follow-up is delayed)",
+          "Minimum total start-up of 29 frames (up to 45 if the follow-up is delayed)",
           "Command Grab follow-up can be executed from both sides of the opponent, even if Akuma has already travelled behind the opponent",
           "Performs an extra hit on Punish Counter resulting in 700 extra damage (2900 damage total)"
         ],

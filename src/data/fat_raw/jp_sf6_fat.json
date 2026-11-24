@@ -129,7 +129,8 @@
           "Has some juggle potential naturally without Drive Rush",
           "Large but brief hurtbox extension 1F before active frames which is strike invincible (cannot counter-poke projectiles)",
           "Has slightly extended hurtboxes for the entire recovery frames",
-          "Counts as 2 hits of damage scaling when used as the start of a combo"
+          "Counts as 2 hits of damage scaling when used as the start of a combo",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -216,7 +217,8 @@
         ],
         "extraInfo": [
           "Solid range combo tool that's fully cancelable",
-          "Lifts up the hurtbox of his extended foot on frames 2-10 making this a strong poke against low attacks"
+          "Lifts up the hurtbox of his extended foot on frames 2-10 making this a strong poke against low attacks",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -402,7 +404,8 @@
           "Strong vertical anti-air",
           "Cannot hit cross-up (behind JP)",
           "Extremely short horizontal range (mostly for anti-airing)",
-          "Has naturally high juggle limit without Drive Rush"
+          "Has naturally high juggle limit without Drive Rush",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -896,7 +899,8 @@
           "su"
         ],
         "extraInfo": [
-          "Fully cancelable combo tool that also has a Target Combo extension"
+          "Fully cancelable combo tool that also has a Target Combo extension",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -947,7 +951,8 @@
         "extraInfo": [
           "Fully cancelable combo tool",
           "1F gap on block between hits",
-          "Counts as 2 hits of damage scaling"
+          "Counts as 2 hits of damage scaling",
+          "Combos into Drive Impact when the second hit lands as a Counter-hit (useful to force Burnout from a frame trap)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -998,7 +1003,8 @@
         "followUp": true,
         "extraInfo": [
           "Fully cancelable",
-          "Cannot combo into the Overhead / Low follow-ups without a Counter-Hit or Punish Counter on the second hit (HP)"
+          "Cannot combo into the Overhead / Low follow-ups without a Counter-Hit or Punish Counter on the second hit (HP)",
+          "Combos into Drive Impact when the second hit lands as a Counter-hit (useful to force Burnout from a frame trap)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -1409,6 +1415,7 @@
         "extraInfo": [
           "1-hit projectile hitbox",
           "Button strength determines the distance at which the spike spawns (LP (Classic) / L (Modern): 30% screen length | MP (Classic) / M (Modern): 60% screen length | HP (Classic) / H (Modern): 90% screen length)",
+          "Modern Controls: When using the SP (Special) button function, the distance of the spike can be chosen depending on which direction is held within 10 frames of start-up (Back: Light version 30% screen length | Neutral: Medium version 60% screen length | Forward: Heavy version for 90% screen length)",
           "The spike appears from the ground travelling upwards (takes 3F to reach max height)",
           "Multifunctional tool that's good for zoning / juggling / pressure / chip damage, as well a good oki tool with its plentiful active frames and strong frame advantage on block when meaty",
           "Launches opponent into a limited juggle state on hit",
@@ -1461,6 +1468,7 @@
         "extraInfo": [
           "Two separate 1-hit OD projectile hitboxes",
           "Spike placements depends on which 2 button strengths are used (LPMP (Classic) / LM (Modern): Close | LPHP (Classic) / LH (Modern): Mid | MPHP (Classic) / MH (Modern): Far)",
+          "Modern Controls: When using the Auto+SP (OD Special) button function, the distance of the spike can be chosen depending on which direction is held within 10 frames of start-up (Back: Light version 30% screen length | Neutral: Medium version 60% screen length | Forward: Heavy version for 90% screen length)",
           "The spike appears from the ground travelling upwards (takes 3F to reach max height)",
           "Multifunctional tool that's good for zoning / juggling / pressure / chip damage, as well a good oki tool with its plentiful active frames and strong frame advantage on block when meaty",
           "Launches opponent into a limited juggle state on hit (can always combo into another meterless Triglav if both hits connect)",

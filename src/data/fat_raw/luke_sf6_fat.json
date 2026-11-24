@@ -127,7 +127,8 @@
         "extraInfo": [
           "Great range combo / poke / whiff punish tool",
           "Always a true blockstring when canceled into MP Sand Blast (Medium Fireball) for decent drive gauge damage",
-          "Has 1F less recovery (22F) on block only"
+          "Has 1F less recovery (22F) on block only",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -382,7 +383,8 @@
           "Only cancelable on the first active frame",
           "No invincibility against airborne strikes (like most other crouch HPs) but has decent anti-air hitboxes for horizontal approaches",
           "Cannot hit cross-up (behind Luke)",
-          "Suffers 15% damage scaling penalty when used in the middle of a combo"
+          "Suffers 15% damage scaling penalty when used in the middle of a combo",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -799,7 +801,8 @@
         ],
         "extraInfo": [
           "Luke pulls back his hurtboxes on frames 5-12 during start-up (great shimmy tool)",
-          "Fully cancelable"
+          "Fully cancelable",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout after a successful throw bait)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1708,7 +1711,7 @@
         "onBlock": -27,
         "onPP": -42,
         "dmg": "1000 (800)",
-        "chp": 225,
+        "chp": 250,
         "blockstun": 17,
         "hitstop": 15,
         "jugLimit": "15(17)",
@@ -2391,7 +2394,9 @@
         "total": 45,
         "extraInfo": [
           "Cancels into follow-ups on frames 12-32",
-          "Luke is in a Counter-Hit state during the run"
+          "Luke is in a Counter-Hit state during the run",
+          "Total distance traveled: 2.23",
+          "0.82 is the minimun distance traveled (12 frames) before canceling into a follow-up"
         ],
         "moveType": "special",
         "moveMotion": "QCF",
@@ -2507,7 +2512,9 @@
           "Has one hit of armor on frames 3-35 (the armor does not carry through into the follow-ups)",
           "Cancels into follow-ups on frames 11-32",
           "Luke is in a Punish Counter state during the run (armor break or throw)",
-          "Active frames listed refers to the armor duration"
+          "Active frames listed refers to the armor duration",
+          "Total distance traveled: 2.47",
+          "0.75 is the minimun distance traveled (11 frames) before canceling into a follow-up"
         ],
         "moveType": "special",
         "moveMotion": "QCF",

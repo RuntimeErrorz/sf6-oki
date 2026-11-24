@@ -130,7 +130,8 @@
         "extraInfo": [
           "Forces stand",
           "Solid whiff punish tool",
-          "Knocks down opponent on hit into a juggle state (KD +29) when chained into during Feng Shui Engine (Super Art Level 2)"
+          "Knocks down opponent on hit into a juggle state (KD +29) when chained into during Feng Shui Engine (Super Art Level 2)",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -221,7 +222,8 @@
           "Deals the full 700 damage if only the 2nd hit connects",
           "Very good when used in combination with Drive Rush",
           "Only first hit is cancelable and has VERY high hitstun (even combos into HK Fuha stock + launcher)",
-          "Both hits become cancelable during SA2 (FSE)"
+          "Both hits become cancelable during SA2 (FSE)",
+          "Combos naturally into Drive Impact when first hit is canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -356,7 +358,8 @@
         "extraInfo": [
           "Great combo/buffer tool as well as an anti-air for horizontal approaches",
           "+1F extra recovery frame (15F) on whiff",
-          "The top half of the hitbox can only hit airborne opponents (less effective as a counterpoke against some high-angled attacks)"
+          "The top half of the hitbox can only hit airborne opponents (less effective as a counterpoke against some high-angled attacks)",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -407,7 +410,8 @@
           "Solid anti-air (Punish Counter launches airborne opponents into a free juggle state)",
           "Cannot hit cross-up (behind Juri)",
           "Launches opponent on hit into a juggle state (KD +34) when chained into and becomes jump cancelable on Hit while in Feng Shui Engine (Super Art Level 2)",
-          "All of Juri's air normals cause a juggle state after jump canceling from crouch HP during Feng Shui Engine (Super Art Level 2)"
+          "All of Juri's air normals cause a juggle state after jump canceling from crouch HP during Feng Shui Engine (Super Art Level 2)",
+          "Combos naturally into Drive Impact when canceled (great option to force Burnout)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -492,7 +496,8 @@
         ],
         "extraInfo": [
           "Solid low poke / buffer tool with good range",
-          "Incurs a 20% damage scaling penalty if used as the first hit of a combo"
+          "Incurs a 20% damage scaling penalty if used as the first hit of a combo",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "D",
@@ -831,7 +836,8 @@
         ],
         "extraInfo": [
           "Very useful combo tool as it keeps Juri closer when canceled from (including FSE chain cancels)",
-          "Hitting a juggled opponent (notably after OD Fuhajin) maintains the juggle state"
+          "Hitting a juggled opponent (notably after OD Fuhajin) maintains the juggle state",
+          "Combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "F",
@@ -920,7 +926,8 @@
           "First hit has more hitstun for combos/cancels",
           "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits",
           "Puts airborne opponents into a limited juggle state",
-          "Knocks down opponent on hit into a juggle state (KD +40) when chained into during Feng Shui Engine (Super Art Level 2)"
+          "Knocks down opponent on hit into a juggle state (KD +40) when chained into during Feng Shui Engine (Super Art Level 2)",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when either hit is canceled (useful to force Burnout from a whiff punish / Perfect Parry or after reacting to the Counter-hit)"
         ],
         "moveType": "normal",
         "moveMotion": "F",
@@ -970,10 +977,11 @@
         "extraInfo": [
           "First hit forces stand on hit",
           "Both hits are cancelable (combos naturally into qcf+MK for a hit-confirmable extension)",
-          "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits (can link directly into SA1 on Punish Counter)",
+          "Carries over Counter-Hit / Punish Counter bonus frame advantage to both hits (can link into various follow-ups on Counter-Hit or Punish Counter)",
           "First hit puts airborne opponents into a limited juggle state",
           "Second hit puts airborne opponents into a limited OTG juggle state (+34 KD at worst)",
-          "Knocks down opponent on hit into an OTG juggle state (KD +39) when chained into during Feng Shui Engine (Super Art Level 2)"
+          "Knocks down opponent on hit into an OTG juggle state (KD +39) when chained into during Feng Shui Engine (Super Art Level 2)",
+          "Combos into Drive Impact on Counter-hit/Punish Counter when second hit is canceled (useful to force Burnout from a whiff punish / Perfect Parry or after reacting to the Counter-hit)"
         ],
         "moveType": "normal",
         "moveMotion": "B",
@@ -1672,13 +1680,13 @@
         "jugIncr": "1*2",
         "jugStart": "1*1",
         "range": "?",
-        "DDoH": "5000 \\n(2500*2500)",
-        "DDoB": "3000 \\n(1500*1500)",
+        "DDoH": "5000 \n(2500*2500)",
+        "DDoB": "3000 \n(1500*1500)",
         "DGain": -20000,
-        "SelfSoH": "600 \\n(300*300)",
-        "SelfSoB": "300 \\n(150*150)",
-        "OppSoH": "420 \\n(210*210)",
-        "OppSoB": "150 \\n(75*75)",
+        "SelfSoH": "600 \n(300*300)",
+        "SelfSoB": "300 \n(150*150)",
+        "OppSoH": "420 \n(210*210)",
+        "OppSoB": "150 \n(75*75)",
         "atkLvl": "H",
         "xx": [
           "su2",
@@ -1915,9 +1923,9 @@
         "jugIncr": "1*1",
         "jugStart": "1*1",
         "range": "2.613~3.771",
-        "DDoH": "5000 \\n(2500*2500)",
-        "DDoB": "5000 \\n(2500*2500)",
-        "DGain": "2000 \\n(1000*1000)",
+        "DDoH": "5000 \n(2500*2500)",
+        "DDoB": "5000 \n(2500*2500)",
+        "DGain": "2000 \n(1000*1000)",
         "SelfSoH": "700 (400*300)",
         "SelfSoB": "350 (200*150)",
         "OppSoH": "490 (280*210)",
@@ -1962,7 +1970,7 @@
         "jugIncr": "1*3*1",
         "jugStart": "1*3*1",
         "range": "2.613~5.482",
-        "DDoH": "5000 \\n(1700x2*1600)",
+        "DDoH": "5000 \n(1700x2*1600)",
         "DDoB": "6000 (2000x3)",
         "DGain": -20000,
         "SelfSoH": "800 (300x2*200)",
@@ -2008,8 +2016,8 @@
         "jugStart": "1*1",
         "range": "1.496~1.821",
         "DDoH": 5000,
-        "DDoB": "4000 \\n(2000*2000)",
-        "DGain": "2000 \\n(1000*1000)",
+        "DDoB": "4000 \n(2000*2000)",
+        "DGain": "2000 \n(1000*1000)",
         "SelfSoH": "1000 (500*500)",
         "SelfSoB": "500 (250*250)",
         "OppSoH": "700 (350*350)",
@@ -2051,7 +2059,7 @@
         "jugStart": "1x4",
         "range": "0.88 (1st)",
         "DDoH": 5000,
-        "DDoB": "4000 \\n(2000*2000)",
+        "DDoB": "4000 \n(2000*2000)",
         "DGain": "2000 (500x4)",
         "SelfSoH": "1000 (300x2*200x2)",
         "SelfSoB": "300 (150x2)",
@@ -2091,7 +2099,7 @@
         "jugStart": "1x4",
         "range": "1.061 (1st)",
         "DDoH": 5000,
-        "DDoB": "4000 \\n(2000*2000)",
+        "DDoB": "4000 \n(2000*2000)",
         "DGain": "2000 (500x4)",
         "SelfSoH": "1000 (300x2*200x2)",
         "SelfSoB": "300 (150x2)",
@@ -2131,7 +2139,7 @@
         "jugIncr": "1*0x3*10",
         "jugStart": "1x4*10",
         "range": "1.03 (1st)",
-        "DDoB": "4000 \\n(2000*2000)",
+        "DDoB": "4000 \n(2000*2000)",
         "DGain": -20000,
         "SelfSoH": "900 (400*100x3*200)",
         "SelfSoB": "250 (200*50)",
@@ -2248,8 +2256,8 @@
         "jugIncr": "1*0*0*1",
         "jugStart": "1x4",
         "DGain": "1800 (600x3)",
-        "SelfSoH": "1200 \\n(600*200x3)",
-        "OppSoH": "840 \\n(420*140x3)",
+        "SelfSoH": "1200 \n(600*200x3)",
+        "OppSoH": "840 \n(420*140x3)",
         "atkLvl": "H",
         "airmove": true,
         "extraInfo": [
@@ -2282,8 +2290,8 @@
         "jugLimit": "20*21x3",
         "jugIncr": "1*0*0*1",
         "jugStart": "1x4",
-        "SelfSoH": "1200 \\n(600*200x3)",
-        "OppSoH": "840 \\n(420*140x3)",
+        "SelfSoH": "1200 \n(600*200x3)",
+        "OppSoH": "840 \n(420*140x3)",
         "atkLvl": "H",
         "airmove": true,
         "extraInfo": [
@@ -2321,8 +2329,8 @@
         "jugLimit": 99,
         "jugIncr": "0x5*99",
         "jugStart": 1,
-        "DDoH": "5000 \\n(800x5*1000)",
-        "DDoB": "2500 \\n(500*400x5)",
+        "DDoH": "5000 \n(800x5*1000)",
+        "DDoB": "2500 \n(500*400x5)",
         "SelfSoH": -10000,
         "SelfSoB": -10000,
         "atkLvl": "H",
@@ -2364,8 +2372,8 @@
         "jugLimit": 99,
         "jugIncr": "0x5*99",
         "jugStart": 1,
-        "DDoH": "5000 \\n(800x5*1000)",
-        "DDoB": "2500 \\n(500*400x5)",
+        "DDoH": "5000 \n(800x5*1000)",
+        "DDoB": "2500 \n(500*400x5)",
         "SelfSoH": -10000,
         "SelfSoB": -10000,
         "atkLvl": "H",
@@ -2744,7 +2752,8 @@
           "Both hits are cancelable dusing FSE",
           "First hit has 4F less hitstun than normal when chained into during FSE (cannot combo into HK Fuhajin launcher as normal)",
           "Damage (300*200) listed here only refers to when chaining into this move via Feng Shui Engine (Super Art Level 2) - Refer to the regular Juri framedata sheet for the normal damage (400*300) when not chained into",
-          "Puts airborne opponents into a juggle state when chained into"
+          "Puts airborne opponents into a juggle state when chained into",
+          "2nd hit combos into Drive Impact on Punish Counter when canceled (useful to force Burnout from a whiff punish or Perfect Parry)"
         ],
         "moveType": "normal",
         "moveMotion": "N",
@@ -3381,7 +3390,7 @@
         "blockstun": "16*19",
         "hitstop": "5*6",
         "range": "1.78~2.15",
-        "DDoH": "2500 \\n(1250*1250)",
+        "DDoH": "2500 \n(1250*1250)",
         "DDoB": "625*625",
         "DGain": "313*312",
         "atkLvl": "H",
@@ -3427,7 +3436,7 @@
         "blockstun": "14*16",
         "hitstop": "9*9",
         "range": "1.187~1.72",
-        "DDoH": "2000 \\n(1000*1000)",
+        "DDoH": "2000 \n(1000*1000)",
         "DDoB": "375*375",
         "DGain": "375*500",
         "atkLvl": "H",
