@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { ArrowRight, Copy, Check } from 'lucide-react';
-import { CharacterProfile, MoveData, FrameKillAction, FrameKillSolution } from '../../types';
+import { CharacterProfile, MoveData, FrameKillAction, FrameKillSolution, SequenceSpentInfo } from '../../types';
 import { calculateMeaty, solveOkiFrameKills, calculateSequenceSpentFrames } from '../../utils/okiEngine';
 import { FrameVisualizer } from '../visualizer/FrameVisualizer';
 import { useLanguage } from '../../context/languageCore';
+import type { Language } from '../../context/languageCore';
 import {
   UI_TEXT,
   getCharDisplayName,
@@ -19,8 +20,152 @@ interface OkiCalculatorProps {
   currentKdAdv: number;
   customFrameKills: FrameKillAction[];
   setCustomFrameKills: React.Dispatch<React.SetStateAction<FrameKillAction[]>>;
-  hasLoadedSolution: boolean;
-  setHasLoadedSolution: React.Dispatch<React.SetStateAction<boolean>>;
+  loadedSolutionId: string | null;
+  setLoadedSolutionId: React.Dispatch<React.SetStateAction<string | null>>;
+}
+
+type SolverFilter = 'meaty_stealth' | 'golden_plus' | 'safe_jump';
+
+interface FilterToggleProps {
+  label: string;
+  checked: boolean;
+  onLabel: string;
+  offLabel: string;
+  offTextClass?: string;
+  title: string;
+  onToggle: () => void;
+}
+
+const FilterToggle: React.FC<FilterToggleProps> = ({
+  label,
+  checked,
+  onLabel,
+  offLabel,
+  offTextClass = 'text-stone-400 dark:text-stone-500',
+  title,
+  onToggle,
+}) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={checked}
+    onClick={onToggle}
+    title={title}
+    className="flex items-center gap-2 cursor-pointer select-none group focus:outline-none"
+  >
+    <span className="text-xs font-medium text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-200 transition-colors">
+      {label}
+    </span>
+    <span
+      className={`relative inline-flex h-[18px] w-8 shrink-0 rounded-full border-2 border-transparent transition-colors duration-150 ${
+        checked ? 'bg-petrol-600 dark:bg-petrol-500' : 'bg-stone-300 dark:bg-stone-700'
+      }`}
+    >
+      <span
+        className={`pointer-events-none inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition duration-150 ${
+          checked ? 'translate-x-3.5' : 'translate-x-0'
+        }`}
+      />
+    </span>
+    <span
+      className={`text-[11px] font-medium ${
+        checked ? 'text-petrol-700 dark:text-petrol-300' : offTextClass
+      }`}
+    >
+      {checked ? onLabel : offLabel}
+    </span>
+  </button>
+);
+
+interface KillSequencePillsProps {
+  actions: FrameKillAction[];
+  sequenceInfo: SequenceSpentInfo;
+  lang: Language;
+  trailingArrow?: boolean;
+}
+
+const KillSequencePills: React.FC<KillSequencePillsProps> = ({
+  actions,
+  sequenceInfo,
+  lang,
+  trailingArrow = false,
+}) => {
+  const t = UI_TEXT[lang];
+  return (
+    <>
+      {actions.map((act, aIdx) => {
+        const duration = sequenceInfo.durations[aIdx] ?? act.totalFrames;
+        const isRapid = sequenceInfo.isRapidCancelled[aIdx];
+        const showArrow = trailingArrow || aIdx < actions.length - 1;
+        return (
+          <React.Fragment key={`act-${aIdx}`}>
+            <span
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium tabular-nums ${
+                isRapid
+                  ? 'bg-ochre-50 dark:bg-ochre-900/30 border border-dashed border-ochre-300 dark:border-ochre-600/60 text-ochre-800 dark:text-ochre-200'
+                  : 'bg-petrol-50/80 dark:bg-petrol-900/35 border border-petrol-200/80 dark:border-petrol-700/50 text-petrol-900 dark:text-petrol-100'
+              }`}
+            >
+              <span>{getActionDisplayName(act, lang)}</span>
+              <span
+                className={`font-mono text-[11px] ${
+                  isRapid
+                    ? 'text-ochre-700/85 dark:text-ochre-300/85'
+                    : 'text-petrol-700/75 dark:text-petrol-300/80'
+                }`}
+              >
+                ({duration}f{isRapid ? ` · ${t.rapidTag}` : ''})
+              </span>
+            </span>
+            {showArrow && <ArrowRight className="w-3 h-3 text-stone-300 dark:text-stone-600 shrink-0" />}
+          </React.Fragment>
+        );
+      })}
+    </>
+  );
+};
+
+function buildCopyText(
+  sol: FrameKillSolution,
+  character: CharacterProfile,
+  currentKdAdv: number,
+  kdLabel: string,
+  solverFilter: SolverFilter,
+  lang: Language
+): string {
+  const t = UI_TEXT[lang];
+  const calc = sol.calculation;
+  const sequenceStr =
+    sol.actions.length > 0
+      ? sol.actions
+          .map((k, aIdx) => {
+            const dur = sol.sequenceInfo.durations[aIdx] ?? k.totalFrames;
+            const tag = sol.sequenceInfo.isRapidCancelled[aIdx] ? ` ${t.rapidTag}` : '';
+            return `${getActionDisplayName(k, lang)} (${dur}f${tag})`;
+          })
+          .join(' + ')
+      : t.copyDirect;
+  const charLabel = getCharDisplayName(character, lang);
+
+  if (solverFilter === 'safe_jump' || solverFilter === 'golden_plus') {
+    const titleLabel = solverFilter === 'safe_jump' ? t.copyTargetLabel : t.copyMixupLabel;
+    return lang === 'zh'
+      ? `【${charLabel} ${titleLabel}】\n击倒起手: ${kdLabel}\n消帧动作: ${sequenceStr} (共耗 ${sol.totalFrames}f)\n剩余有利: +${calc.remainingAdvantage}f`
+      : `[${charLabel} ${titleLabel}]\nKD: ${kdLabel}\nFrame Kill: ${sequenceStr} (${sol.totalFrames}f total)\nRemaining Adv: +${calc.remainingAdvantage}f`;
+  }
+
+  const targetMove = calc.targetMove;
+  const targetNameStr = targetMove ? getMoveFullLabel(targetMove, lang) : `+${currentKdAdv}f`;
+  const blkStr = `${calc.effectiveOnBlock >= 0 ? '+' : ''}${calc.effectiveOnBlock}f`;
+  const hitStr = calc.isCrumpleOnHit
+    ? `${t.crumplePrefix} +${calc.effectiveOnHit}f`
+    : calc.isKnockdownOnHit
+    ? `${t.kdPrefix} +${calc.kdAdvantageOnHit || targetMove?.kdAdvantage || 0}f`
+    : `${calc.effectiveOnHit >= 0 ? '+' : ''}${calc.effectiveOnHit}f`;
+
+  return lang === 'zh'
+    ? `【${charLabel} ${t.copyMeatyLabel}】\n击倒起手: ${kdLabel}\n消帧动作: ${sequenceStr}\n压制招式: ${targetNameStr}\n防守 ${blkStr} | 命中 ${hitStr}`
+    : `[${charLabel} ${t.copyMeatyLabel}]\nKD: ${kdLabel}\nFrame Kill: ${sequenceStr}\nMeaty Move: ${targetNameStr}\nOn Block ${blkStr} | On Hit ${hitStr}`;
 }
 
 export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
@@ -29,8 +174,8 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
   currentKdAdv = character.knockdowns[0]?.adv || 28,
   customFrameKills = [],
   setCustomFrameKills,
-  hasLoadedSolution = false,
-  setHasLoadedSolution,
+  loadedSolutionId = null,
+  setLoadedSolutionId,
 }) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang];
@@ -38,10 +183,10 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
   const [selectedMoveId, setSelectedMoveId] = useState<string>(
     character.moves.find((m) => m.input === '2MP')?.id || character.moves[0]?.id || '5lp'
   );
-  const [loadedSolutionId, setLoadedSolutionId] = useState<string | null>(null);
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
-  const [solverFilter, setSolverFilter] = useState<'meaty_stealth' | 'golden_plus' | 'safe_jump'>('meaty_stealth');
+  const [solverFilter, setSolverFilter] = useState<SolverFilter>('meaty_stealth');
   const [stealthSortBy, setStealthSortBy] = useState<'block_desc' | 'hit_desc'>('block_desc');
   const [goldenSortOrder, setGoldenSortOrder] = useState<'desc' | 'asc'>('desc');
   const defaultSafeJumpAdv = Math.max(10, (character.jumpTotalFrames || 45) - 3);
@@ -50,6 +195,14 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
   const [includeSpecials, setIncludeSpecials] = useState<boolean>(true);
   const [includeResources, setIncludeResources] = useState<boolean>(true);
   const [prioritizeForwardMovement, setPrioritizeForwardMovement] = useState<boolean>(true);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const currentKdSituation = useMemo(() => {
     return character.knockdowns.find((k) => k.id === selectedKdId);
@@ -60,22 +213,19 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
   }, [selectedMoveId, character]);
 
   const customSeqInfo = useMemo(() => {
-    return calculateSequenceSpentFrames(customFrameKills, character.id);
-  }, [customFrameKills, character.id]);
-
-  const totalSpentFrames = customSeqInfo.totalSpent;
+    return calculateSequenceSpentFrames(customFrameKills);
+  }, [customFrameKills]);
 
   const calculation = useMemo(() => {
     return calculateMeaty(
       currentKdAdv,
-      totalSpentFrames,
+      customSeqInfo.totalSpent,
       currentTargetMove,
       customFrameKills,
-      currentKdSituation?.distance || 'close',
-      'midscreen',
-      character.jumpTotalFrames
+      character.jumpTotalFrames,
+      customSeqInfo
     );
-  }, [currentKdAdv, totalSpentFrames, currentTargetMove, customFrameKills, currentKdSituation, character.jumpTotalFrames]);
+  }, [currentKdAdv, customSeqInfo, currentTargetMove, customFrameKills, character.jumpTotalFrames]);
 
   const sortedSolutions = useMemo(() => {
     return solveOkiFrameKills(character, currentKdAdv, undefined, {
@@ -86,13 +236,28 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
       requireMeterless: !includeResources,
       resourceFilter: includeResources ? 'all' : 'meterless_only',
       moveCategoryFilter: includeSpecials ? 'all' : 'normals_only',
-      kdDistance: currentKdSituation?.distance || 'close',
-      screenPosition: 'midscreen',
       prioritizeForwardMovement,
       sortBy: solverFilter === 'meaty_stealth' ? stealthSortBy : undefined,
       sortOrder: solverFilter === 'golden_plus' ? goldenSortOrder : undefined,
     });
-  }, [character, currentKdAdv, solverFilter, safeJumpAdv, includeResources, includeSpecials, currentKdSituation, prioritizeForwardMovement, stealthSortBy, goldenSortOrder]);
+  }, [
+    character,
+    currentKdAdv,
+    solverFilter,
+    safeJumpAdv,
+    includeResources,
+    includeSpecials,
+    prioritizeForwardMovement,
+    stealthSortBy,
+    goldenSortOrder,
+  ]);
+
+  const handleChangeSolverFilter = (nextFilter: SolverFilter) => {
+    if (nextFilter === solverFilter) return;
+    setSolverFilter(nextFilter);
+    setCustomFrameKills([]);
+    setLoadedSolutionId(null);
+  };
 
   const handleLoadSolution = (solution: FrameKillSolution, overrideTargetMove?: MoveData) => {
     setCustomFrameKills([...solution.actions]);
@@ -101,10 +266,28 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
       setSelectedMoveId(target.id);
     }
     setLoadedSolutionId(solution.id);
-    setHasLoadedSolution(true);
   };
 
-  const activeLoadedId = hasLoadedSolution ? loadedSolutionId : null;
+  const handleCopySolution = async (sol: FrameKillSolution) => {
+    const kdLabel = currentKdSituation ? getKdOptionLabel(currentKdSituation, lang) : `+${currentKdAdv}f`;
+    const text = buildCopyText(sol, character, currentKdAdv, kdLabel, solverFilter, lang);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(sol.id);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedId(null);
+        copyTimerRef.current = null;
+      }, 1500);
+    } catch {
+      // Clipboard API unavailable (e.g., insecure context or denied permission)
+    }
+  };
+
+  const maxCustomTargetAdv = Math.max(75, currentKdAdv, character.jumpTotalFrames || 75);
+  const isLoaded = loadedSolutionId !== null;
 
   return (
     <div className="space-y-4">
@@ -121,11 +304,10 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
             </span>
           </div>
 
-          {/* 3-Pillar Unified Mineral Segmented Control */}
           <div className="flex flex-wrap gap-0.5 bg-stone-100 dark:bg-stone-900 p-0.5 rounded-lg border border-stone-200/80 dark:border-stone-800 text-xs">
             <button
               type="button"
-              onClick={() => setSolverFilter('meaty_stealth')}
+              onClick={() => handleChangeSolverFilter('meaty_stealth')}
               className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
                 solverFilter === 'meaty_stealth'
                   ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
@@ -136,7 +318,7 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setSolverFilter('golden_plus')}
+              onClick={() => handleChangeSolverFilter('golden_plus')}
               className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
                 solverFilter === 'golden_plus'
                   ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
@@ -147,7 +329,7 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setSolverFilter('safe_jump')}
+              onClick={() => handleChangeSolverFilter('safe_jump')}
               className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer tabular-nums ${
                 solverFilter === 'safe_jump'
                   ? 'bg-petrol-600 dark:bg-petrol-500 text-white shadow-sm'
@@ -161,118 +343,35 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
 
         {/* Filter & Sort Toolbar */}
         <div className="px-4 py-2.5 bg-[#f8f8f6] dark:bg-stone-900/50 border-b border-stone-200/80 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-xs">
-          {/* Left: 3 Unified Petrol Toggle Switches */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {/* Switch 1: Specials */}
-            <div
-              onClick={() => setIncludeSpecials(!includeSpecials)}
-              className="flex items-center gap-2 cursor-pointer select-none group"
+            <FilterToggle
+              label={t.toggleSpecials}
+              checked={includeSpecials}
+              onLabel={t.toggleSpecialsOn}
+              offLabel={t.toggleSpecialsOff}
               title={t.toggleSpecialsTitle}
-            >
-              <span className="text-xs font-medium text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-200 transition-colors">
-                {t.toggleSpecials}
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={includeSpecials}
-                className={`relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none ${
-                  includeSpecials
-                    ? 'bg-petrol-600 dark:bg-petrol-500'
-                    : 'bg-stone-300 dark:bg-stone-700'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition duration-150 ${
-                    includeSpecials ? 'translate-x-3.5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-              <span
-                className={`text-[11px] font-medium ${
-                  includeSpecials
-                    ? 'text-petrol-700 dark:text-petrol-300'
-                    : 'text-stone-400 dark:text-stone-500'
-                }`}
-              >
-                {includeSpecials ? t.toggleSpecialsOn : t.toggleSpecialsOff}
-              </span>
-            </div>
-
-            {/* Switch 2: Meter / Resources */}
-            <div
-              onClick={() => setIncludeResources(!includeResources)}
-              className="flex items-center gap-2 cursor-pointer select-none group"
+              onToggle={() => setIncludeSpecials((v) => !v)}
+            />
+            <FilterToggle
+              label={t.toggleResources}
+              checked={includeResources}
+              onLabel={t.toggleResourcesOn}
+              offLabel={t.toggleResourcesOff}
+              offTextClass="text-sage-600 dark:text-sage-400"
               title={t.toggleResourcesTitle}
-            >
-              <span className="text-xs font-medium text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-200 transition-colors">
-                {t.toggleResources}
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={includeResources}
-                className={`relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none ${
-                  includeResources
-                    ? 'bg-petrol-600 dark:bg-petrol-500'
-                    : 'bg-stone-300 dark:bg-stone-700'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition duration-150 ${
-                    includeResources ? 'translate-x-3.5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-              <span
-                className={`text-[11px] font-medium ${
-                  includeResources
-                    ? 'text-petrol-700 dark:text-petrol-300'
-                    : 'text-sage-600 dark:text-sage-400'
-                }`}
-              >
-                {includeResources ? t.toggleResourcesOn : t.toggleResourcesOff}
-              </span>
-            </div>
-
-            {/* Switch 3: Forward Movement Tie-breaker */}
-            <div
-              onClick={() => setPrioritizeForwardMovement(!prioritizeForwardMovement)}
-              className="flex items-center gap-2 cursor-pointer select-none group"
+              onToggle={() => setIncludeResources((v) => !v)}
+            />
+            <FilterToggle
+              label={t.toggleForward}
+              checked={prioritizeForwardMovement}
+              onLabel={t.toggleForwardOn}
+              offLabel={t.toggleForwardOff}
               title={t.toggleForwardTitle}
-            >
-              <span className="text-xs font-medium text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-stone-200 transition-colors">
-                {t.toggleForward}
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={prioritizeForwardMovement}
-                className={`relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none ${
-                  prioritizeForwardMovement
-                    ? 'bg-petrol-600 dark:bg-petrol-500'
-                    : 'bg-stone-300 dark:bg-stone-700'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition duration-150 ${
-                    prioritizeForwardMovement ? 'translate-x-3.5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-              <span
-                className={`text-[11px] font-medium ${
-                  prioritizeForwardMovement
-                    ? 'text-petrol-700 dark:text-petrol-300'
-                    : 'text-stone-400 dark:text-stone-500'
-                }`}
-              >
-                {prioritizeForwardMovement ? t.toggleForwardOn : t.toggleForwardOff}
-              </span>
-            </div>
+              onToggle={() => setPrioritizeForwardMovement((v) => !v)}
+            />
           </div>
 
-          {/* Right: Mode-Specific Sort / Target Controls */}
+          {/* Mode-Specific Sort / Target Controls */}
           <div className="flex items-center gap-2 lg:pl-4 lg:border-l border-stone-200 dark:border-stone-800">
             {solverFilter === 'meaty_stealth' && (
               <div className="flex items-center gap-1.5">
@@ -337,8 +436,8 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                   <input
                     type="range"
                     min="10"
-                    max={Math.max(75, character.jumpTotalFrames || 75)}
-                    value={safeJumpAdv}
+                    max={maxCustomTargetAdv}
+                    value={Math.min(safeJumpAdv, maxCustomTargetAdv)}
                     onChange={(e) => setSafeJumpAdv(Number(e.target.value))}
                     className="w-full sf-range"
                   />
@@ -361,12 +460,14 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
               )}
             </div>
           ) : (
-            sortedSolutions.map((sol, index) => {
+            sortedSolutions.map((sol) => {
               const calc = sol.calculation;
+              const targetMove = calc.targetMove;
               const isPlusMode = solverFilter === 'golden_plus';
               const isSafeJumpMode = solverFilter === 'safe_jump';
               const isPureKillSequenceMode = isPlusMode || isSafeJumpMode;
-              const isCurrentlyLoaded = activeLoadedId === sol.id;
+              const isCurrentlyLoaded = loadedSolutionId === sol.id;
+              const isCopied = copiedId === sol.id;
 
               return (
                 <div
@@ -378,7 +479,6 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                   }`}
                 >
                   <div className="flex items-start sm:items-center gap-3 flex-1 min-w-0">
-                    {/* Pure-Kill Advantage / Target Badge */}
                     {isPlusMode && (
                       <div className="flex flex-col items-center justify-center min-w-[56px] px-2 py-1 rounded-lg bg-sage-50 dark:bg-sage-500/15 border border-sage-200/90 dark:border-sage-500/30 shrink-0 tabular-nums">
                         <span className="text-[10px] text-sage-700/80 dark:text-sage-300/80 leading-none mb-0.5">
@@ -404,135 +504,73 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                     <div className="space-y-1.5 flex-1 min-w-0">
                       {/* Sequence Flow Row */}
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {(() => {
-                          const solSeq = calculateSequenceSpentFrames(sol.actions, character.id);
-                          if (isPureKillSequenceMode) {
-                            if (sol.actions.length === 0) {
-                              return (
-                                <span className="px-2 py-0.5 rounded-md bg-petrol-50/80 dark:bg-petrol-900/40 text-xs text-petrol-800 dark:text-petrol-200 border border-petrol-200/80 dark:border-petrol-700/50 font-medium">
-                                  {isSafeJumpMode ? t.directSafeJump : t.directMixup}
-                                </span>
-                              );
-                            }
-                            return (
-                              <>
-                                {sol.actions.map((act, aIdx) => {
-                                  const duration = solSeq.durations[aIdx] || act.totalFrames;
-                                  const isRapid = solSeq.isRapidCancelled[aIdx];
-                                  return (
-                                    <React.Fragment key={`act-${aIdx}`}>
-                                      <span
-                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium tabular-nums ${
-                                          isRapid
-                                            ? 'bg-ochre-50 dark:bg-ochre-900/30 border border-dashed border-ochre-300 dark:border-ochre-600/60 text-ochre-800 dark:text-ochre-200'
-                                            : 'bg-petrol-50/80 dark:bg-petrol-900/35 border border-petrol-200/80 dark:border-petrol-700/50 text-petrol-900 dark:text-petrol-100'
-                                        }`}
-                                      >
-                                        <span>{getActionDisplayName(act, lang)}</span>
-                                        <span
-                                          className={`font-mono text-[11px] ${
-                                            isRapid
-                                              ? 'text-ochre-700/85 dark:text-ochre-300/85'
-                                              : 'text-petrol-700/75 dark:text-petrol-300/80'
-                                          }`}
-                                        >
-                                          ({duration}f{isRapid ? ` · ${t.rapidTag}` : ''})
-                                        </span>
-                                      </span>
-                                      {aIdx < sol.actions.length - 1 && (
-                                        <ArrowRight className="w-3 h-3 text-stone-300 dark:text-stone-600 shrink-0" />
-                                      )}
-                                    </React.Fragment>
-                                  );
-                                })}
-                                <span className="text-[11px] font-mono tabular-nums text-stone-400 dark:text-stone-500 ml-1">
-                                  {t.totalSpent(sol.totalFrames)}
-                                </span>
-                              </>
-                            );
-                          }
-
-                          return (
+                        {isPureKillSequenceMode ? (
+                          sol.actions.length === 0 ? (
+                            <span className="px-2 py-0.5 rounded-md bg-petrol-50/80 dark:bg-petrol-900/40 text-xs text-petrol-800 dark:text-petrol-200 border border-petrol-200/80 dark:border-petrol-700/50 font-medium">
+                              {isSafeJumpMode ? t.directSafeJump : t.directMixup}
+                            </span>
+                          ) : (
                             <>
-                              {sol.actions.length === 0 ? (
-                                <span className="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-xs text-stone-600 dark:text-stone-300 border border-stone-200/90 dark:border-stone-700 font-medium">
-                                  {t.directAttack}
-                                </span>
-                              ) : (
-                                sol.actions.map((act, aIdx) => {
-                                  const duration = solSeq.durations[aIdx] || act.totalFrames;
-                                  const isRapid = solSeq.isRapidCancelled[aIdx];
-                                  return (
-                                    <React.Fragment key={`act-${aIdx}`}>
-                                      <span
-                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium tabular-nums ${
-                                          isRapid
-                                            ? 'bg-ochre-50 dark:bg-ochre-900/30 border border-dashed border-ochre-300 dark:border-ochre-600/60 text-ochre-800 dark:text-ochre-200'
-                                            : 'bg-petrol-50/80 dark:bg-petrol-900/35 border border-petrol-200/80 dark:border-petrol-700/50 text-petrol-900 dark:text-petrol-100'
-                                        }`}
-                                      >
-                                        <span>{getActionDisplayName(act, lang)}</span>
-                                        <span
-                                          className={`font-mono text-[11px] ${
-                                            isRapid
-                                              ? 'text-ochre-700/85 dark:text-ochre-300/85'
-                                              : 'text-petrol-700/75 dark:text-petrol-300/80'
-                                          }`}
-                                        >
-                                          ({duration}f{isRapid ? ` · ${t.rapidTag}` : ''})
-                                        </span>
-                                      </span>
-                                      <ArrowRight className="w-3 h-3 text-stone-300 dark:text-stone-600 shrink-0" />
-                                    </React.Fragment>
-                                  );
-                                })
-                              )}
-
-                              {/* Target Meaty Attack: Muted Dusty Carmine + Crisp Left Bar */}
-                              {(() => {
-                                const targetName = getMoveFullLabel(calc.targetMove, lang);
-                                const startup = calc.targetMove.startup;
-                                const active = calc.targetMove.active || 1;
-                                const activeLabel = calc.targetMove.activeDisplay || `${active}`;
-                                const frameStr = t.startupLabel(startup, activeLabel, active > 1);
-                                return (
-                                  <span className="relative overflow-hidden inline-flex items-center gap-1.5 pl-3 pr-2.5 py-0.5 rounded-md bg-carmine-50 dark:bg-carmine-900/35 border border-carmine-200 dark:border-carmine-700/50 text-xs text-carmine-900 dark:text-carmine-100 font-semibold tabular-nums">
-                                    <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-carmine-500" aria-hidden="true" />
-                                    <span>{targetName}</span>
-                                    <span className="font-mono text-[11px] font-normal text-carmine-700/80 dark:text-carmine-300/80">
-                                      ({frameStr})
-                                    </span>
-                                  </span>
-                                );
-                              })()}
-
-                              {/* Subtle Contextual Metadata Badges */}
-                              {calc.targetMove && calc.targetMove.category === 'special' && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700">
-                                  {t.badgeSpecialMeaty}
-                                </span>
-                              )}
-
-                              {calc.usesAnyResource && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-ochre-50 dark:bg-ochre-500/15 text-ochre-700 dark:text-ochre-300 border border-ochre-200/80 dark:border-ochre-500/30">
-                                  {formatResourceBadge(
-                                    calc.driveCost,
-                                    calc.saCost,
-                                    calc.requiresSpecialResource,
-                                    calc.specialResourceNameZh,
-                                    lang
-                                  )}
-                                </span>
-                              )}
+                              <KillSequencePills
+                                actions={sol.actions}
+                                sequenceInfo={sol.sequenceInfo}
+                                lang={lang}
+                              />
+                              <span className="text-[11px] font-mono tabular-nums text-stone-400 dark:text-stone-500 ml-1">
+                                {t.totalSpent(sol.totalFrames)}
+                              </span>
                             </>
-                          );
-                        })()}
+                          )
+                        ) : (
+                          <>
+                            {sol.actions.length === 0 ? (
+                              <span className="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-xs text-stone-600 dark:text-stone-300 border border-stone-200/90 dark:border-stone-700 font-medium">
+                                {t.directAttack}
+                              </span>
+                            ) : (
+                              <KillSequencePills
+                                actions={sol.actions}
+                                sequenceInfo={sol.sequenceInfo}
+                                lang={lang}
+                                trailingArrow
+                              />
+                            )}
+
+                            {targetMove && (
+                              <span className="relative overflow-hidden inline-flex items-center gap-1.5 pl-3 pr-2.5 py-0.5 rounded-md bg-carmine-50 dark:bg-carmine-900/35 border border-carmine-200 dark:border-carmine-700/50 text-xs text-carmine-900 dark:text-carmine-100 font-semibold tabular-nums">
+                                <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-carmine-500" aria-hidden="true" />
+                                <span>{getMoveFullLabel(targetMove, lang)}</span>
+                                <span className="font-mono text-[11px] font-normal text-carmine-700/80 dark:text-carmine-300/80">
+                                  ({t.startupLabel(targetMove.startup, targetMove.activeDisplay || `${targetMove.active || 1}`, (targetMove.active || 1) > 1)})
+                                </span>
+                              </span>
+                            )}
+
+                            {targetMove && targetMove.category === 'special' && (
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700">
+                                {t.badgeSpecialMeaty}
+                              </span>
+                            )}
+
+                            {calc.usesAnyResource && (
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-ochre-50 dark:bg-ochre-500/15 text-ochre-700 dark:text-ochre-300 border border-ochre-200/80 dark:border-ochre-500/30">
+                                {formatResourceBadge(
+                                  calc.driveCost,
+                                  calc.saCost,
+                                  calc.requiresSpecialResource,
+                                  calc.specialResourceNameZh,
+                                  lang
+                                )}
+                              </span>
+                            )}
+                          </>
+                        )}
                       </div>
 
                       {/* Frame Advantage Metrics Line */}
-                      {!isPureKillSequenceMode && (
+                      {!isPureKillSequenceMode && targetMove && (
                         <div className="text-xs text-stone-500 dark:text-stone-400 flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums">
-                          {calc.targetMove.category === 'throw' ? (
+                          {targetMove.category === 'throw' ? (
                             <>
                               <span className="text-carmine-600 dark:text-carmine-400 font-semibold">
                                 {t.unblockableThrow}
@@ -541,22 +579,22 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                               <span>
                                 {t.damageLabel}{' '}
                                 <strong className="font-mono text-stone-900 dark:text-stone-100">
-                                  {calc.targetMove.damage || 1200}
+                                  {targetMove.damage || 1200}
                                 </strong>
                               </span>
                               <span className="text-stone-300 dark:text-stone-700">·</span>
                               <span className="font-mono text-stone-600 dark:text-stone-400">
-                                {t.grabInfo(calc.targetMove.startup, calc.activeFrameHit)}
+                                {t.grabInfo(targetMove.startup, calc.activeFrameHit)}
                               </span>
                             </>
                           ) : (
                             <>
                               <span className="text-stone-600 dark:text-stone-300 font-medium">
-                                {calc.targetMove.lastHitActiveStart !== undefined &&
-                                calc.effectiveOnBlock > (calc.targetMove.onBlock ?? 0)
+                                {targetMove.lastHitActiveStart !== undefined &&
+                                calc.effectiveOnBlock > (targetMove.onBlock ?? 0)
                                   ? t.finalHitSteal(
-                                      calc.effectiveOnBlock - (calc.targetMove.onBlock ?? 0) + 1,
-                                      calc.effectiveOnBlock - (calc.targetMove.onBlock ?? 0)
+                                      calc.effectiveOnBlock - (targetMove.onBlock ?? 0) + 1,
+                                      calc.effectiveOnBlock - (targetMove.onBlock ?? 0)
                                     )
                                   : t.activeFrameHit(calc.activeFrameHit)}
                               </span>
@@ -588,7 +626,7 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                                   {calc.isCrumpleOnHit
                                     ? `${t.crumplePrefix} +${calc.effectiveOnHit}f`
                                     : calc.isKnockdownOnHit
-                                    ? `${t.kdPrefix} +${calc.kdAdvantageOnHit || calc.targetMove.kdAdvantage || 0}f`
+                                    ? `${t.kdPrefix} +${calc.kdAdvantageOnHit || targetMove.kdAdvantage || 0}f`
                                     : `${calc.effectiveOnHit >= 0 ? '+' : ''}${calc.effectiveOnHit}f`}
                                 </strong>
                               </span>
@@ -614,50 +652,11 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        const copySeq = calculateSequenceSpentFrames(sol.actions, character.id);
-                        const sequenceStr =
-                          sol.actions.length > 0
-                            ? sol.actions
-                                .map((k, aIdx) => {
-                                  const dur = copySeq.durations[aIdx] ?? k.totalFrames;
-                                  const tag = copySeq.isRapidCancelled[aIdx] ? ` ${t.rapidTag}` : '';
-                                  return `${getActionDisplayName(k, lang)} (${dur}f${tag})`;
-                                })
-                                .join(' + ')
-                            : t.copyDirect;
-                        const charLabel = getCharDisplayName(character, lang);
-                        const kdLabel = currentKdSituation
-                          ? getKdOptionLabel(currentKdSituation, lang)
-                          : `+${currentKdAdv}f`;
-                        let text = '';
-                        if (isSafeJumpMode || isPlusMode) {
-                          const titleLabel = isSafeJumpMode ? t.copyTargetLabel : t.copyMixupLabel;
-                          text =
-                            lang === 'zh'
-                              ? `【${charLabel} ${titleLabel}】\n击倒起手: ${kdLabel}\n消帧动作: ${sequenceStr} (共耗 ${sol.totalFrames}f)\n剩余有利: +${calc.remainingAdvantage}f`
-                              : `[${charLabel} ${titleLabel}]\nKD: ${kdLabel}\nFrame Kill: ${sequenceStr} (${sol.totalFrames}f total)\nRemaining Adv: +${calc.remainingAdvantage}f`;
-                        } else {
-                          const targetNameStr = getMoveFullLabel(calc.targetMove, lang);
-                          const blkStr = `${calc.effectiveOnBlock >= 0 ? '+' : ''}${calc.effectiveOnBlock}f`;
-                          const hitStr = calc.isCrumpleOnHit
-                            ? `${t.crumplePrefix} +${calc.effectiveOnHit}f`
-                            : calc.isKnockdownOnHit
-                            ? `${t.kdPrefix} +${calc.kdAdvantageOnHit || calc.targetMove.kdAdvantage || 0}f`
-                            : `${calc.effectiveOnHit >= 0 ? '+' : ''}${calc.effectiveOnHit}f`;
-                          text =
-                            lang === 'zh'
-                              ? `【${charLabel} ${t.copyMeatyLabel}】\n击倒起手: ${kdLabel}\n消帧动作: ${sequenceStr}\n压制招式: ${targetNameStr}\n防守 ${blkStr} | 命中 ${hitStr}`
-                              : `[${charLabel} ${t.copyMeatyLabel}]\nKD: ${kdLabel}\nFrame Kill: ${sequenceStr}\nMeaty Move: ${targetNameStr}\nOn Block ${blkStr} | On Hit ${hitStr}`;
-                        }
-                        navigator.clipboard.writeText(text);
-                        setCopiedIndex(index);
-                        setTimeout(() => setCopiedIndex(null), 1500);
-                      }}
+                      onClick={() => handleCopySolution(sol)}
                       className="p-1.5 rounded-lg bg-white hover:bg-stone-100 dark:bg-stone-900 dark:hover:bg-stone-800 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 border border-stone-200 dark:border-stone-700 transition-colors cursor-pointer"
-                      title={copiedIndex === index ? t.copied : t.copyPlanTitle}
+                      title={isCopied ? t.copied : t.copyPlanTitle}
                     >
-                      {copiedIndex === index ? (
+                      {isCopied ? (
                         <Check className="w-3.5 h-3.5 text-sage-600 dark:text-sage-400" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
@@ -671,9 +670,8 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
         </div>
       </section>
 
-      {/* Frame Visualizer Component */}
+      {/* Frame Visualizer Component (stable instance — preserves playSpeed & legend state) */}
       <FrameVisualizer
-        key={`${character.id}-${currentKdAdv}-${selectedMoveId}-${customFrameKills.map((k) => k.id).join('+')}-${solverFilter}-${hasLoadedSolution}`}
         kdAdvantage={currentKdAdv}
         frameKills={customFrameKills}
         targetMove={currentTargetMove}
@@ -681,7 +679,7 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
         character={character}
         knockdownSituation={currentKdSituation}
         isMixupMode={solverFilter === 'golden_plus' || solverFilter === 'safe_jump'}
-        isLoaded={hasLoadedSolution}
+        isLoaded={isLoaded}
       />
     </div>
   );

@@ -1589,6 +1589,5 @@ export const jpData: CharacterProfile = {
       "saCost": 3,
       "notes": "Teleports next to the opponent during startup (attack can whiff if opponent is too high in the air)"
     }
-  ],
-  "recipes": []
+  ]
 };

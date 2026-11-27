@@ -1780,6 +1780,5 @@ export const arjunData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 1-15"
     }
-  ],
-  "recipes": []
+  ]
 };

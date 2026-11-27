@@ -2410,6 +2410,5 @@ export const marisaData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 1-19"
     }
-  ],
-  "recipes": []
+  ]
 };

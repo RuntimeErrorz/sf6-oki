@@ -1915,6 +1915,5 @@ export const kenData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible frames 1-18"
     }
-  ],
-  "recipes": []
+  ]
 };

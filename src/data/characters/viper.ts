@@ -479,12 +479,12 @@ export const viperData: CharacterProfile = {
       "id": "kd_hard_luck_rejector_critical_art",
       "characterId": "viper",
       "name": "Hard Luck Rejector (Critical Art)",
-      "nameZh": "厄运排斥者 (致命伤害 · CA · CA)",
+      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA)",
       "input": "214214K (CA)",
       "adv": 23,
       "type": "super",
       "distance": "mid",
-      "description": "厄运排斥者 (致命伤害 · CA · CA) 击倒+23帧！超必杀技命中击倒+23f。",
+      "description": "厄运排斥者 (致命伤害 · CA · CA · CA) 击倒+23帧！超必杀技命中击倒+23f。",
       "tags": [
         "+23f",
         "超必杀技"
@@ -1591,7 +1591,7 @@ export const viperData: CharacterProfile = {
     {
       "id": "hard_luck_rejector_critical_art",
       "name": "Hard Luck Rejector (Critical Art)",
-      "nameZh": "厄运排斥者 (致命伤害 · CA · CA)",
+      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA)",
       "input": "214214K (CA)",
       "category": "super",
       "startup": 10,
@@ -1607,6 +1607,5 @@ export const viperData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 1-13"
     }
-  ],
-  "recipes": []
+  ]
 };

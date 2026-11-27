@@ -2286,6 +2286,5 @@ export const akumaData: CharacterProfile = {
       "saCost": 2,
       "notes": "Shin Akuma exclusive Super (eat some rice first)"
     }
-  ],
-  "recipes": []
+  ]
 };

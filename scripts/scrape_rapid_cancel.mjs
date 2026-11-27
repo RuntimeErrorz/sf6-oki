@@ -1,10 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { execFile } from 'child_process';
-import { promisify } from 'util';
 
-const execFileAsync = promisify(execFile);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -46,13 +43,23 @@ const CHAR_MAP = {
   zangief: 'zangief',
 };
 
-async function curlJson(url) {
-  const { stdout } = await execFileAsync(
-    'curl.exe',
-    ['-sSL', '--retry', '3', '--compressed', url],
-    { maxBuffer: 40 * 1024 * 1024 }
-  );
-  return JSON.parse(stdout);
+async function curlJson(url, retries = 3) {
+  let lastErr;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} ${res.statusText}`);
+      }
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, 1000 * attempt));
+      }
+    }
+  }
+  throw lastErr;
 }
 
 function getLatestFile(files, suffix) {

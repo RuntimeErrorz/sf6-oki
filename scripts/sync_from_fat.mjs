@@ -22,6 +22,46 @@ const DEFAULT_CHAR_META = {
   },
 };
 
+const ROSTER_ORDER = [
+  // Launch 18 Base Roster (Official Select Screen Order)
+  { id: 'luke', season: 'base' },
+  { id: 'jamie', season: 'base' },
+  { id: 'manon', season: 'base' },
+  { id: 'kimberly', season: 'base' },
+  { id: 'marisa', season: 'base' },
+  { id: 'lily', season: 'base' },
+  { id: 'jp', season: 'base' },
+  { id: 'juri', season: 'base' },
+  { id: 'deejay', season: 'base' },
+  { id: 'cammy', season: 'base' },
+  { id: 'ryu', season: 'base' },
+  { id: 'ehonda', season: 'base' },
+  { id: 'blanka', season: 'base' },
+  { id: 'guile', season: 'base' },
+  { id: 'ken', season: 'base' },
+  { id: 'chunli', season: 'base' },
+  { id: 'zangief', season: 'base' },
+  { id: 'dhalsim', season: 'base' },
+  // Year 1 DLC
+  { id: 'rashid', season: 'y1' },
+  { id: 'aki', season: 'y1' },
+  { id: 'ed', season: 'y1' },
+  { id: 'akuma', season: 'y1' },
+  // Year 2 DLC
+  { id: 'bison', season: 'y2' },
+  { id: 'terry', season: 'y2' },
+  { id: 'mai', season: 'y2' },
+  { id: 'elena', season: 'y2' },
+  // Year 3 DLC
+  { id: 'sagat', season: 'y3' },
+  { id: 'viper', season: 'y3' },
+  { id: 'alex', season: 'y3' },
+  { id: 'ingrid', season: 'y3' },
+  // Year 4 DLC
+  { id: 'yasmine', season: 'y4' },
+  { id: 'arjun', season: 'y4' },
+];
+
 const NORMAL_ZH_MAP = {
   'Stand LP': '站轻拳',
   'Stand MP': '站中拳',
@@ -202,7 +242,6 @@ const MOVE_GLOSSARY = [
   [/\bHissatsu Shinobi Bachi\b/gi, '必杀忍蜂'],
   [/\bMusasabi no Mai\b/gi, '鼯鼠之舞'],
   [/\bKagerou no Mai\b/gi, '阳炎之舞 (SA1)'],
-  [/\bChou Hissatsu Shinobi Bachi\b/gi, '超必杀忍蜂 (SA2)'],
   [/\bShiranui Ryuu: Enbu Ada Zakura\b/gi, '不知火流·炎舞仇樱 (SA3)'],
   [/\bPower Drive\b/gi, '能量猛击'],
   [/\bPower Shoot\b/gi, '能量挑踢'],
@@ -252,7 +291,6 @@ const MOVE_GLOSSARY = [
   [/\bDragonlash\b/gi, '龙尾脚'],
   [/\bJinrai Kick\b/gi, '迅雷脚'],
   [/\bKazekama Shin Kick\b/gi, '风镰下段踢'],
-  [/\bGorai Axe Kick\b/gi, '轰雷战斧踢'],
   [/\bSenka Snap Kick\b/gi, '闪火上段踢'],
   [/\bKasai Thrust Kick\b/gi, '火碎突进踢'],
   [/\bEmergency Stop\b/gi, '急停'],
@@ -415,11 +453,9 @@ const MOVE_GLOSSARY = [
   [/\bRising Kick\b/gi, '升腾连踢'],
   [/\bWhirlwind Shot\b/gi, '旋风远射'],
 
-  // Complete SF6 move names (fixes all partial translations)
+  // Additional SF6 move names
   [/\bAerial Flash Knuckle\b/gi, '空中闪光指节拳'],
   [/\bFlash Knuckle\b/gi, '闪光指节拳'],
-  [/\bFreeflow Strikes\b/gi, '流醉连击'],
-  [/\bFreeflow Kicks\b/gi, '流醉连脚'],
   [/\bThe Devil'?s Song\b/gi, '绝品魔饮 (SA2)'],
   [/Dégagé/gi, '优雅突踢'],
   [/\bStand HP\b/gi, '站重拳'],
@@ -435,14 +471,10 @@ const MOVE_GLOSSARY = [
   [/\bMexican Typhoon\b/gi, '墨西哥台风投'],
   [/\bAir Slasher\b/gi, '空中音速斩'],
   [/\bJackknife Maximum\b/gi, '极限折刀踢'],
-  [/\bLowkey Sunrise Festival\b/gi, '日出庆典·弱拍 (SA2)'],
-  [/\bMarvelous Sunrise Festival\b/gi, '日出庆典·精彩 (SA2)'],
-  [/\bHeadliner Sunrise Festival\b/gi, '日出庆典·压轴 (SA2)'],
   [/\bRazor Edge Slicer\b/gi, '剃刀滑铲'],
   [/\bReverse Edge\b/gi, '回旋下砸踢'],
   [/\bSilent Step\b/gi, '无声急停'],
   [/\bElectric Thunder\b/gi, '高压电流'],
-  [/\bGorai Axe Kick\b/gi, '轰雷战斧踢'],
   [/\bRun\s*>/gi, '疾跑 >'],
   [/\bCyclone Lariat\b/gi, '旋风金臂钩 (SA2)'],
   [/\bDrill Kick\b/gi, '空中钻头踢'],
@@ -452,27 +484,7 @@ const MOVE_GLOSSARY = [
   [/\bSpinning Mixer\b/gi, '旋风搅拌击'],
   [/\bEagle Spike\b/gi, '雄鹰突刺踢'],
   [/\bPsycho Flicker\b/gi, '精神弹指鞭'],
-  [/\bGou Hadoken\b/gi, '豪波动拳'],
-  [/\bAdamant Flame\b/gi, '金刚灼火'],
-  [/\bEmpyrean'?s End\b/gi, '天冲海龙尘 (SA2)'],
-  [/\bBackfist Combo\b/gi, '回身反拳'],
-  [/\bPsycho Crusher\b/gi, '精神粉碎击'],
-  [/\bDouble Knee Press\b/gi, '双膝压迫踢'],
-  [/\bChou Hissatsu Shinobi Bachi\b/gi, '超必杀忍蜂 (SA2)'],
-  [/\bChou Hissatsu Shinobi Bachi\b/gi, '超必杀忍蜂 (SA2)'],
-  [/\bHissatsu Shinobi Bachi\b/gi, '必杀忍蜂'],
   [/\bHishou Ryuuenjin\b/gi, '飞翔龙炎阵'],
-  [/\bKachousen\b/gi, '花蝶扇'],
-  [/\bRyuuenbu\b/gi, '龙炎舞'],
-  [/\bLynx Song\b/gi, '猞猁之歌'],
-  [/\bMoon Glider\b/gi, '月影滑踢'],
-  [/\bDaloy ng Tubig\b/gi, '流水连击'],
-  [/\bAlon\b/gi, '海浪突击'],
-  [/\bTalim ng Hangin\b/gi, '疾风之刃'],
-  [/\bLipad ng Agila\b/gi, '雄鹰展翅'],
-  [/\bPenitent Fist\b/gi, '忏悔重拳'],
-  [/\bArm of Justice\b/gi, '正义之臂'],
-  [/\bCruel Shoulder\b/gi, '残酷肩撞'],
   [/\bKnee\b/gi, '重膝撞'],
 
   // Modifiers & suffixes
@@ -711,29 +723,34 @@ function detectCategory(fatMove) {
   return 'normal';
 }
 
-function evalCharacterTs(src) {
-  const jsCode = src
-    .replace(/^import\s+.*?;?\s*$/gm, '')
-    .replace(/export\s+const\s+\w+\s*:\s*CharacterProfile\s*=/, 'return ');
-  return new Function('getSpecialRulesForCharacter', jsCode)(() => []);
+function parseCharacterTs(src) {
+  const eqIdx = src.indexOf('=');
+  if (eqIdx === -1) return null;
+  const start = src.indexOf('{', eqIdx);
+  const end = src.lastIndexOf('}');
+  if (start === -1 || end === -1 || end <= start) return null;
+  return JSON.parse(src.slice(start, end + 1));
 }
 
 function loadExistingCharacter(charId, charFilePath) {
   let current = null;
-  let head = null;
   if (fs.existsSync(charFilePath)) {
     try {
-      current = evalCharacterTs(fs.readFileSync(charFilePath, 'utf8'));
+      current = parseCharacterTs(fs.readFileSync(charFilePath, 'utf8'));
     } catch {}
   }
+  if (current) {
+    return { current, head: current };
+  }
+  let head = null;
   try {
     const headSrc = execFileSync('git', ['show', `HEAD:src/data/characters/${charId}.ts`], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     });
-    head = evalCharacterTs(headSrc);
+    head = parseCharacterTs(headSrc);
   } catch {}
-  return { current: current || head, head: head || current };
+  return { current: head, head };
 }
 
 function translateViaGlossary(moveName) {
@@ -925,6 +942,7 @@ export function syncAllCharactersFromFAT() {
 
   const rawFiles = fs.readdirSync(FAT_RAW_DIR).filter(f => f.endsWith('_sf6_fat.json')).sort();
   let syncedCount = 0;
+  const syncedSummaries = new Map();
 
   for (const rawFile of rawFiles) {
     const charId = rawFile.replace('_sf6_fat.json', '');
@@ -1230,15 +1248,40 @@ export function syncAllCharactersFromFAT() {
       systemKills,
       knockdowns,
       moves,
-      recipes: headData?.recipes || existing?.recipes || [],
     };
 
     const tsOutput = `import type { CharacterProfile } from '../../types';\n\nexport const ${exportName}: CharacterProfile = ${JSON.stringify(charObj, null, 2)};\n`;
     fs.writeFileSync(charFilePath, tsOutput, 'utf8');
+    syncedSummaries.set(charId, {
+      id: charId,
+      name: meta.name,
+      nameZh: meta.nameZh,
+      dashFrames,
+      backdashFrames,
+      jumpTotalFrames,
+    });
     const rapidCount = moves.filter(m => m.isRapidCancel && m.rapidCancelFrames).length;
     console.log(`✅ [${charId.padEnd(8)}] Synced ${String(moves.length).padStart(2)} moves, ${String(knockdowns.length).padStart(2)} KDs, ${rapidCount} RE-Engine rapid-cancel lights (dash:${dashFrames}f, bDash:${backdashFrames}f, jump:${jumpTotalFrames}f)`);
     syncedCount++;
   }
+
+  // Generate lightweight roster metadata for instant initial bundle & season filtering
+  const rosterEntries = ROSTER_ORDER.filter(({ id }) => syncedSummaries.has(id)).map(({ id, season }) => ({
+    ...syncedSummaries.get(id),
+    season,
+  }));
+  const rosterOutput = [
+    `import type { CharacterId, CharacterSummary } from '../../types';`,
+    ``,
+    `export const CHARACTER_ROSTER: CharacterSummary[] = ${JSON.stringify(rosterEntries, null, 2)};`,
+    ``,
+    `export const CHARACTER_SUMMARY_MAP: Record<CharacterId, CharacterSummary> = Object.fromEntries(`,
+    `  CHARACTER_ROSTER.map((c) => [c.id, c])`,
+    `) as Record<CharacterId, CharacterSummary>;`,
+    ``,
+  ].join('\n');
+  fs.writeFileSync(path.join(CHARACTERS_DIR, 'roster.ts'), rosterOutput, 'utf8');
+  console.log(`✅ Generated lightweight roster.ts (${rosterEntries.length} characters)`);
 
   console.log('\n================================================================');
   console.log(`🎉 Pipeline Synchronization Complete: ${syncedCount} / ${rawFiles.length} characters updated.`);

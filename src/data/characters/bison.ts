@@ -1919,6 +1919,5 @@ export const bisonData: CharacterProfile = {
       "saCost": 2,
       "notes": "Shin Bison only (requires detonating a Psycho Mine with Forward Taunt)"
     }
-  ],
-  "recipes": []
+  ]
 };

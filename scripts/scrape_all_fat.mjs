@@ -1,7 +1,6 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { execFileSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -49,18 +48,28 @@ const CHARACTER_MAPPINGS = {
 
 const FAT_JSON_URL = 'https://raw.githubusercontent.com/D4RKONION/FAT/master/src/js/constants/framedata/SF6FrameData.json';
 
-function fetchOfficialFATJson() {
+async function fetchOfficialFATJson(retries = 3) {
   console.log('Fetching official FAT SF6FrameData.json from D4RKONION/FAT...');
-  const raw = execFileSync(
-    'curl.exe',
-    ['-sSL', '--retry', '3', '--compressed', FAT_JSON_URL],
-    { encoding: 'utf8', maxBuffer: 30 * 1024 * 1024 }
-  );
-  return JSON.parse(raw);
+  let lastErr;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(FAT_JSON_URL);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} ${res.statusText}`);
+      }
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, 1000 * attempt));
+      }
+    }
+  }
+  throw lastErr;
 }
 
 async function scrapeAll() {
-  const sf6Data = fetchOfficialFATJson();
+  const sf6Data = await fetchOfficialFATJson();
   const fatChars = Object.keys(sf6Data);
   console.log(`Loaded official FAT SF6FrameData.json (${fatChars.length} characters).\n`);
 

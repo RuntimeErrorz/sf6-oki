@@ -1956,6 +1956,5 @@ export const chunliData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible frames 1-9"
     }
-  ],
-  "recipes": []
+  ]
 };

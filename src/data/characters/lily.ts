@@ -2226,6 +2226,5 @@ export const lilyData: CharacterProfile = {
       "isNonBlockable": true,
       "notes": "Fully invincible on frames 1-8"
     }
-  ],
-  "recipes": []
+  ]
 };

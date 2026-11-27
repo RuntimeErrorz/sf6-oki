@@ -1680,6 +1680,5 @@ export const blankaData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 1-12"
     }
-  ],
-  "recipes": []
+  ]
 };

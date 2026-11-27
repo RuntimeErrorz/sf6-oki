@@ -1752,6 +1752,5 @@ export const yasmineData: CharacterProfile = {
       "kdAdvantagePC": 49,
       "notes": "Only accessible during Level 2 Super install"
     }
-  ],
-  "recipes": []
+  ]
 };

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, Search, X } from 'lucide-react';
-import { ALL_CHARACTERS } from '../data/characters';
-import { CharacterId, CharacterProfile } from '../types';
+import { CHARACTER_ROSTER, CHARACTER_SUMMARY_MAP } from '../data/characters';
+import { CharacterId, RosterSeason } from '../types';
 import { useLanguage } from '../context/languageCore';
 import { UI_TEXT, getCharDisplayName } from '../i18n/translations';
 
@@ -11,24 +11,7 @@ interface CharacterSelectorProps {
   onSelectCharacter: (id: CharacterId) => void;
 }
 
-type RosterFilter = 'all' | 'base' | 'y1' | 'y2' | 'y3' | 'y4';
-
-function getCharacterPool(filter: RosterFilter): CharacterProfile[] {
-  switch (filter) {
-    case 'base':
-      return ALL_CHARACTERS.slice(0, 18);
-    case 'y1':
-      return ALL_CHARACTERS.slice(18, 22);
-    case 'y2':
-      return ALL_CHARACTERS.slice(22, 26);
-    case 'y3':
-      return ALL_CHARACTERS.slice(26, 30);
-    case 'y4':
-      return ALL_CHARACTERS.slice(30);
-    default:
-      return ALL_CHARACTERS;
-  }
-}
+type RosterFilter = 'all' | RosterSeason;
 
 export const CharacterSelector: React.FC<CharacterSelectorProps> = ({
   selectedCharacterId,
@@ -50,11 +33,13 @@ export const CharacterSelector: React.FC<CharacterSelectorProps> = ({
     { id: 'y4', label: 'Y4' },
   ];
 
-  const currentCharacter =
-    ALL_CHARACTERS.find((c) => c.id === selectedCharacterId) || ALL_CHARACTERS[0];
+  const currentCharacter = CHARACTER_SUMMARY_MAP[selectedCharacterId] || CHARACTER_ROSTER[0];
 
   const filteredCharacters = useMemo(() => {
-    const pool = getCharacterPool(rosterFilter);
+    const pool =
+      rosterFilter === 'all'
+        ? CHARACTER_ROSTER
+        : CHARACTER_ROSTER.filter((c) => c.season === rosterFilter);
     const q = searchQuery.trim().toLowerCase();
     if (!q) return pool;
     return pool.filter(
@@ -70,6 +55,10 @@ export const CharacterSelector: React.FC<CharacterSelectorProps> = ({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const rafId = requestAnimationFrame(() => {
+      searchInputRef.current?.focus();
+    });
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsOpen(false);
@@ -77,6 +66,7 @@ export const CharacterSelector: React.FC<CharacterSelectorProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      cancelAnimationFrame(rafId);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
@@ -146,7 +136,7 @@ export const CharacterSelector: React.FC<CharacterSelectorProps> = ({
                       {t.charSelectTitle}
                     </h2>
                     <span className="px-1.5 py-0.5 rounded-md bg-petrol-50 dark:bg-petrol-500/15 text-[11px] font-mono tabular-nums font-semibold text-petrol-700 dark:text-petrol-300">
-                      {filteredCharacters.length}/{ALL_CHARACTERS.length}
+                      {filteredCharacters.length}/{CHARACTER_ROSTER.length}
                     </span>
                   </div>
 

@@ -12,7 +12,7 @@ export default defineConfig({
           if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
             return 'vendor-react';
           }
-          if (id.includes('node_modules/lucide-react') || id.includes('node_modules/canvas-confetti')) {
+          if (id.includes('node_modules/lucide-react')) {
             return 'vendor-ui';
           }
         },

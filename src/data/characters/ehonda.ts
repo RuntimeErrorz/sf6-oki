@@ -1721,6 +1721,5 @@ export const ehondaData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 1-11"
     }
-  ],
-  "recipes": []
+  ]
 };

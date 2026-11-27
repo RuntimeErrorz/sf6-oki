@@ -1344,6 +1344,5 @@ export const guileData: CharacterProfile = {
       "saCost": 3,
       "notes": "Takes 45 frames to charge (holds charge for 22F)"
     }
-  ],
-  "recipes": []
+  ]
 };

@@ -1604,6 +1604,5 @@ export const juriData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 1-13"
     }
-  ],
-  "recipes": []
+  ]
 };

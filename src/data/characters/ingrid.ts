@@ -546,12 +546,12 @@ export const ingridData: CharacterProfile = {
       "id": "kd_cosmic_ray_critical_art",
       "characterId": "ingrid",
       "name": "Cosmic Ray (Critical Art)",
-      "nameZh": "宇宙射线 (致命伤害 · CA · CA)",
+      "nameZh": "宇宙射线 (致命伤害 · CA · CA · CA)",
       "input": "236236P (CA)",
       "adv": 30,
       "type": "super",
       "distance": "mid",
-      "description": "宇宙射线 (致命伤害 · CA · CA) 击倒+30帧！超必杀技命中击倒+30f。",
+      "description": "宇宙射线 (致命伤害 · CA · CA · CA) 击倒+30帧！超必杀技命中击倒+30f。",
       "tags": [
         "+30f",
         "超必杀技",
@@ -1742,7 +1742,7 @@ export const ingridData: CharacterProfile = {
     {
       "id": "cosmic_ray_critical_art",
       "name": "Cosmic Ray (Critical Art)",
-      "nameZh": "宇宙射线 (致命伤害 · CA · CA)",
+      "nameZh": "宇宙射线 (致命伤害 · CA · CA · CA)",
       "input": "236236P (CA)",
       "category": "super",
       "startup": 20,
@@ -1935,6 +1935,5 @@ export const ingridData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 31-57"
     }
-  ],
-  "recipes": []
+  ]
 };

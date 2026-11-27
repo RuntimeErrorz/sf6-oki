@@ -605,12 +605,12 @@ export const sagatData: CharacterProfile = {
       "id": "kd_tiger_vanquisher_critical_art",
       "characterId": "sagat",
       "name": "Tiger Vanquisher (Critical Art)",
-      "nameZh": "猛虎征服者 (致命伤害 · CA · CA)",
+      "nameZh": "猛虎征服者 (致命伤害 · CA · CA · CA)",
       "input": "236236K (CA)",
       "adv": 15,
       "type": "super",
       "distance": "mid",
-      "description": "猛虎征服者 (致命伤害 · CA · CA) 击倒+15帧！超必杀技命中击倒+15f。",
+      "description": "猛虎征服者 (致命伤害 · CA · CA · CA) 击倒+15帧！超必杀技命中击倒+15f。",
       "tags": [
         "+15f",
         "超必杀技"
@@ -1844,7 +1844,7 @@ export const sagatData: CharacterProfile = {
     {
       "id": "tiger_vanquisher_critical_art",
       "name": "Tiger Vanquisher (Critical Art)",
-      "nameZh": "猛虎征服者 (致命伤害 · CA · CA)",
+      "nameZh": "猛虎征服者 (致命伤害 · CA · CA · CA)",
       "input": "236236K (CA)",
       "category": "super",
       "startup": 12,
@@ -1860,6 +1860,5 @@ export const sagatData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 1-15"
     }
-  ],
-  "recipes": []
+  ]
 };

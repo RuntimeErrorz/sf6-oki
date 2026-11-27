@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { CharacterId, FrameKillAction } from './types';
-import { ALL_CHARACTERS, CHARACTER_MAP } from './data/characters';
+import { useState, useRef } from 'react';
+import { CharacterId, CharacterProfile, FrameKillAction } from './types';
+import { DEFAULT_CHARACTER, getCachedCharacterProfile, loadCharacterProfile } from './data/characters';
 import { Header } from './components/Header';
 import { OkiCalculator } from './components/calculator/OkiCalculator';
 import { FrameDataExplorer } from './components/framedata/FrameDataExplorer';
@@ -9,26 +9,38 @@ import { LanguageProvider } from './context/LanguageContext';
 
 export function AppContent() {
   const [activeTab, setActiveTab] = useState<'calculator' | 'framedata'>('calculator');
-  const [selectedCharacterId, setSelectedCharacterId] = useState<CharacterId>('luke');
-
-  const currentCharacter = CHARACTER_MAP[selectedCharacterId] || ALL_CHARACTERS[0];
-
+  const [currentCharacter, setCurrentCharacter] = useState<CharacterProfile>(DEFAULT_CHARACTER);
   const [selectedKdId, setSelectedKdId] = useState<string>(
-    currentCharacter.knockdowns[0]?.id || ''
+    DEFAULT_CHARACTER.knockdowns[0]?.id || ''
   );
   const [currentKdAdv, setCurrentKdAdv] = useState<number>(
-    currentCharacter.knockdowns[0]?.adv || 28
+    DEFAULT_CHARACTER.knockdowns[0]?.adv || 28
   );
   const [customFrameKills, setCustomFrameKills] = useState<FrameKillAction[]>([]);
-  const [hasLoadedSolution, setHasLoadedSolution] = useState<boolean>(false);
+  const [loadedSolutionId, setLoadedSolutionId] = useState<string | null>(null);
+  const loadSeqRef = useRef(0);
 
-  const handleSelectCharacter = (id: CharacterId) => {
-    const nextChar = CHARACTER_MAP[id] || ALL_CHARACTERS[0];
-    setSelectedCharacterId(id);
+  const applyCharacter = (nextChar: CharacterProfile) => {
+    setCurrentCharacter(nextChar);
     setSelectedKdId(nextChar.knockdowns[0]?.id || '');
     setCurrentKdAdv(nextChar.knockdowns[0]?.adv || 28);
     setCustomFrameKills([]);
-    setHasLoadedSolution(false);
+    setLoadedSolutionId(null);
+  };
+
+  const handleSelectCharacter = (id: CharacterId) => {
+    const cached = getCachedCharacterProfile(id);
+    if (cached) {
+      loadSeqRef.current += 1;
+      applyCharacter(cached);
+      return;
+    }
+    const seq = ++loadSeqRef.current;
+    loadCharacterProfile(id).then((loaded) => {
+      if (seq === loadSeqRef.current) {
+        applyCharacter(loaded);
+      }
+    });
   };
 
   const handleSelectKd = (kdId: string) => {
@@ -36,28 +48,27 @@ export function AppContent() {
     const found = currentCharacter.knockdowns.find((k) => k.id === kdId);
     if (found) setCurrentKdAdv(found.adv);
     setCustomFrameKills([]);
-    setHasLoadedSolution(false);
+    setLoadedSolutionId(null);
   };
 
   const handleChangeKdAdv = (adv: number) => {
     setCurrentKdAdv(adv);
     setSelectedKdId('');
     setCustomFrameKills([]);
-    setHasLoadedSolution(false);
+    setLoadedSolutionId(null);
   };
 
   const handleResetKills = () => {
     setCustomFrameKills([]);
-    setHasLoadedSolution(false);
+    setLoadedSolutionId(null);
   };
 
   return (
     <div className="min-h-screen bg-[#f5f5f3] dark:bg-[#0e1013] text-stone-900 dark:text-stone-100 flex flex-col transition-colors duration-200">
-      {/* Top Header & Navigation (with integrated Knockdown Bar in Calculator mode) */}
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        selectedCharacterId={selectedCharacterId}
+        currentCharacter={currentCharacter}
         onSelectCharacter={handleSelectCharacter}
         selectedKdId={selectedKdId}
         currentKdAdv={currentKdAdv}
@@ -66,7 +77,6 @@ export function AppContent() {
         onResetKills={handleResetKills}
       />
 
-      {/* Main Content Area */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5">
         {activeTab === 'calculator' && (
           <OkiCalculator
@@ -76,15 +86,13 @@ export function AppContent() {
             currentKdAdv={currentKdAdv}
             customFrameKills={customFrameKills}
             setCustomFrameKills={setCustomFrameKills}
-            hasLoadedSolution={hasLoadedSolution}
-            setHasLoadedSolution={setHasLoadedSolution}
+            loadedSolutionId={loadedSolutionId}
+            setLoadedSolutionId={setLoadedSolutionId}
           />
         )}
 
         {activeTab === 'framedata' && (
-          <FrameDataExplorer
-            character={currentCharacter}
-          />
+          <FrameDataExplorer key={currentCharacter.id} character={currentCharacter} />
         )}
       </main>
     </div>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -137,16 +137,6 @@ html.dark input[type='range'].sf-range.sf-range-accent::-webkit-slider-thumb {
 }
 
 /* SF6 Authentic Frame Meter Patterns */
-.sf6-invul-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    #ffffff,
-    #ffffff 4px,
-    #94a3b8 4px,
-    #94a3b8 8px
-  );
-}
-
 .sf6-throw-invul-stripe {
   background: repeating-linear-gradient(
     -45deg,
@@ -154,36 +144,6 @@ html.dark input[type='range'].sf-range.sf-range-accent::-webkit-slider-thumb {
     #06b6d4 3px,
     #ffffff 3px,
     #ffffff 6px
-  );
-}
-
-.sf6-strike-throw-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    #e11d48,
-    #e11d48 3px,
-    #ffffff 3px,
-    #ffffff 6px
-  );
-}
-
-.sf6-projectile-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    #d97706,
-    #d97706 3px,
-    #ffffff 3px,
-    #ffffff 6px
-  );
-}
-
-.sf6-hitstun-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    #ffd600,
-    #ffd600 4px,
-    #f59e0b 4px,
-    #f59e0b 8px
   );
 }
 

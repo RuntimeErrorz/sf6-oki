@@ -1,5 +1,5 @@
 import type { Language } from '../context/languageCore';
-import type { CharacterProfile, FrameKillAction, KnockdownSituation, MoveData } from '../types';
+import type { CharacterProfile, CharacterSummary, FrameKillAction, KnockdownSituation, MoveData } from '../types';
 
 export const RESOURCE_NAME_EN: Record<string, string> = {
   '电刃练气': 'Denjin Charge',
@@ -47,7 +47,7 @@ export function getMoveFullLabel(move: MoveData, lang: Language): string {
   return `${name} [${move.input}]`;
 }
 
-export function getCharDisplayName(char: CharacterProfile, lang: Language): string {
+export function getCharDisplayName(char: Pick<CharacterProfile | CharacterSummary, 'name' | 'nameZh'>, lang: Language): string {
   return lang === 'zh' ? char.nameZh : char.name;
 }
 
@@ -67,7 +67,6 @@ export function buildLocalizedMoveNotes(move: MoveData, lang: Language): string 
     return move.active > 1 ? `${move.active} active frames` : 'Single active frame';
   }
 
-  // Pure Chinese structured combat traits (zero English prose leakage)
   const traits: string[] = [];
   if (move.category === 'throw') {
     traits.push('不可防御投技');
@@ -110,9 +109,7 @@ export const UI_TEXT = {
     kdCustomOption: (adv: number) => `-- 自定义帧数 (+${adv}f) --`,
     resetKills: '重置消帧',
     resetKillsTitle: '清空当前消帧序列',
-    footerVersion: '数据与算法同步 2026 最新版本',
-    footerSource: '数据源: FAT 权威帧数库 & RE 引擎解包数据',
-    footerTagline: '专为街霸6竞技玩家打造',
+    loadingCharacter: '正在加载角色帧数数据...',
 
     // Character Selector
     charSelectTitle: '角色选择',
@@ -214,14 +211,12 @@ export const UI_TEXT = {
     vizPlay: '播放',
     vizPause: '暂停',
     vizReset: '重置进度',
-    vizSpeedNormal: '标准 1.0x',
-    vizSpeedSlow: '慢放 0.5x',
-    vizLegendBtn: '图例',
     vizLegendTitle: '街霸6 帧数计测表图例说明',
-    vizClose: '关闭',
-    vizGotIt: '我明白了',
+    vizShowLegend: '图例说明',
+    vizHideLegend: '收起图例',
     vizP1Label: '我方',
     vizP2Label: '对手',
+    vizMilestoneTitle: '快速定位关键帧',
     vizPhase1: (name: string, total: number) => `击倒: ${name} (${total}f)`,
     vizPhase2: (total: number) => `消帧动作 (${total}f)`,
     vizPhase3Meaty: (name: string) => `压起身: ${name}`,
@@ -229,13 +224,6 @@ export const UI_TEXT = {
     vizPhase3Mixup: (adv: number) => `二择先手 (+${adv}f)`,
     vizFrameCounter: (cur: number, max: number) => `第 ${cur} / ${max} 帧`,
     vizDragHint: '按住鼠标左右拖动时间轴，点击任意帧格跳转',
-    vizRawKdBanner: (adv: number) => `击倒原生有利 +${adv}f — 点击上方「载入方案 / 载入消帧」即可模拟完整压起身帧条`,
-    vizMixupBanner: (adv: number) => `二择有利窗口 +${adv}f — 我方提前 +${adv}f 恢复自由行动，可压打击/投技/走拆`,
-    vizStatusMeatyThrow: '压投成立',
-    vizStatusThrowEarly: '抓投过早 (会打在投无敌上)',
-    vizStatusThrowLate: '抓投偏晚 (易被4f抢招)',
-    vizStatusSafeJump: '安全跳成立',
-    vizStatusUnsafeJump: '非安全跳 (易被对空)',
     vizStatusWhiffEarly: '过早挥空',
     vizStatusPlusBlock: (f: number) => `被防有利 +${f}f`,
     vizStatusEvenBlock: '被防均势 0f',
@@ -267,9 +255,7 @@ export const UI_TEXT = {
     kdCustomOption: (adv: number) => `-- Custom Advantage (+${adv}f) --`,
     resetKills: 'Reset',
     resetKillsTitle: 'Clear current frame-kill sequence',
-    footerVersion: 'Data & Engine synced to 2026 Patch',
-    footerSource: 'Sources: FAT Frame Data & RE Engine Movesets',
-    footerTagline: 'Built for Competitive Street Fighter 6 Players',
+    loadingCharacter: 'Loading character frame data...',
 
     // Character Selector
     charSelectTitle: 'Character Select',
@@ -371,14 +357,12 @@ export const UI_TEXT = {
     vizPlay: 'Play',
     vizPause: 'Pause',
     vizReset: 'Reset',
-    vizSpeedNormal: '1.0x',
-    vizSpeedSlow: '0.5x',
-    vizLegendBtn: 'Legend',
     vizLegendTitle: 'SF6 Frame Meter Legend',
-    vizClose: 'Close',
-    vizGotIt: 'Got It',
+    vizShowLegend: 'Legend',
+    vizHideLegend: 'Hide Legend',
     vizP1Label: 'P1',
     vizP2Label: 'P2',
+    vizMilestoneTitle: 'Jump to milestone',
     vizPhase1: (name: string, total: number) => `KD: ${name} (${total}f)`,
     vizPhase2: (total: number) => `Frame Kills (${total}f)`,
     vizPhase3Meaty: (name: string) => `Meaty: ${name}`,
@@ -386,13 +370,6 @@ export const UI_TEXT = {
     vizPhase3Mixup: (adv: number) => `Mixup Window (+${adv}f)`,
     vizFrameCounter: (cur: number, max: number) => `Frame ${cur} / ${max}`,
     vizDragHint: 'Drag timeline horizontally or click any frame to scrub',
-    vizRawKdBanner: (adv: number) => `Raw KD +${adv}f — click "Load Setup / Load Seq" above to simulate the full okizeme timeline`,
-    vizMixupBanner: (adv: number) => `Mixup Window +${adv}f — P1 recovers +${adv}f ahead for Strike / Throw / Shimmy`,
-    vizStatusMeatyThrow: 'Meaty Throw',
-    vizStatusThrowEarly: 'Too Early (Whiffs on Wakeup Throw Invul)',
-    vizStatusThrowLate: 'Late Throw (Loses to 4f Mash)',
-    vizStatusSafeJump: 'Safe Jump',
-    vizStatusUnsafeJump: 'Unsafe Jump (Anti-airable)',
     vizStatusWhiffEarly: 'Whiffed Early',
     vizStatusPlusBlock: (f: number) => `Plus +${f}f on Block`,
     vizStatusEvenBlock: 'Even 0f on Block',

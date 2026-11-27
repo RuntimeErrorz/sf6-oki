@@ -1663,6 +1663,5 @@ export const terryData: CharacterProfile = {
       "saCost": 3,
       "notes": "Fully invincible on frames 1-16"
     }
-  ],
-  "recipes": []
+  ]
 };

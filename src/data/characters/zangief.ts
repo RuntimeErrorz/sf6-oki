@@ -1941,6 +1941,5 @@ export const zangiefData: CharacterProfile = {
       "isNonBlockable": true,
       "notes": "Fully invincible on frames 1-7"
     }
-  ],
-  "recipes": []
+  ]
 };

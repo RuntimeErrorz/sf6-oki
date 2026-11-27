@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { Swords, Calculator, Database, Sun, Moon, RotateCcw, Languages } from 'lucide-react';
-import { ALL_CHARACTERS } from '../data/characters';
-import { CharacterId } from '../types';
+import { CharacterId, CharacterProfile } from '../types';
 import { useTheme } from '../context/themeCore';
 import { useLanguage } from '../context/languageCore';
 import { UI_TEXT, getKdOptionLabel } from '../i18n/translations';
@@ -10,7 +9,7 @@ import { CharacterSelector } from './CharacterSelector';
 interface HeaderProps {
   activeTab: 'calculator' | 'framedata';
   setActiveTab: (tab: 'calculator' | 'framedata') => void;
-  selectedCharacterId: CharacterId;
+  currentCharacter: CharacterProfile;
   onSelectCharacter: (id: CharacterId) => void;
   selectedKdId: string;
   currentKdAdv: number;
@@ -22,7 +21,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
-  selectedCharacterId,
+  currentCharacter,
   onSelectCharacter,
   selectedKdId,
   currentKdAdv,
@@ -30,7 +29,6 @@ export const Header: React.FC<HeaderProps> = ({
   onChangeKdAdv,
   onResetKills,
 }) => {
-  const currentCharacter = ALL_CHARACTERS.find((c) => c.id === selectedCharacterId) || ALL_CHARACTERS[0];
   const { theme, toggleTheme } = useTheme();
   const { lang, toggleLang } = useLanguage();
   const t = UI_TEXT[lang];
@@ -89,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Right: Character Selector, Mobility Telemetry, Locale & Theme */}
         <div className="flex items-center gap-2">
           <CharacterSelector
-            selectedCharacterId={selectedCharacterId}
+            selectedCharacterId={currentCharacter.id}
             onSelectCharacter={onSelectCharacter}
           />
 
