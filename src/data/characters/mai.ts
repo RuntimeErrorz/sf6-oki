@@ -14,6 +14,9 @@ export const maiData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.05,
   "backwardWalkSpeed": 0.035,
+  "dashDistance": 1.45,
+  "backdashDistance": -0.9,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const maiData: CharacterProfile = {
       "input": "66",
       "totalFrames": 18,
       "actionType": "dash",
+      "forwardDistance": 1.45,
       "note": "前冲消费18帧"
     },
     {
@@ -31,6 +35,7 @@ export const maiData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.9,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const maiData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const maiData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -701,6 +708,7 @@ export const maiData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.7,
       "notes": "Core combo / pressure / whiff punish tool that leads into Mai's highest damage routes and most suffocating block pressure"
     },
     {
@@ -753,6 +761,7 @@ export const maiData: CharacterProfile = {
       "onHit": 3,
       "damage": 900,
       "kdAdvantagePC": 61,
+      "forwardDistance": 0.645,
       "notes": "Good whiff punish tool"
     },
     {
@@ -799,6 +808,7 @@ export const maiData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.382,
       "notes": "Decent combo / buffer tool"
     },
     {
@@ -824,6 +834,7 @@ export const maiData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 800,
+      "forwardDistance": 0.63,
       "notes": "Mostly a combo tool (like from Drive Rush) but the first hit does have strong hitbox priority for counter-poking"
     },
     {
@@ -886,6 +897,7 @@ export const maiData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 38,
       "kdAdvantagePC": 48,
+      "forwardDistance": 0.094,
       "notes": "Has good hitbox priority against low attacks (the extended kick hurtbox can effectively low crush some low attacks)"
     },
     {
@@ -1004,6 +1016,7 @@ export const maiData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 600,
+      "forwardDistance": 0.7,
       "notes": "Fast Overhead with decent frame advantage (can meaty on last active frame to get jab combo follow-ups)"
     },
     {
@@ -1020,6 +1033,7 @@ export const maiData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 800,
+      "forwardDistance": 0.1,
       "notes": "Legs and lower body (keep in mind Mai is upside down) are invincible to airborne strikes on frames 8-12 making this a fantastic anti-air"
     },
     {

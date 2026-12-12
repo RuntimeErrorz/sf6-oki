@@ -14,6 +14,9 @@ export const juriData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.047,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.903,
+  "backdashDistance": -1.114,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const juriData: CharacterProfile = {
       "input": "66",
       "totalFrames": 22,
       "actionType": "dash",
+      "forwardDistance": 1.903,
       "note": "前冲消费22帧"
     },
     {
@@ -31,6 +35,7 @@ export const juriData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -1.114,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const juriData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const juriData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],

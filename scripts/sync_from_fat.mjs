@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 const FAT_RAW_DIR = path.join(__dirname, '..', 'src', 'data', 'fat_raw');
 const CHARACTERS_DIR = path.join(__dirname, '..', 'src', 'data', 'characters');
 const RAPID_DATA_PATH = path.join(FAT_RAW_DIR, '_rapid_cancel_data.json');
+const MOTION_DATA_PATH = path.join(FAT_RAW_DIR, '_re_engine_motion_data.json');
 
 const DEFAULT_CHAR_META = {
   arjun: {
@@ -939,6 +940,15 @@ export function syncAllCharactersFromFAT() {
   const rapidAll = fs.existsSync(RAPID_DATA_PATH)
     ? JSON.parse(fs.readFileSync(RAPID_DATA_PATH, 'utf8')).characters || {}
     : {};
+  const motionRoot = fs.existsSync(MOTION_DATA_PATH)
+    ? JSON.parse(fs.readFileSync(MOTION_DATA_PATH, 'utf8'))
+    : {};
+  const motionAll = motionRoot.characters || {};
+  const commonPhysics = motionRoot.commonPhysics || {};
+  const throwStartup = commonPhysics.throwStartup ?? 5;
+  const throwActive = commonPhysics.throwActive ?? 3;
+  const throwTotal = commonPhysics.throwTotal ?? 30;
+  const throwRecovery = throwTotal - (throwStartup - 1) - throwActive;
 
   const rawFiles = fs.readdirSync(FAT_RAW_DIR).filter(f => f.endsWith('_sf6_fat.json')).sort();
   let syncedCount = 0;
@@ -949,6 +959,8 @@ export function syncAllCharactersFromFAT() {
     const charFilePath = path.join(CHARACTERS_DIR, `${charId}.ts`);
     const fatData = JSON.parse(fs.readFileSync(path.join(FAT_RAW_DIR, rawFile), 'utf8'));
     const rapidChar = rapidAll[charId] || {};
+    const motionChar = motionAll[charId] || {};
+    const motionMoves = motionChar.moves || {};
 
     const { current: existing, head: headData } = loadExistingCharacter(charId, charFilePath);
     const meta = existing || DEFAULT_CHAR_META[charId];
@@ -985,6 +997,19 @@ export function syncAllCharactersFromFAT() {
     const forwardWalkSpeed = parseFloat(stats.fWalk) || existing?.forwardWalkSpeed || 0.045;
     const backwardWalkSpeed = parseFloat(stats.bWalk) || existing?.backwardWalkSpeed || 0.032;
 
+    const round3 = (n) => Math.round(n * 1000) / 1000;
+    const fatDashDist = parseFloat(stats.fDashDist);
+    const fatBackdashDist = parseFloat(stats.bDashDist);
+    const fatFwdJumpDist = parseFloat(stats.fJumpDist);
+    const dashDistance = motionChar.dashForwardDist !== undefined
+      ? round3(motionChar.dashForwardDist)
+      : (Number.isFinite(fatDashDist) ? round3(fatDashDist) : undefined);
+    const backdashDistance = motionChar.dashBackwardDist !== undefined
+      ? round3(motionChar.dashBackwardDist)
+      : (Number.isFinite(fatBackdashDist) ? round3(-Math.abs(fatBackdashDist)) : undefined);
+    const forwardJumpDistance = Number.isFinite(fatFwdJumpDist) ? round3(fatFwdJumpDist) : undefined;
+    const throwWhiffDx = motionMoves['LP+LK']?.dx;
+
     const systemKills = [
       {
         id: 'dash_66',
@@ -993,6 +1018,7 @@ export function syncAllCharactersFromFAT() {
         input: '66',
         totalFrames: dashFrames,
         actionType: 'dash',
+        ...(dashDistance !== undefined ? { forwardDistance: dashDistance } : {}),
         note: `前冲消费${dashFrames}帧`,
       },
       {
@@ -1002,6 +1028,7 @@ export function syncAllCharactersFromFAT() {
         input: '44',
         totalFrames: backdashFrames,
         actionType: 'backdash',
+        ...(backdashDistance !== undefined ? { forwardDistance: backdashDistance } : {}),
         note: `后撤消费${backdashFrames}帧`,
       },
       {
@@ -1009,12 +1036,13 @@ export function syncAllCharactersFromFAT() {
         name: 'Whiff Throw',
         nameZh: '空挥普通投',
         input: 'LP+LK',
-        totalFrames: 30,
+        totalFrames: throwTotal,
         actionType: 'whiff_throw',
-        startup: 5,
-        active: 3,
-        recovery: 23,
-        note: '投技空挥消费30帧',
+        startup: throwStartup,
+        active: throwActive,
+        recovery: throwRecovery,
+        ...(throwWhiffDx !== undefined && Math.abs(throwWhiffDx) >= 0.005 ? { forwardDistance: round3(throwWhiffDx) } : {}),
+        note: `投技空挥消费${throwTotal}帧`,
       },
       {
         id: 'neutral_jump',
@@ -1023,6 +1051,7 @@ export function syncAllCharactersFromFAT() {
         input: '8',
         totalFrames: emptyJumpKillFrames,
         actionType: 'jump',
+        forwardDistance: 0,
         note: `原地空跳消费${emptyJumpKillFrames}帧 (跳跃总帧${jumpTotalFrames}f)`,
       },
       {
@@ -1032,6 +1061,7 @@ export function syncAllCharactersFromFAT() {
         input: '9',
         totalFrames: emptyJumpKillFrames,
         actionType: 'jump',
+        ...(forwardJumpDistance !== undefined ? { forwardDistance: forwardJumpDistance } : {}),
         note: `前空跳消费${emptyJumpKillFrames}帧 (跳跃总帧${jumpTotalFrames}f)`,
       },
     ];
@@ -1112,6 +1142,11 @@ export function syncAllCharactersFromFAT() {
 
       const isRapidCancel = xxArr.includes('ch') && !isFollowUp && !isAirMove;
       const rcData = isRapidCancel ? rapidChar[input] : undefined;
+      const motionInfo = (!isAirMove && !isFollowUp) ? motionMoves[input.toUpperCase()] : undefined;
+      const forwardDistance = motionInfo && Math.abs(motionInfo.dx) >= 0.005 ? round3(motionInfo.dx) : undefined;
+      const rapidCancelForwardDistance = motionInfo?.rapidDx !== undefined && Math.abs(motionInfo.rapidDx) >= 0.005
+        ? round3(motionInfo.rapidDx)
+        : undefined;
 
       let moveId = slugify(moveName);
       if (usedMoveIds.has(moveId)) {
@@ -1172,6 +1207,8 @@ export function syncAllCharactersFromFAT() {
         } : {}),
         ...(isSpecialCancel ? { isSpecialCancel: true } : {}),
         ...(isDriveRushCancel ? { isDriveRushCancel: true } : {}),
+        ...(forwardDistance !== undefined ? { forwardDistance } : {}),
+        ...(rapidCancelForwardDistance !== undefined ? { rapidCancelForwardDistance } : {}),
         ...(getExtraInfoList(m).length > 0 ? { notes: getExtraInfoList(m)[0] } : {}),
       };
 
@@ -1245,6 +1282,9 @@ export function syncAllCharactersFromFAT() {
       jumpTotalFrames,
       forwardWalkSpeed,
       backwardWalkSpeed,
+      ...(dashDistance !== undefined ? { dashDistance } : {}),
+      ...(backdashDistance !== undefined ? { backdashDistance } : {}),
+      ...(forwardJumpDistance !== undefined ? { forwardJumpDistance } : {}),
       systemKills,
       knockdowns,
       moves,

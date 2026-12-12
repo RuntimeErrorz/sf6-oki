@@ -14,6 +14,9 @@ export const jpData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.037,
   "backwardWalkSpeed": 0.025,
+  "dashDistance": 1.453,
+  "backdashDistance": -1.003,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const jpData: CharacterProfile = {
       "input": "66",
       "totalFrames": 22,
       "actionType": "dash",
+      "forwardDistance": 1.453,
       "note": "前冲消费22帧"
     },
     {
@@ -31,6 +35,7 @@ export const jpData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -1.003,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const jpData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const jpData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -537,6 +544,7 @@ export const jpData: CharacterProfile = {
       "onHit": 7,
       "onPC": 11,
       "damage": 800,
+      "forwardDistance": 0.42,
       "notes": "Head hurtbox is invincible to airborne strikes on frames 9-15"
     },
     {
@@ -639,6 +647,7 @@ export const jpData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 700,
+      "forwardDistance": 0.43,
       "notes": "Extremely far range low poke tool that shifts JP's positioning forward"
     },
     {
@@ -792,6 +801,7 @@ export const jpData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 17,
       "kdAdvantagePC": 39,
+      "forwardDistance": 0.581,
       "notes": "Very far range sweep (albeit a bit slow start-up) that can be very hard to punish on block for some characters when spaced out properly"
     },
     {

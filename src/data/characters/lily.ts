@@ -14,6 +14,9 @@ export const lilyData: CharacterProfile = {
   "jumpTotalFrames": 47,
   "forwardWalkSpeed": 0.042,
   "backwardWalkSpeed": 0.027,
+  "dashDistance": 1.154,
+  "backdashDistance": -0.938,
+  "forwardJumpDistance": 1.95,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const lilyData: CharacterProfile = {
       "input": "66",
       "totalFrames": 21,
       "actionType": "dash",
+      "forwardDistance": 1.154,
       "note": "前冲消费21帧"
     },
     {
@@ -31,6 +35,7 @@ export const lilyData: CharacterProfile = {
       "input": "44",
       "totalFrames": 24,
       "actionType": "backdash",
+      "forwardDistance": -0.938,
       "note": "后撤消费24帧"
     },
     {
@@ -52,6 +57,7 @@ export const lilyData: CharacterProfile = {
       "input": "8",
       "totalFrames": 45,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费45帧 (跳跃总帧47f)"
     },
     {
@@ -61,6 +67,7 @@ export const lilyData: CharacterProfile = {
       "input": "9",
       "totalFrames": 45,
       "actionType": "jump",
+      "forwardDistance": 1.95,
       "note": "前空跳消费45帧 (跳跃总帧47f)"
     }
   ],
@@ -630,6 +637,7 @@ export const lilyData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 800,
+      "forwardDistance": 0.13,
       "notes": "Incredible poke tool with great range and very strong hitbox priority"
     },
     {
@@ -709,6 +717,7 @@ export const lilyData: CharacterProfile = {
       "onHit": 1,
       "damage": 1000,
       "kdAdvantagePC": 47,
+      "forwardDistance": 0.396,
       "notes": "Solid poke with good range and pushback"
     },
     {
@@ -849,6 +858,7 @@ export const lilyData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 32,
       "kdAdvantagePC": 47,
+      "forwardDistance": 0.39,
       "notes": "First hit does not cause a knockdown (second hit can whiff in very long range whiff punish scenarios, resulting in Lily being -4 on whiff)"
     },
     {

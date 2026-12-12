@@ -14,6 +14,9 @@ export const terryData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.048,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.5,
+  "backdashDistance": -0.985,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const terryData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.5,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const terryData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.985,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const terryData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const terryData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -580,6 +587,7 @@ export const terryData: CharacterProfile = {
       "damage": 700,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.208,
       "notes": "Core combo / buffer tool that leads into various Target Combos"
     },
     {
@@ -606,6 +614,7 @@ export const terryData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.247,
       "notes": "2-hit combo / buffer / pressure tool that's very easily hit confirmed if both hits connect"
     },
     {
@@ -640,6 +649,7 @@ export const terryData: CharacterProfile = {
       "onHit": 5,
       "onPC": 9,
       "damage": 700,
+      "forwardDistance": 0.024,
       "notes": "Core combo and poke tool"
     },
     {
@@ -656,6 +666,7 @@ export const terryData: CharacterProfile = {
       "onHit": 1,
       "damage": 900,
       "kdAdvantagePC": 59,
+      "forwardDistance": 0.855,
       "notes": "Solid bully tool with decent range and hitbox priority as well as doing good Drive Gauge chip on block"
     },
     {

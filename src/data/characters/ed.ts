@@ -14,6 +14,9 @@ export const edData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.0475,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.348,
+  "backdashDistance": -0.725,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const edData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.348,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const edData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.725,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const edData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const edData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -529,6 +536,7 @@ export const edData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.169,
       "notes": "Forces stand"
     },
     {
@@ -642,6 +650,7 @@ export const edData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 30,
       "kdAdvantagePC": 47,
+      "forwardDistance": 0.291,
       "notes": "Ed's sweep button (crouch HK is a hit confirmable target combo tool)"
     },
     {
@@ -680,6 +689,7 @@ export const edData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.2,
       "notes": "Forces stand"
     },
     {
@@ -700,6 +710,7 @@ export const edData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.5,
       "notes": "Fully cancelable combo / poke tool with fantastic range that as a hit confirmable Target Combo extension"
     },
     {
@@ -852,6 +863,7 @@ export const edData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 900,
+      "forwardDistance": 1.543,
       "notes": "Low crush on frames 7-19 (not actually airborne)"
     },
     {

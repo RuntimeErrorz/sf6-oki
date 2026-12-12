@@ -14,6 +14,9 @@ export const blankaData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.047,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.578,
+  "backdashDistance": -1.169,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const blankaData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.578,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const blankaData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -1.169,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const blankaData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const blankaData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -645,6 +652,7 @@ export const blankaData: CharacterProfile = {
       "onHit": 0,
       "damage": 900,
       "kdAdvantagePC": 80,
+      "forwardDistance": 0.507,
       "notes": "Forces stand"
     },
     {
@@ -707,6 +715,7 @@ export const blankaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 25,
       "kdAdvantagePC": 46,
+      "forwardDistance": 0.466,
       "notes": "Has some Juggle potential naturally without Drive Rush"
     },
     {
@@ -850,6 +859,7 @@ export const blankaData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 600,
+      "forwardDistance": 0.518,
       "notes": "2-hit Overhead"
     },
     {
@@ -875,6 +885,7 @@ export const blankaData: CharacterProfile = {
       "onHit": 6,
       "onPC": 10,
       "damage": 600,
+      "forwardDistance": 1.203,
       "notes": "Forward moving 2-hit normal that low crushes on frames 9-23"
     },
     {
@@ -933,6 +944,7 @@ export const blankaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 29,
       "kdAdvantagePC": 29,
+      "forwardDistance": 1.671,
       "notes": "Far range slide that's Projectile invincible on the upper body and low profiles on frames 10-29 (does not evade projectiles low to the ground)"
     },
     {

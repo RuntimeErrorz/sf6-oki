@@ -14,6 +14,9 @@ export const ehondaData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.045,
   "backwardWalkSpeed": 0.025,
+  "dashDistance": 1.055,
+  "backdashDistance": -0.601,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const ehondaData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.055,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const ehondaData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.601,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const ehondaData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const ehondaData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -527,6 +534,7 @@ export const ehondaData: CharacterProfile = {
       "damage": 700,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.407,
       "notes": "Core combo / pressure tool as well as an excellent poke / bully tool due to the forward travel during startup"
     },
     {
@@ -579,6 +587,7 @@ export const ehondaData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 700,
+      "forwardDistance": 0.453,
       "notes": "Lifts up most of his leg hurtboxes on frames 7-13 making this an extremely strong tool against low attacks"
     },
     {
@@ -607,6 +616,7 @@ export const ehondaData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.03,
       "notes": "Forces stand on hit"
     },
     {
@@ -668,6 +678,7 @@ export const ehondaData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 800,
+      "forwardDistance": 0.737,
       "notes": "Far range poke (not a low attack) that can be canceled into Supers"
     },
     {
@@ -737,6 +748,7 @@ export const ehondaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 30,
       "kdAdvantagePC": 45,
+      "forwardDistance": 0.255,
       "notes": "Hits on both sides of Honda"
     },
     {
@@ -888,6 +900,7 @@ export const ehondaData: CharacterProfile = {
       "onHit": 1,
       "damage": 900,
       "kdAdvantagePC": 76,
+      "forwardDistance": 0.497,
       "notes": "Low hitting poke that knocks down the opponent on Punish Counter"
     },
     {

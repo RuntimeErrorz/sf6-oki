@@ -14,6 +14,9 @@ export const arjunData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.0364,
   "backwardWalkSpeed": 0.025,
+  "dashDistance": 1.4,
+  "backdashDistance": -0.889,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const arjunData: CharacterProfile = {
       "input": "66",
       "totalFrames": 22,
       "actionType": "dash",
+      "forwardDistance": 1.4,
       "note": "前冲消费22帧"
     },
     {
@@ -31,6 +35,7 @@ export const arjunData: CharacterProfile = {
       "input": "44",
       "totalFrames": 25,
       "actionType": "backdash",
+      "forwardDistance": -0.889,
       "note": "后撤消费25帧"
     },
     {
@@ -52,6 +57,7 @@ export const arjunData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const arjunData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -751,6 +758,7 @@ export const arjunData: CharacterProfile = {
       "damage": 700,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.378,
       "notes": "Good range cancelable medium with huge hitstun (combos naturally in his Divine Pillar), albeit slower start-up like a Heavy normal would have"
     },
     {
@@ -767,6 +775,7 @@ export const arjunData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 800,
+      "forwardDistance": 0.79,
       "notes": "Far range swipe that's safe on block and hit confirmable (20F window) into the HP Target Combo"
     },
     {
@@ -803,6 +812,7 @@ export const arjunData: CharacterProfile = {
       "damage": 700,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.509,
       "notes": "Arjun's fastest medium normal and a core combo tool"
     },
     {
@@ -821,6 +831,7 @@ export const arjunData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 43,
       "kdAdvantagePC": 79,
+      "forwardDistance": 0.409,
       "notes": "Head and extended leg hurtboxes are invincible to airborne attacks on frames 11-17"
     },
     {
@@ -865,6 +876,7 @@ export const arjunData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 27,
       "kdAdvantagePC": 27,
+      "forwardDistance": 0.42,
       "notes": "A sweep attack that causes a Hard Knockdown (with the same Knockdown Advantage) on Punish Counter (this is basically Arjun's more traditional SF style sweep attack)"
     },
     {
@@ -883,6 +895,7 @@ export const arjunData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.235,
       "notes": "Upper body is invincible to airborne attacks on frames 10-16 (during the active frames)"
     },
     {
@@ -943,6 +956,7 @@ export const arjunData: CharacterProfile = {
       "kdAdvantagePC": 48,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 1.1,
       "notes": "Unorthodox cancelable sweep attack with slow start-up but huge range (cancel does not combo into any follow-up on normal hit or counter-hit)"
     },
     {
@@ -1065,6 +1079,7 @@ export const arjunData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 36,
       "kdAdvantagePC": 36,
+      "forwardDistance": 0.929,
       "notes": "Overhead with long range that also knocks down on hit"
     },
     {
@@ -1083,6 +1098,7 @@ export const arjunData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 40,
       "kdAdvantagePC": 40,
+      "forwardDistance": 0.8,
       "notes": "Airborne on frames 8-23 (Forced Knockdown state)"
     },
     {

@@ -14,6 +14,9 @@ export const marisaData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.039,
   "backwardWalkSpeed": 0.027,
+  "dashDistance": 1.4,
+  "backdashDistance": -0.9,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const marisaData: CharacterProfile = {
       "input": "66",
       "totalFrames": 22,
       "actionType": "dash",
+      "forwardDistance": 1.4,
       "note": "前冲消费22帧"
     },
     {
@@ -31,6 +35,7 @@ export const marisaData: CharacterProfile = {
       "input": "44",
       "totalFrames": 25,
       "actionType": "backdash",
+      "forwardDistance": -0.9,
       "note": "后撤消费25帧"
     },
     {
@@ -52,6 +57,7 @@ export const marisaData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const marisaData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -960,6 +967,7 @@ export const marisaData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 1000,
+      "forwardDistance": 0.25,
       "notes": "Can be held"
     },
     {
@@ -1012,6 +1020,7 @@ export const marisaData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 800,
+      "forwardDistance": 0.399,
       "notes": "Long range poke and drive rush tool (but a bit slow start-up)"
     },
     {
@@ -1107,6 +1116,7 @@ export const marisaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 35,
       "kdAdvantagePC": 54,
+      "forwardDistance": 0.06,
       "notes": "Can be held"
     },
     {
@@ -1166,6 +1176,7 @@ export const marisaData: CharacterProfile = {
       "onHit": 5,
       "onPC": 9,
       "damage": 600,
+      "forwardDistance": 0.006,
       "notes": "Good low poke with great range and hitbox priority as well as strong frame advantage on hit"
     },
     {
@@ -1414,6 +1425,7 @@ export const marisaData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 800,
+      "forwardDistance": 0.834,
       "notes": "Forward moving attack with high/low follow-up options"
     },
     {
@@ -1472,6 +1484,7 @@ export const marisaData: CharacterProfile = {
       "damage": 900,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.337,
       "notes": "Can be held"
     },
     {
@@ -1508,6 +1521,7 @@ export const marisaData: CharacterProfile = {
       "onHit": 0,
       "onPC": 4,
       "damage": 900,
+      "forwardDistance": 0.261,
       "notes": "Overhead"
     },
     {

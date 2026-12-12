@@ -14,6 +14,9 @@ export const rashidData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.045,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.2,
+  "backdashDistance": -1.1,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const rashidData: CharacterProfile = {
       "input": "66",
       "totalFrames": 18,
       "actionType": "dash",
+      "forwardDistance": 1.2,
       "note": "前冲消费18帧"
     },
     {
@@ -31,6 +35,7 @@ export const rashidData: CharacterProfile = {
       "input": "44",
       "totalFrames": 25,
       "actionType": "backdash",
+      "forwardDistance": -1.1,
       "note": "后撤消费25帧"
     },
     {
@@ -52,6 +57,7 @@ export const rashidData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const rashidData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -664,6 +671,7 @@ export const rashidData: CharacterProfile = {
       "onHit": 6,
       "onPC": 10,
       "damage": 600,
+      "forwardDistance": 0.348,
       "notes": "Mostly a combo tool (links into stand MP)"
     },
     {
@@ -680,6 +688,7 @@ export const rashidData: CharacterProfile = {
       "onHit": -1,
       "damage": 800,
       "kdAdvantagePC": 49,
+      "forwardDistance": 0.6,
       "notes": "Combo / Juggle tool with surprisingly far range"
     },
     {
@@ -724,6 +733,7 @@ export const rashidData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.017,
       "notes": "Rashid's main frametrap / oki / combo tool as well as being a decent anti-air on frames 7-9"
     },
     {
@@ -742,6 +752,7 @@ export const rashidData: CharacterProfile = {
       "onHit": 5,
       "onPC": 9,
       "damage": 900,
+      "forwardDistance": 0.008,
       "notes": "Decent poke / punish tool that's cancelable into all Super Arts and combos into stand HP on Punish Counter (if close enough to the opponent)"
     },
     {
@@ -802,6 +813,7 @@ export const rashidData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 31,
       "kdAdvantagePC": 47,
+      "forwardDistance": 0.7,
       "notes": "Has some Juggle potential naturally without Drive Rush"
     },
     {
@@ -1069,6 +1081,7 @@ export const rashidData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 1.643,
       "notes": "Only first his is fully cancelable"
     },
     {
@@ -1085,6 +1098,7 @@ export const rashidData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 800,
+      "forwardDistance": 1.433,
       "notes": "Overhead with very far range"
     },
     {

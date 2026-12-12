@@ -14,6 +14,9 @@ export const yasmineData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.049,
   "backwardWalkSpeed": 0.034,
+  "dashDistance": 1.4,
+  "backdashDistance": -0.9,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const yasmineData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.4,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const yasmineData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.9,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const yasmineData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const yasmineData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -532,6 +539,7 @@ export const yasmineData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 600,
+      "forwardDistance": 0.013,
       "notes": "2 hits"
     },
     {
@@ -560,6 +568,7 @@ export const yasmineData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 1.107,
       "notes": "3 hits (only cancelable on the 2nd hit)"
     },
     {
@@ -594,6 +603,7 @@ export const yasmineData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 700,
+      "forwardDistance": 0.441,
       "notes": "Yasmine lifts up her front leg hurtbox on frames 4-12 making this a decent tool against low attacks"
     },
     {
@@ -610,6 +620,7 @@ export const yasmineData: CharacterProfile = {
       "onHit": 1,
       "damage": 800,
       "kdAdvantagePC": 56,
+      "forwardDistance": 1.092,
       "notes": "Low Crush on frames 12-16"
     },
     {
@@ -674,6 +685,7 @@ export const yasmineData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.2,
       "notes": "Upper body is invincible to airborne strikes on frames 10-13"
     },
     {
@@ -734,6 +746,7 @@ export const yasmineData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 40,
       "kdAdvantagePC": 46,
+      "forwardDistance": 1.076,
       "notes": "Good range sweep that shifts Yasmine's positioning far forward"
     },
     {
@@ -852,6 +865,7 @@ export const yasmineData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 600,
+      "forwardDistance": 0.911,
       "notes": "Overhead with decent range"
     },
     {
@@ -874,6 +888,7 @@ export const yasmineData: CharacterProfile = {
       "kdAdvantagePC": 43,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.754,
       "notes": "Yasmine pulls back her hurtboxes on frames 5-15 before striking back with a low-hitting sweep (can be used to avoid throws and some attacks, and then Punish Countering them)"
     },
     {

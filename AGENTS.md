@@ -4,8 +4,14 @@
 
 1. **零虚构与零特判原则（Zero-Hallucination & Zero-Hardcoding Policy）**
    - 严禁任何形式的推测、模拟或人工凭空生成帧数数据与击倒预设，严禁在计算引擎中编写针对特定角色或特定招式的硬编码特判（如 `if (charId === '...')` 或固定写死连打取消 `recovery - 1`）。
-   - **基础帧数与属性**：所有角色的属性（前冲/后撤帧数、跳跃总帧数、步行速度）、普通技/特殊技/必杀技/超必杀帧数（发生、多段持续、命中硬直、空挥硬直、挥空总帧、防守有利、命中硬直、资源消耗）以及击倒后帧数优势（Knockdown Advantage），**必须 100% 从 FAT (Frame Assistant Tool - `D4RKONION/FAT` `SF6FrameData.json`) 权威数据库抓取**。
-   - **轻攻击连打取消（Rapid Cancel / Chain Cancel）**：由于 FAT 仅标记招式是否支持连打取消（`xx: ['ch']`）而未收录具体取消触发帧，所有角色的轻攻击连打取消帧数（`rapidCancelFrames`、各目标派生帧表 `rapidCancelFramesByTarget`、可连打目标列表 `rapidCancelTargets` 以及 `_B`/`_C` 连打派生变体的发生帧 `chainedStartup` 与总帧数 `chainedTotal`）**必须 100% 从《街霸6》RE Engine 解包招式数据（`PsychoDrive` / MMDK `moves.json` 与 `trigger_groups.json` 中的 `TriggerKey._StartFrame + 1` 及 `ActionFrame`）自动抽取并与 FAT 交叉校验**。
+   - **数据源优先级与真实位移（Data Source Priority & Real Root Displacement）**：
+     - **Priority 1 — `sf6-rl` 实机 RE Engine 内存抓取（`D:\Extra\sf6-rl\data\twins\`）**：
+       - 全局通用动作常量（`sf6_common_actions_deep.json`：起跳 `4f`、空跳落地 `1f` / 攻击落地 `3f`、普通受身 `42f` / 后受身 `50f` / 后受身位移 `1.199m`、起身 `2f` 投无敌、通常投 `5f` 发生 / `3f` 持续 / `30f` 总帧、`Burnout +4f`）及 Tier 1 深度角色（Ryu / Luke / JP）的逐帧真实位移 `frames[].dx`（单位：米）。
+     - **Priority 2 — RE Engine 解包招式数据（`PsychoDrive` / MMDK `moves.json` & `trigger_groups.json`）**：
+       - 全 32 角色轻攻击连打取消（`TriggerKey._StartFrame + 1`、`ActionFrame`）以及全 32 角色地面普通技/特殊技/前冲/后撤的 `PlaceKey.PosList` / `SteerKey` 真实水平根位移（`forwardDistance` / `rapidCancelForwardDistance`，单位：米），保存于 `src/data/fat_raw/_rapid_cancel_data.json` 与 `src/data/fat_raw/_re_engine_motion_data.json`。
+     - **Priority 3 — FAT (`D4RKONION/FAT` `SF6FrameData.json`)**：
+       - 全 32 角色完整招式表、发生/多段持续/硬直/空挥惩罚/防守有利/命中有利/击倒优势（`KD`/`HKD`/`PC`）以及系统前冲/后撤/前跳位移交叉校验。
+   - **前移优先排序（Real Forward Displacement Sorting）**：严禁使用拍脑袋权重（如前冲=1.0/前跳=1.5）；`okiEngine.ts` 必须累加消帧序列中每个动作的真实 RE Engine `forwardDistance`（米，连打取消按取消帧截断 `rapidCancelForwardDistance`），按真实净前移距离由远到近排序。
 
 2. **数据抓取与同步流水线（Pipeline）**
    - **FAT 抓取脚本**：`scripts/scrape_all_fat.mjs`（`npm run data:scrape`）

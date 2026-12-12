@@ -122,6 +122,8 @@ export function calculateSequenceSpentFrames(actions: FrameKillAction[]): Sequen
   };
 }
 
+const WAKEUP_THROW_INVULN_FRAMES = 2; // SF6 universal wakeup throw invulnerability (frames 1 & 2)
+
 /**
  * Helper to resolve active frame hit & stealth bonus for both contiguous and multi-hit moves.
  */
@@ -136,6 +138,42 @@ function evaluateStrikeHitTiming(
   isMeatyActiveFrameBonus: boolean;
   whiffedEarly: boolean;
 } {
+  if (targetMove.category === 'throw') {
+    const startup = targetMove.startup;
+    const active = Math.max(1, targetMove.active || 1);
+    // Defender is throw-invulnerable on wakeup frames 1..2; first throwable frame is wakeup frame 3
+    const firstThrowableFrame = remainingAdv + 1 + WAKEUP_THROW_INVULN_FRAMES;
+
+    if (firstThrowableFrame < startup) {
+      return {
+        gapBeforeHit: startup - firstThrowableFrame,
+        activeFrameHit: 1,
+        bonus: 0,
+        isFrame1Meaty: false,
+        isMeatyActiveFrameBonus: false,
+        whiffedEarly: false,
+      };
+    }
+    if (firstThrowableFrame < startup + active) {
+      return {
+        gapBeforeHit: 0,
+        activeFrameHit: firstThrowableFrame - startup + 1,
+        bonus: 0,
+        isFrame1Meaty: true,
+        isMeatyActiveFrameBonus: false,
+        whiffedEarly: false,
+      };
+    }
+    return {
+      gapBeforeHit: -999,
+      activeFrameHit: 999,
+      bonus: 0,
+      isFrame1Meaty: false,
+      isMeatyActiveFrameBonus: false,
+      whiffedEarly: true,
+    };
+  }
+
   const wakeupFrame = remainingAdv + 1; // 1-indexed frame of targetMove when defender becomes hittable
   const activeFrames = targetMove.activeFrames;
 
@@ -233,23 +271,29 @@ function evaluateStrikeHitTiming(
   };
 }
 
-function analyzeSequenceMovement(actions: FrameKillAction[]) {
-  let forwardMovementScore = 0;
+function analyzeSequenceMovement(actions: FrameKillAction[], seqInfo?: SequenceSpentInfo) {
+  let rawForwardDistance = 0;
   let hasForwardDash = false;
   let hasForwardJump = false;
   let hasDriveRush = false;
   let hasBackdash = false;
   let backdashCount = 0;
 
-  for (const a of actions) {
+  for (let i = 0; i < actions.length; i++) {
+    const a = actions[i];
+    const isCancelledEarly = Boolean(seqInfo?.cancelledIntoNext[i]);
+
+    if (isCancelledEarly && a.rapidCancelForwardDistance !== undefined) {
+      rawForwardDistance += a.rapidCancelForwardDistance;
+    } else if (a.forwardDistance !== undefined) {
+      rawForwardDistance += a.forwardDistance;
+    }
+
     if (a.input === '9' || a.id.includes('forward_jump') || a.nameZh.includes('前空跳') || a.nameZh.includes('前跳')) {
-      forwardMovementScore += 1.5;
       hasForwardJump = true;
     } else if (a.input === '66' || a.id.includes('dash_66') || a.actionType === 'dash') {
-      forwardMovementScore += 1.0;
       hasForwardDash = true;
     } else if (a.actionType === 'drive_rush' || a.id.includes('drive_rush') || a.input.toLowerCase().includes('parry')) {
-      forwardMovementScore += 1.2;
       hasDriveRush = true;
     } else if (a.input === '44' || a.id.includes('backdash_44') || a.actionType === 'backdash') {
       hasBackdash = true;
@@ -257,12 +301,16 @@ function analyzeSequenceMovement(actions: FrameKillAction[]) {
     }
   }
 
+  const forwardDistance = Math.round(rawForwardDistance * 1000) / 1000;
+  const forwardMovementScore = Math.max(0, forwardDistance);
+
   return {
+    forwardDistance,
     forwardMovementScore,
     hasForwardDash,
     hasForwardJump,
     hasDriveRush,
-    hasForwardMovement: forwardMovementScore > 0,
+    hasForwardMovement: forwardDistance > 0.05,
     hasBackdash,
     isImpractical: (hasForwardDash && hasBackdash) || backdashCount > 1,
     killDriveCost: hasDriveRush ? 1 : 0,
@@ -284,7 +332,7 @@ function computeBasePracticality(
   if (driveCost > 0) {
     return { rating: 'B_METER_EXPENSIVE', scoreDelta: -10 * driveCost };
   }
-  if (movement.hasForwardDash) {
+  if (movement.hasForwardDash || movement.forwardDistance >= 0.6) {
     return { rating: 'S_PRO', scoreDelta: 20 };
   }
   if (movement.hasForwardJump) {
@@ -354,7 +402,7 @@ export function calculateMeaty(
   }
 
   const effectiveOnBlock = isSafeJump
-    ? Math.max(targetMove.onBlock ?? 5, 8)
+    ? (targetMove.onBlock ?? baseOnBlock)
     : baseOnBlock + bonus;
 
   const isCrumpleOnHit = Boolean(targetMove.isCrumple);
@@ -365,7 +413,7 @@ export function calculateMeaty(
   const kdAdvantageOnHit = targetMove.kdAdvantage !== undefined ? targetMove.kdAdvantage + bonus : undefined;
 
   const effectiveOnHit = isSafeJump
-    ? Math.max(targetMove.onHit ?? 9, 12)
+    ? (targetMove.onHit ?? baseOnHit)
     : isKnockdownOnHit
     ? kdAdvantageOnHit || 0
     : baseOnHit + bonus;
@@ -377,12 +425,13 @@ export function calculateMeaty(
     : effectiveOnHit + 4;
 
   const isThrow = targetMove.category === 'throw';
-  const minMeatyThrowAdv = Math.max(1, startup - 2);
-  const maxMeatyThrowAdv = Math.max(minMeatyThrowAdv, startup + active - 3);
-  const isMeatyThrow = isThrow && remainingAdv >= minMeatyThrowAdv && remainingAdv <= maxMeatyThrowAdv;
+  // SF6 wakeup has 2f throw invulnerability (frames 1 & 2); first throwable frame is wakeup frame 3
+  const minMeatyThrowAdv = Math.max(1, startup - 1 - WAKEUP_THROW_INVULN_FRAMES);
+  const maxMeatyThrowAdv = Math.max(minMeatyThrowAdv, startup + active - 2 - WAKEUP_THROW_INVULN_FRAMES);
+  const isMeatyThrow = isThrow && !whiffedEarly && remainingAdv >= minMeatyThrowAdv && remainingAdv <= maxMeatyThrowAdv;
   const isPlusOnBlock = !isThrow && !whiffedEarly && effectiveOnBlock > 0;
 
-  const movement = analyzeSequenceMovement(actions);
+  const movement = analyzeSequenceMovement(actions, seqInfo);
   const targetDriveCost = targetMove.driveCost || 0;
   const driveCost = movement.killDriveCost + targetDriveCost;
   const saCost = targetMove.saCost || 0;
@@ -460,6 +509,7 @@ export function calculateMeaty(
     hasForwardDash: movement.hasForwardDash,
     hasForwardJump: movement.hasForwardJump,
     hasForwardMovement: movement.hasForwardMovement,
+    forwardDistance: movement.forwardDistance,
     forwardMovementScore: movement.forwardMovementScore,
     hasBackdash: movement.hasBackdash,
     isImpractical: movement.isImpractical,
@@ -480,7 +530,7 @@ function calculatePureFrameKill(
   jumpTotalFrames: number
 ): MeatyCalculation {
   const remainingAdv = kdAdvantage - seqInfo.totalSpent;
-  const movement = analyzeSequenceMovement(actions);
+  const movement = analyzeSequenceMovement(actions, seqInfo);
   const driveCost = movement.killDriveCost;
   const usesAnyResource = driveCost > 0;
   const basePrac = computeBasePracticality(movement, driveCost, false, seqInfo.hasRapidCancel);
@@ -512,6 +562,7 @@ function calculatePureFrameKill(
     hasForwardDash: movement.hasForwardDash,
     hasForwardJump: movement.hasForwardJump,
     hasForwardMovement: movement.hasForwardMovement,
+    forwardDistance: movement.forwardDistance,
     forwardMovementScore: movement.forwardMovementScore,
     hasBackdash: movement.hasBackdash,
     isImpractical: movement.isImpractical,
@@ -564,6 +615,8 @@ export function getFrameKillCandidates(character: CharacterProfile): FrameKillAc
       chainedTotal: m.chainedTotal,
       chainedRapidCancelFrames: m.chainedRapidCancelFrames,
       chainedRapidCancelFramesByTarget: m.chainedRapidCancelFramesByTarget,
+      forwardDistance: m.forwardDistance,
+      rapidCancelForwardDistance: m.rapidCancelForwardDistance,
     });
   }
 
@@ -721,18 +774,12 @@ export function solveTargetAdvantageFrameKills(
     }
 
     if (prioritizeForwardMovement) {
-      const aHasFwd = a.calculation.hasForwardMovement ? 1 : 0;
-      const bHasFwd = b.calculation.hasForwardMovement ? 1 : 0;
-      if (bHasFwd !== aHasFwd) return bHasFwd - aHasFwd;
+      const distDiff = (b.calculation.forwardDistance || 0) - (a.calculation.forwardDistance || 0);
+      if (Math.abs(distDiff) > 0.02) return distDiff;
     }
 
     if (a.driveCost !== b.driveCost) return a.driveCost - b.driveCost;
     if (a.actions.length !== b.actions.length) return a.actions.length - b.actions.length;
-
-    if (prioritizeForwardMovement) {
-      const scoreDiff = (b.calculation.forwardMovementScore || 0) - (a.calculation.forwardMovementScore || 0);
-      if (Math.abs(scoreDiff) > 0.001) return scoreDiff;
-    }
     if (a.hasRapidCancel !== b.hasRapidCancel) return a.hasRapidCancel ? 1 : -1;
     return a.id.localeCompare(b.id);
   });
@@ -930,16 +977,11 @@ export function solveOkiFrameKills(
   solutions.sort((a, b) => {
     const compareStealthTieBreakers = (x: FrameKillSolution, y: FrameKillSolution) => {
       if (prioritizeForwardMovement) {
-        const xHasFwd = x.calculation.hasForwardMovement ? 1 : 0;
-        const yHasFwd = y.calculation.hasForwardMovement ? 1 : 0;
-        if (yHasFwd !== xHasFwd) return yHasFwd - xHasFwd;
+        const distDiff = (y.calculation.forwardDistance || 0) - (x.calculation.forwardDistance || 0);
+        if (Math.abs(distDiff) > 0.02) return distDiff;
       }
       if (x.driveCost !== y.driveCost) return x.driveCost - y.driveCost;
       if (x.actions.length !== y.actions.length) return x.actions.length - y.actions.length;
-      if (prioritizeForwardMovement) {
-        const scoreDiff = (y.calculation.forwardMovementScore || 0) - (x.calculation.forwardMovementScore || 0);
-        if (Math.abs(scoreDiff) > 0.001) return scoreDiff;
-      }
       if (y.calculation.activeFrameHit !== x.calculation.activeFrameHit) {
         return y.calculation.activeFrameHit - x.calculation.activeFrameHit;
       }
@@ -951,9 +993,8 @@ export function solveOkiFrameKills(
         return b.calculation.effectiveOnBlock - a.calculation.effectiveOnBlock;
       }
       if (prioritizeForwardMovement) {
-        const aHasFwd = a.calculation.hasForwardMovement ? 1 : 0;
-        const bHasFwd = b.calculation.hasForwardMovement ? 1 : 0;
-        if (bHasFwd !== aHasFwd) return bHasFwd - aHasFwd;
+        const distDiff = (b.calculation.forwardDistance || 0) - (a.calculation.forwardDistance || 0);
+        if (Math.abs(distDiff) > 0.02) return distDiff;
       }
       if (b.calculation.effectiveOnHit !== a.calculation.effectiveOnHit) {
         return b.calculation.effectiveOnHit - a.calculation.effectiveOnHit;
@@ -966,9 +1007,8 @@ export function solveOkiFrameKills(
         return b.calculation.effectiveOnHit - a.calculation.effectiveOnHit;
       }
       if (prioritizeForwardMovement) {
-        const aHasFwd = a.calculation.hasForwardMovement ? 1 : 0;
-        const bHasFwd = b.calculation.hasForwardMovement ? 1 : 0;
-        if (bHasFwd !== aHasFwd) return bHasFwd - aHasFwd;
+        const distDiff = (b.calculation.forwardDistance || 0) - (a.calculation.forwardDistance || 0);
+        if (Math.abs(distDiff) > 0.02) return distDiff;
       }
       if (b.calculation.effectiveOnBlock !== a.calculation.effectiveOnBlock) {
         return b.calculation.effectiveOnBlock - a.calculation.effectiveOnBlock;
@@ -977,9 +1017,8 @@ export function solveOkiFrameKills(
     }
 
     if (prioritizeForwardMovement) {
-      const aHasFwd = a.calculation.hasForwardMovement ? 1 : 0;
-      const bHasFwd = b.calculation.hasForwardMovement ? 1 : 0;
-      if (bHasFwd !== aHasFwd) return bHasFwd - aHasFwd;
+      const distDiff = (b.calculation.forwardDistance || 0) - (a.calculation.forwardDistance || 0);
+      if (Math.abs(distDiff) > 0.02) return distDiff;
     }
     return computeRankingScore(b) - computeRankingScore(a);
   });

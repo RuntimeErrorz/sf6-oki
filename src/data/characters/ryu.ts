@@ -14,6 +14,9 @@ export const ryuData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.047,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.252,
+  "backdashDistance": -0.923,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const ryuData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.252,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const ryuData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.923,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const ryuData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const ryuData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -623,6 +630,7 @@ export const ryuData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.445,
       "notes": "Fantastic combo / poke tool that's hit confirmable with a lot of active frames"
     },
     {
@@ -657,6 +665,7 @@ export const ryuData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 700,
+      "forwardDistance": 0.328,
       "notes": "Good poke tool with good hitbox priority (disjoint)"
     },
     {
@@ -673,6 +682,7 @@ export const ryuData: CharacterProfile = {
       "onHit": 9,
       "onPC": 84,
       "damage": 900,
+      "forwardDistance": 0.231,
       "notes": "Whiffs on most crouching moves (can still hit some like crouch HP)"
     },
     {
@@ -737,6 +747,7 @@ export const ryuData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.388,
       "notes": "Extended fist hurtbox is invincible to airborne strikes on frame 9"
     },
     {
@@ -797,6 +808,7 @@ export const ryuData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 40,
       "kdAdvantagePC": 47,
+      "forwardDistance": 0.453,
       "notes": "Has very good range and hitbox priority"
     },
     {
@@ -933,6 +945,7 @@ export const ryuData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 600,
+      "forwardDistance": 0.521,
       "notes": "Great overhead with good start-up and frame advantage on hit, decent range, as well as hitting two times to blow through some armored moves"
     },
     {
@@ -976,6 +989,7 @@ export const ryuData: CharacterProfile = {
       "onHit": 6,
       "onPC": 10,
       "damage": 800,
+      "forwardDistance": 0.885,
       "notes": "Forward moving and + on Hit and Block makes this a very good combo / pressure tool"
     },
     {
@@ -1006,6 +1020,7 @@ export const ryuData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.103,
       "notes": "First hit forces stand on hit"
     },
     {

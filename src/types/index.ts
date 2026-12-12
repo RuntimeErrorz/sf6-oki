@@ -96,6 +96,8 @@ export interface MoveData {
   chainedRapidCancelFramesByTarget?: Record<string, number>;
   isSpecialCancel?: boolean;
   isDriveRushCancel?: boolean;
+  forwardDistance?: number; // Exact RE Engine net horizontal displacement (meters, +forward / -backward)
+  rapidCancelForwardDistance?: number; // Exact displacement (meters) up to rapidCancelFrames when chained
   notes?: string;
 }
 
@@ -132,6 +134,8 @@ export interface FrameKillAction {
   chainedTotal?: number;
   chainedRapidCancelFrames?: number;
   chainedRapidCancelFramesByTarget?: Record<string, number>;
+  forwardDistance?: number; // Exact RE Engine net horizontal displacement (meters, +forward / -backward)
+  rapidCancelForwardDistance?: number; // Exact displacement (meters) when rapid-cancelled into next action
   note?: string;
 }
 
@@ -179,7 +183,8 @@ export interface MeatyCalculation {
   hasForwardDash: boolean;
   hasForwardJump: boolean;
   hasForwardMovement: boolean;
-  forwardMovementScore: number;
+  forwardDistance: number; // Exact real net horizontal displacement of frame-kill sequence (meters)
+  forwardMovementScore: number; // Real forward displacement in meters (aligned with forwardDistance)
   hasBackdash: boolean;
   isImpractical: boolean;
   practicalityRating: PracticalityRating;
@@ -213,6 +218,9 @@ export interface CharacterProfile {
   jumpTotalFrames: number;
   forwardWalkSpeed: number;
   backwardWalkSpeed: number;
+  dashDistance?: number; // Exact RE Engine forward dash displacement (meters)
+  backdashDistance?: number; // Exact RE Engine backdash displacement (meters, negative)
+  forwardJumpDistance?: number; // Exact forward jump horizontal displacement (meters)
   moves: MoveData[];
   knockdowns: KnockdownSituation[];
   systemKills: FrameKillAction[];

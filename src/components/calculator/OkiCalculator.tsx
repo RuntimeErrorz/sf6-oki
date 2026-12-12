@@ -519,6 +519,11 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                               <span className="text-[11px] font-mono tabular-nums text-stone-400 dark:text-stone-500 ml-1">
                                 {t.totalSpent(sol.totalFrames)}
                               </span>
+                              {calc.forwardDistance >= 0.05 && (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono tabular-nums font-semibold bg-sage-50 dark:bg-sage-500/15 text-sage-700 dark:text-sage-300 border border-sage-200/80 dark:border-sage-500/30">
+                                  {t.forwardDistBadge(calc.forwardDistance)}
+                                </span>
+                              )}
                             </>
                           )
                         ) : (
@@ -549,6 +554,12 @@ export const OkiCalculator: React.FC<OkiCalculatorProps> = ({
                             {targetMove && targetMove.category === 'special' && (
                               <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700">
                                 {t.badgeSpecialMeaty}
+                              </span>
+                            )}
+
+                            {calc.forwardDistance >= 0.05 && (
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono tabular-nums font-semibold bg-sage-50 dark:bg-sage-500/15 text-sage-700 dark:text-sage-300 border border-sage-200/80 dark:border-sage-500/30">
+                                {t.forwardDistBadge(calc.forwardDistance)}
                               </span>
                             )}
 

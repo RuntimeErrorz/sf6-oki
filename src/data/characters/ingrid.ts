@@ -14,6 +14,9 @@ export const ingridData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.047,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.3,
+  "backdashDistance": -0.9,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const ingridData: CharacterProfile = {
       "input": "66",
       "totalFrames": 20,
       "actionType": "dash",
+      "forwardDistance": 1.3,
       "note": "前冲消费20帧"
     },
     {
@@ -31,6 +35,7 @@ export const ingridData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.9,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const ingridData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const ingridData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -546,12 +553,12 @@ export const ingridData: CharacterProfile = {
       "id": "kd_cosmic_ray_critical_art",
       "characterId": "ingrid",
       "name": "Cosmic Ray (Critical Art)",
-      "nameZh": "宇宙射线 (致命伤害 · CA · CA · CA)",
+      "nameZh": "宇宙射线 (致命伤害 · CA · CA · CA · CA)",
       "input": "236236P (CA)",
       "adv": 30,
       "type": "super",
       "distance": "mid",
-      "description": "宇宙射线 (致命伤害 · CA · CA · CA) 击倒+30帧！超必杀技命中击倒+30f。",
+      "description": "宇宙射线 (致命伤害 · CA · CA · CA · CA) 击倒+30帧！超必杀技命中击倒+30f。",
       "tags": [
         "+30f",
         "超必杀技",
@@ -636,6 +643,7 @@ export const ingridData: CharacterProfile = {
       "onHit": 3,
       "onPC": 23,
       "damage": 900,
+      "forwardDistance": 0.11,
       "notes": "Long range whiff punish tool that leads to a full combo on Punish Counter with f+HP or Drive Rush"
     },
     {
@@ -672,6 +680,7 @@ export const ingridData: CharacterProfile = {
       "damage": 700,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.2,
       "notes": "Highest damage and hitstun out of Ingrid's cancelable mediums"
     },
     {
@@ -700,6 +709,7 @@ export const ingridData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 800,
+      "forwardDistance": 0.854,
       "notes": "2 hits (only the second hit is Super cancelable)"
     },
     {
@@ -764,6 +774,7 @@ export const ingridData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.729,
       "notes": "Long range cancelable poke / buffer / combo tool with a strong disjointed hitbox"
     },
     {
@@ -824,6 +835,7 @@ export const ingridData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 30,
       "kdAdvantagePC": 45,
+      "forwardDistance": 0.474,
       "notes": "Solid range and hitbox priority"
     },
     {
@@ -963,6 +975,7 @@ export const ingridData: CharacterProfile = {
       "kdAdvantage": 38,
       "kdAdvantagePC": 38,
       "isSpecialCancel": true,
+      "forwardDistance": 1.5,
       "notes": "Low Crush (but not actually airborne) on frames 9-19"
     },
     {
@@ -979,6 +992,7 @@ export const ingridData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 700,
+      "forwardDistance": 0.33,
       "notes": "Good hitbox priority poke tool with a built-in hit confirmable Target Combo"
     },
     {
@@ -997,6 +1011,7 @@ export const ingridData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 45,
       "kdAdvantagePC": 45,
+      "forwardDistance": -0.45,
       "notes": "Cannot hit crouching opponents"
     },
     {
@@ -1742,7 +1757,7 @@ export const ingridData: CharacterProfile = {
     {
       "id": "cosmic_ray_critical_art",
       "name": "Cosmic Ray (Critical Art)",
-      "nameZh": "宇宙射线 (致命伤害 · CA · CA · CA)",
+      "nameZh": "宇宙射线 (致命伤害 · CA · CA · CA · CA)",
       "input": "236236P (CA)",
       "category": "super",
       "startup": 20,

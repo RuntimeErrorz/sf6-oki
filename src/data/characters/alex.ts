@@ -14,6 +14,9 @@ export const alexData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.042,
   "backwardWalkSpeed": 0.027,
+  "dashDistance": 1,
+  "backdashDistance": -0.75,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const alexData: CharacterProfile = {
       "input": "66",
       "totalFrames": 22,
       "actionType": "dash",
+      "forwardDistance": 1,
       "note": "前冲消费22帧"
     },
     {
@@ -31,6 +35,7 @@ export const alexData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.75,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const alexData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const alexData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -690,12 +697,12 @@ export const alexData: CharacterProfile = {
       "id": "kd_the_final_prison_critical_art",
       "characterId": "alex",
       "name": "The Final Prison (Critical Art)",
-      "nameZh": "终焉牢狱 (致命伤害 · CA · CA · CA)",
+      "nameZh": "终焉牢狱 (致命伤害 · CA · CA · CA · CA)",
       "input": "236236P (CA)",
       "adv": 25,
       "type": "super",
       "distance": "mid",
-      "description": "终焉牢狱 (致命伤害 · CA · CA · CA) 击倒+25帧！超必杀技命中击倒+25f。",
+      "description": "终焉牢狱 (致命伤害 · CA · CA · CA · CA) 击倒+25帧！超必杀技命中击倒+25f。",
       "tags": [
         "+25f",
         "超必杀技"
@@ -747,6 +754,7 @@ export const alexData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.015,
       "notes": "Core combo and frametrap tool with small pushback and lots of active frames for some oki potential as well (up to +7 on Hit / +3 on Block with meaty timing)"
     },
     {
@@ -815,6 +823,7 @@ export const alexData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 700,
+      "forwardDistance": 0.15,
       "notes": "Long range poke with solid hitbox priority as well as lifting up the front leg hurtbox on frames 5-16 which helps with crushing low hitting attacks from the opponent"
     },
     {
@@ -971,6 +980,7 @@ export const alexData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 29,
       "kdAdvantagePC": 44,
+      "forwardDistance": 0.708,
       "notes": "Cancelable into Prowler Stance (d+PP) on hit only with a lenient hitconfirm window"
     },
     {
@@ -1107,6 +1117,7 @@ export const alexData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 800,
+      "forwardDistance": 0.589,
       "notes": "Overhead with high damage, good frame advantage on hit and minimal pushback to maintain pressure"
     },
     {
@@ -1860,7 +1871,7 @@ export const alexData: CharacterProfile = {
     {
       "id": "the_final_prison_critical_art",
       "name": "The Final Prison (Critical Art)",
-      "nameZh": "终焉牢狱 (致命伤害 · CA · CA · CA)",
+      "nameZh": "终焉牢狱 (致命伤害 · CA · CA · CA · CA)",
       "input": "236236P (CA)",
       "category": "super",
       "startup": 12,

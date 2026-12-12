@@ -14,6 +14,9 @@ export const chunliData: CharacterProfile = {
   "jumpTotalFrames": 49,
   "forwardWalkSpeed": 0.05,
   "backwardWalkSpeed": 0.035,
+  "dashDistance": 1.508,
+  "backdashDistance": -1.211,
+  "forwardJumpDistance": 2.1,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const chunliData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.508,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const chunliData: CharacterProfile = {
       "input": "44",
       "totalFrames": 25,
       "actionType": "backdash",
+      "forwardDistance": -1.211,
       "note": "后撤消费25帧"
     },
     {
@@ -52,6 +57,7 @@ export const chunliData: CharacterProfile = {
       "input": "8",
       "totalFrames": 47,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费47帧 (跳跃总帧49f)"
     },
     {
@@ -61,6 +67,7 @@ export const chunliData: CharacterProfile = {
       "input": "9",
       "totalFrames": 47,
       "actionType": "jump",
+      "forwardDistance": 2.1,
       "note": "前空跳消费47帧 (跳跃总帧49f)"
     }
   ],
@@ -490,6 +497,7 @@ export const chunliData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 800,
+      "forwardDistance": 0.89,
       "notes": "Amazing neutral / whiff punish tool"
     },
     {
@@ -542,6 +550,7 @@ export const chunliData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 900,
+      "forwardDistance": 0.6,
       "notes": "Cannot hit crouching"
     },
     {
@@ -618,6 +627,7 @@ export const chunliData: CharacterProfile = {
       "damage": 900,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.558,
       "notes": "Forces stand"
     },
     {
@@ -680,6 +690,7 @@ export const chunliData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 40,
       "kdAdvantagePC": 48,
+      "forwardDistance": 0.911,
       "notes": "+2F extra recovery frames (21F) on block"
     },
     {
@@ -900,6 +911,7 @@ export const chunliData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.17,
       "notes": "Short range combo / frametrap tool"
     },
     {
@@ -916,6 +928,7 @@ export const chunliData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 800,
+      "forwardDistance": 0.628,
       "notes": "Overhead"
     },
     {
@@ -932,6 +945,7 @@ export const chunliData: CharacterProfile = {
       "onHit": -1,
       "damage": 800,
       "kdAdvantagePC": 72,
+      "forwardDistance": 1.354,
       "notes": "Airborne on frames 8-28 (Forced Knockdown state)"
     },
     {

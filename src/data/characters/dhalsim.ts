@@ -14,6 +14,9 @@ export const dhalsimData: CharacterProfile = {
   "jumpTotalFrames": 75,
   "forwardWalkSpeed": 0.028,
   "backwardWalkSpeed": 0.025,
+  "dashDistance": 1.467,
+  "backdashDistance": -1,
+  "forwardJumpDistance": 2.04,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const dhalsimData: CharacterProfile = {
       "input": "66",
       "totalFrames": 25,
       "actionType": "dash",
+      "forwardDistance": 1.467,
       "note": "前冲消费25帧"
     },
     {
@@ -31,6 +35,7 @@ export const dhalsimData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -1,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const dhalsimData: CharacterProfile = {
       "input": "8",
       "totalFrames": 73,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费73帧 (跳跃总帧75f)"
     },
     {
@@ -61,6 +67,7 @@ export const dhalsimData: CharacterProfile = {
       "input": "9",
       "totalFrames": 73,
       "actionType": "jump",
+      "forwardDistance": 2.04,
       "note": "前空跳消费73帧 (跳跃总帧75f)"
     }
   ],
@@ -956,6 +963,7 @@ export const dhalsimData: CharacterProfile = {
       "onHit": 0,
       "onPC": 4,
       "damage": 1000,
+      "forwardDistance": 0.448,
       "notes": "Very slow anti-air"
     },
     {

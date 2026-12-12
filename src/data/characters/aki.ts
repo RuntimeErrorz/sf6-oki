@@ -14,6 +14,9 @@ export const akiData: CharacterProfile = {
   "jumpTotalFrames": 47,
   "forwardWalkSpeed": 0.0452,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.228,
+  "backdashDistance": -1.079,
+  "forwardJumpDistance": 2,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const akiData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.228,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const akiData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -1.079,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const akiData: CharacterProfile = {
       "input": "8",
       "totalFrames": 45,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费45帧 (跳跃总帧47f)"
     },
     {
@@ -61,6 +67,7 @@ export const akiData: CharacterProfile = {
       "input": "9",
       "totalFrames": 45,
       "actionType": "jump",
+      "forwardDistance": 2,
       "note": "前空跳消费45帧 (跳跃总帧47f)"
     }
   ],
@@ -421,6 +428,7 @@ export const akiData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.75,
       "notes": "Combo / oki / buffer tool that shifts A.K.I. forward"
     },
     {
@@ -437,6 +445,7 @@ export const akiData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 800,
+      "forwardDistance": 0.752,
       "notes": "Very good poke tool (can poke over low attacks) that is hit confirmable into a HP Target Combo follow-up (20F hit confirm window)"
     },
     {
@@ -491,6 +500,7 @@ export const akiData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.252,
       "notes": "Forces stand on hit"
     },
     {
@@ -535,6 +545,7 @@ export const akiData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.215,
       "notes": "Good range for a crouch MP"
     },
     {
@@ -553,6 +564,7 @@ export const akiData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 27,
       "kdAdvantagePC": 49,
+      "forwardDistance": 1.415,
       "notes": "A.K.I.'s sssweep button (crouch HK is an anti-air / whiff punish tool)"
     },
     {
@@ -609,6 +621,7 @@ export const akiData: CharacterProfile = {
       "onHit": 0,
       "damage": 900,
       "kdAdvantagePC": 48,
+      "forwardDistance": 0.101,
       "notes": "Upper body and kicking leg are invincible to airborne strikes on frames 10-15"
     },
     {
@@ -744,6 +757,7 @@ export const akiData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 600,
+      "forwardDistance": 0.475,
       "notes": "Overhead"
     },
     {

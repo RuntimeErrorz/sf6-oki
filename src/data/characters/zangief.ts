@@ -14,6 +14,9 @@ export const zangiefData: CharacterProfile = {
   "jumpTotalFrames": 46,
   "forwardWalkSpeed": 0.0364,
   "backwardWalkSpeed": 0.025,
+  "dashDistance": 1.007,
+  "backdashDistance": -0.712,
+  "forwardJumpDistance": 1.725,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const zangiefData: CharacterProfile = {
       "input": "66",
       "totalFrames": 22,
       "actionType": "dash",
+      "forwardDistance": 1.007,
       "note": "前冲消费22帧"
     },
     {
@@ -31,6 +35,7 @@ export const zangiefData: CharacterProfile = {
       "input": "44",
       "totalFrames": 25,
       "actionType": "backdash",
+      "forwardDistance": -0.712,
       "note": "后撤消费25帧"
     },
     {
@@ -52,6 +57,7 @@ export const zangiefData: CharacterProfile = {
       "input": "8",
       "totalFrames": 44,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费44帧 (跳跃总帧46f)"
     },
     {
@@ -61,6 +67,7 @@ export const zangiefData: CharacterProfile = {
       "input": "9",
       "totalFrames": 44,
       "actionType": "jump",
+      "forwardDistance": 1.725,
       "note": "前空跳消费44帧 (跳跃总帧46f)"
     }
   ],
@@ -763,6 +770,7 @@ export const zangiefData: CharacterProfile = {
       "onHit": 3,
       "damage": 1000,
       "kdAdvantagePC": 51,
+      "forwardDistance": 0.432,
       "notes": "Cannot hit crouching"
     },
     {
@@ -828,6 +836,7 @@ export const zangiefData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 20,
       "kdAdvantagePC": 58,
+      "forwardDistance": 0.404,
       "notes": "Zangief's head hurtbox is invincible to airborne strikes on frames 10-19 (helps with anti-airing)"
     },
     {
@@ -871,6 +880,7 @@ export const zangiefData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 700,
+      "forwardDistance": 0.116,
       "notes": "An excellent low poke with the furthest range and best hitbox priority of any crouch MK in the game"
     },
     {
@@ -1077,6 +1087,7 @@ export const zangiefData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 700,
+      "forwardDistance": 1.336,
       "notes": "Low crushes on frames 7-23"
     },
     {
@@ -1097,6 +1108,7 @@ export const zangiefData: CharacterProfile = {
       "damage": 1000,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.561,
       "notes": "Tons of frame advantage and active frames, as well as heavy damage and fully cancelable makes this a core tool for damage, pressure and oki"
     },
     {
@@ -1115,6 +1127,7 @@ export const zangiefData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 28,
       "kdAdvantagePC": 42,
+      "forwardDistance": 1.903,
       "notes": "Overhead"
     },
     {
@@ -1133,6 +1146,7 @@ export const zangiefData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 21,
       "kdAdvantagePC": 60,
+      "forwardDistance": 0.534,
       "notes": "Throw invincible and low crushes on frames 5-26"
     },
     {

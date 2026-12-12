@@ -14,6 +14,9 @@ export const elenaData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.048,
   "backwardWalkSpeed": 0.033,
+  "dashDistance": 1.5,
+  "backdashDistance": -1.139,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const elenaData: CharacterProfile = {
       "input": "66",
       "totalFrames": 20,
       "actionType": "dash",
+      "forwardDistance": 1.5,
       "note": "前冲消费20帧"
     },
     {
@@ -31,6 +35,7 @@ export const elenaData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -1.139,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const elenaData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const elenaData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -657,6 +664,7 @@ export const elenaData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 600,
+      "forwardDistance": 0.5,
       "notes": "Great poke / buffer / footsies tool in neutral with a hit confirmable Target Combo follow-up"
     },
     {
@@ -673,6 +681,7 @@ export const elenaData: CharacterProfile = {
       "onHit": 2,
       "damage": 800,
       "kdAdvantagePC": 46,
+      "forwardDistance": 0.58,
       "notes": "Forces stand on hit"
     },
     {
@@ -727,6 +736,7 @@ export const elenaData: CharacterProfile = {
       "onHit": 2,
       "damage": 900,
       "kdAdvantagePC": 53,
+      "forwardDistance": 0.814,
       "notes": "Crushes low attacks on frames 9-17"
     },
     {
@@ -839,6 +849,7 @@ export const elenaData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 600,
+      "forwardDistance": 0.3,
       "notes": "+2F extra recovery frames (18F) on whiff or block"
     },
     {
@@ -857,6 +868,7 @@ export const elenaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 31,
       "kdAdvantagePC": 46,
+      "forwardDistance": 0.41,
       "notes": "Has some Juggle potential naturally without Drive Rush"
     },
     {
@@ -989,6 +1001,7 @@ export const elenaData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 900,
+      "forwardDistance": 0.018,
       "notes": "Mid-range poke tool with high pushback that's mostly at safe on block (except at close range against exceptionally far-reaching 4F normals) and deals a good amount of drive gauge damage on block"
     },
     {
@@ -1005,6 +1018,7 @@ export const elenaData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 600,
+      "forwardDistance": 0.45,
       "notes": "Overhead with fast start-up and decent range"
     },
     {
@@ -1023,6 +1037,7 @@ export const elenaData: CharacterProfile = {
       "onHit": 3,
       "damage": 900,
       "kdAdvantagePC": 39,
+      "forwardDistance": -0.654,
       "notes": "Crushes low attacks on frames 9-17 and shifts Elena's throw hurtbox backward starting on frame 5"
     },
     {
@@ -1043,6 +1058,7 @@ export const elenaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 31,
       "kdAdvantagePC": 46,
+      "forwardDistance": 2.288,
       "notes": "Crouching state for the entire duration of the move (can slide under attacks that don't hit Crouch) but does not low profile under fireballs"
     },
     {

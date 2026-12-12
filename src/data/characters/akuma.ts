@@ -14,6 +14,9 @@ export const akumaData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.052,
   "backwardWalkSpeed": 0.035,
+  "dashDistance": 1.352,
+  "backdashDistance": -0.923,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const akumaData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.352,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const akumaData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.923,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const akumaData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const akumaData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -698,6 +705,7 @@ export const akumaData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.353,
       "notes": "Fantastic combo / poke tool that's hit confirmable with a lot of active frames"
     },
     {
@@ -763,6 +771,7 @@ export const akumaData: CharacterProfile = {
       "onHit": 7,
       "onPC": 11,
       "damage": 800,
+      "forwardDistance": 1.711,
       "notes": "First hit forces stand on hit making this an important combo / whiff punish tool"
     },
     {
@@ -827,6 +836,7 @@ export const akumaData: CharacterProfile = {
       "damage": 900,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.193,
       "notes": "Head and arm are invincible to airborne strikes on frames 8-15 (during the active frames)"
     },
     {
@@ -887,6 +897,7 @@ export const akumaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 40,
       "kdAdvantagePC": 47,
+      "forwardDistance": 0.613,
       "notes": "Has very good range and hitbox priority"
     },
     {
@@ -1032,6 +1043,7 @@ export const akumaData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 600,
+      "forwardDistance": 0.504,
       "notes": "Great overhead with good start-up and frame advantage on hit, decent range, as well as hitting two times to blow through some armored moves"
     },
     {
@@ -1066,6 +1078,7 @@ export const akumaData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 800,
+      "forwardDistance": 0.927,
       "notes": "Solid poke as well as a combo or punish starter tool"
     },
     {
@@ -1086,6 +1099,7 @@ export const akumaData: CharacterProfile = {
       "kdAdvantagePC": 47,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.224,
       "notes": "The kicking leg is invincible to airborne strikes on frames 12-16 (during the active frames)"
     },
     {

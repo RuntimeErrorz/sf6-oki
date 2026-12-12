@@ -14,6 +14,9 @@ export const sagatData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.039,
   "backwardWalkSpeed": 0.027,
+  "dashDistance": 1.4,
+  "backdashDistance": -0.9,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const sagatData: CharacterProfile = {
       "input": "66",
       "totalFrames": 23,
       "actionType": "dash",
+      "forwardDistance": 1.4,
       "note": "前冲消费23帧"
     },
     {
@@ -31,6 +35,7 @@ export const sagatData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.9,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const sagatData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const sagatData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -605,12 +612,12 @@ export const sagatData: CharacterProfile = {
       "id": "kd_tiger_vanquisher_critical_art",
       "characterId": "sagat",
       "name": "Tiger Vanquisher (Critical Art)",
-      "nameZh": "猛虎征服者 (致命伤害 · CA · CA · CA)",
+      "nameZh": "猛虎征服者 (致命伤害 · CA · CA · CA · CA)",
       "input": "236236K (CA)",
       "adv": 15,
       "type": "super",
       "distance": "mid",
-      "description": "猛虎征服者 (致命伤害 · CA · CA · CA) 击倒+15帧！超必杀技命中击倒+15f。",
+      "description": "猛虎征服者 (致命伤害 · CA · CA · CA · CA) 击倒+15帧！超必杀技命中击倒+15f。",
       "tags": [
         "+15f",
         "超必杀技"
@@ -676,6 +683,7 @@ export const sagatData: CharacterProfile = {
       "onHit": 0,
       "onPC": 4,
       "damage": 800,
+      "forwardDistance": 0.4,
       "notes": "Huge range combo / poke tool with a hit-confirmable (19F hit confirm) Target Combo follow-up for a knockdown (results in +42 KD safe jumps in some combo routings)"
     },
     {
@@ -742,6 +750,7 @@ export const sagatData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.214,
       "notes": "Upper body / Kicking leg is invincible to airborne strikes on frames 9-15"
     },
     {
@@ -864,6 +873,7 @@ export const sagatData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 29,
       "kdAdvantagePC": 45,
+      "forwardDistance": 0.161,
       "notes": "Has some Juggle potential naturally without Drive Rush"
     },
     {
@@ -991,6 +1001,7 @@ export const sagatData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 700,
+      "forwardDistance": 0.876,
       "notes": "Overhead with strong frame advantage on hit that combos into lights on Counter-Hit or when hitting meaty (up to +5/0 on last active frame)"
     },
     {
@@ -1041,6 +1052,7 @@ export const sagatData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 700,
+      "forwardDistance": 1.161,
       "notes": "Far range Low hitting poke that leaves Sagat up close with +3 on hit Strike/Throw mix or a Light combo conversion on Counter-Hit"
     },
     {
@@ -1057,6 +1069,7 @@ export const sagatData: CharacterProfile = {
       "onHit": 7,
       "onPC": 21,
       "damage": 900,
+      "forwardDistance": 1.644,
       "notes": "Upper body / Kicking leg is invincible to airborne strikes on frames 14-19"
     },
     {
@@ -1844,7 +1857,7 @@ export const sagatData: CharacterProfile = {
     {
       "id": "tiger_vanquisher_critical_art",
       "name": "Tiger Vanquisher (Critical Art)",
-      "nameZh": "猛虎征服者 (致命伤害 · CA · CA · CA)",
+      "nameZh": "猛虎征服者 (致命伤害 · CA · CA · CA · CA)",
       "input": "236236K (CA)",
       "category": "super",
       "startup": 12,

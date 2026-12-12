@@ -14,6 +14,9 @@ export const cammyData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.0505,
   "backwardWalkSpeed": 0.033,
+  "dashDistance": 1.32,
+  "backdashDistance": -1.002,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const cammyData: CharacterProfile = {
       "input": "66",
       "totalFrames": 18,
       "actionType": "dash",
+      "forwardDistance": 1.32,
       "note": "前冲消费18帧"
     },
     {
@@ -31,6 +35,7 @@ export const cammyData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -1.002,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const cammyData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const cammyData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -534,6 +541,7 @@ export const cammyData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.6,
       "notes": "Great whiff punish and combo tool with strong hitbox priority"
     },
     {
@@ -586,6 +594,7 @@ export const cammyData: CharacterProfile = {
       "onHit": 2,
       "damage": 900,
       "kdAdvantagePC": 47,
+      "forwardDistance": 0.619,
       "notes": "Good range poke tool as well as horizontal anti-air"
     },
     {
@@ -708,6 +717,7 @@ export const cammyData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 38,
       "kdAdvantagePC": 43,
+      "forwardDistance": 0.5,
       "notes": "Has very strong hitbox priority"
     },
     {
@@ -871,6 +881,7 @@ export const cammyData: CharacterProfile = {
       "kdAdvantagePC": 52,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.465,
       "notes": "Cammy pulls back her hurtboxes far back on frames 5-14 as she leans back before the kick"
     },
     {

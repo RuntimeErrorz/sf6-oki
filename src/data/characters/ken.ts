@@ -14,6 +14,9 @@ export const kenData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.047,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.322,
+  "backdashDistance": -0.923,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const kenData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.322,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const kenData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.923,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const kenData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const kenData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -551,6 +558,7 @@ export const kenData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.531,
       "notes": "Fantastic combo / poke tool that's hit confirmable with a lot of active frames"
     },
     {
@@ -585,6 +593,7 @@ export const kenData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 600,
+      "forwardDistance": 0.65,
       "notes": "Whiffs on crouch from further ranges"
     },
     {
@@ -603,6 +612,7 @@ export const kenData: CharacterProfile = {
       "onHit": 1,
       "damage": 800,
       "kdAdvantagePC": 56,
+      "forwardDistance": 0.941,
       "notes": "Ken's longest range poke that can be spaced safely in neutral (great for whiff punishes and chipping at the opponent's Drive gauge)"
     },
     {
@@ -667,6 +677,7 @@ export const kenData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.278,
       "notes": "Forces stand on hit"
     },
     {

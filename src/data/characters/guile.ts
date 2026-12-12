@@ -14,6 +14,9 @@ export const guileData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.043,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.567,
+  "backdashDistance": -0.74,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const guileData: CharacterProfile = {
       "input": "66",
       "totalFrames": 21,
       "actionType": "dash",
+      "forwardDistance": 1.567,
       "note": "前冲消费21帧"
     },
     {
@@ -31,6 +35,7 @@ export const guileData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.74,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const guileData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const guileData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -422,6 +429,7 @@ export const guileData: CharacterProfile = {
       "damage": 900,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.617,
       "notes": "Fully cancelable combo / whiff punish tool"
     },
     {
@@ -472,6 +480,7 @@ export const guileData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 800,
+      "forwardDistance": 0.717,
       "notes": "Cancelable into all Supers"
     },
     {
@@ -576,6 +585,7 @@ export const guileData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 500,
+      "forwardDistance": 0.323,
       "notes": "Incurs a 20% damage scaling penalty if used as the first hit of a combo"
     },
     {
@@ -603,6 +613,7 @@ export const guileData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 34,
       "kdAdvantagePC": 44,
+      "forwardDistance": 0.577,
       "notes": "Incurs a 20% damage scaling penalty if used as the first hit of a combo"
     },
     {
@@ -721,6 +732,7 @@ export const guileData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 800,
+      "forwardDistance": 0.303,
       "notes": "Overhead"
     },
     {
@@ -737,6 +749,7 @@ export const guileData: CharacterProfile = {
       "onHit": 5,
       "onPC": 9,
       "damage": 800,
+      "forwardDistance": 1.41,
       "notes": "Cannot hit crouch"
     },
     {
@@ -771,6 +784,7 @@ export const guileData: CharacterProfile = {
       "onHit": 0,
       "onPC": 4,
       "damage": 500,
+      "forwardDistance": 1.294,
       "notes": "Crushes lows on frames 7-17"
     },
     {
@@ -805,6 +819,7 @@ export const guileData: CharacterProfile = {
       "onHit": -1,
       "damage": 1000,
       "kdAdvantagePC": 55,
+      "forwardDistance": 0.704,
       "notes": "Throw invincible and crushes lows on frames 4-28"
     },
     {

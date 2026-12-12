@@ -14,6 +14,9 @@ export const viperData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.0452,
   "backwardWalkSpeed": 0.031,
+  "dashDistance": 1.481,
+  "backdashDistance": -0.8,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const viperData: CharacterProfile = {
       "input": "66",
       "totalFrames": 21,
       "actionType": "dash",
+      "forwardDistance": 1.481,
       "note": "前冲消费21帧"
     },
     {
@@ -31,6 +35,7 @@ export const viperData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.8,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const viperData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const viperData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -479,12 +486,12 @@ export const viperData: CharacterProfile = {
       "id": "kd_hard_luck_rejector_critical_art",
       "characterId": "viper",
       "name": "Hard Luck Rejector (Critical Art)",
-      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA)",
+      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA · CA)",
       "input": "214214K (CA)",
       "adv": 23,
       "type": "super",
       "distance": "mid",
-      "description": "厄运排斥者 (致命伤害 · CA · CA · CA) 击倒+23帧！超必杀技命中击倒+23f。",
+      "description": "厄运排斥者 (致命伤害 · CA · CA · CA · CA) 击倒+23帧！超必杀技命中击倒+23f。",
       "tags": [
         "+23f",
         "超必杀技"
@@ -550,6 +557,7 @@ export const viperData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 900,
+      "forwardDistance": 1.023,
       "notes": "Long range poke that can be Super Jump canceled into Feint or Seismic Hammer for high damage combos"
     },
     {
@@ -602,6 +610,7 @@ export const viperData: CharacterProfile = {
       "onHit": 4,
       "onPC": 19,
       "damage": 900,
+      "forwardDistance": 0.006,
       "notes": "Puts airborne opponents into an OTG juggle state on hit"
     },
     {
@@ -664,6 +673,7 @@ export const viperData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.591,
       "notes": "Forces stand on hit"
     },
     {
@@ -722,6 +732,7 @@ export const viperData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 34,
       "kdAdvantagePC": 45,
+      "forwardDistance": 0.71,
       "notes": "+4F extra recovery frames (29F) on block"
     },
     {
@@ -859,6 +870,7 @@ export const viperData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 600,
+      "forwardDistance": 0.975,
       "notes": "Overhead"
     },
     {
@@ -885,6 +897,7 @@ export const viperData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 900,
+      "forwardDistance": 0.713,
       "notes": "2 hits"
     },
     {
@@ -1591,7 +1604,7 @@ export const viperData: CharacterProfile = {
     {
       "id": "hard_luck_rejector_critical_art",
       "name": "Hard Luck Rejector (Critical Art)",
-      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA)",
+      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA · CA)",
       "input": "214214K (CA)",
       "category": "super",
       "startup": 10,

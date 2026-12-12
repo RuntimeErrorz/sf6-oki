@@ -14,6 +14,9 @@ export const deejayData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.043,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.5,
+  "backdashDistance": -0.9,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const deejayData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.5,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const deejayData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.9,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const deejayData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const deejayData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -571,6 +578,7 @@ export const deejayData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 1.028,
       "notes": "Forces stand on active frames 1-2 (vital for his Jackknife Maximum combo routes)"
     },
     {
@@ -605,6 +613,7 @@ export const deejayData: CharacterProfile = {
       "onHit": 6,
       "onPC": 10,
       "damage": 600,
+      "forwardDistance": 0.005,
       "notes": "Combo starter as well as a decent poke tool"
     },
     {
@@ -623,6 +632,7 @@ export const deejayData: CharacterProfile = {
       "onHit": 1,
       "onPC": 18,
       "damage": 800,
+      "forwardDistance": 0.687,
       "notes": "Good range poke and whiff punish tool that leads to Drive Rush combos on Punish Counter"
     },
     {
@@ -685,6 +695,7 @@ export const deejayData: CharacterProfile = {
       "onHit": 6,
       "onPC": 12,
       "damage": 800,
+      "forwardDistance": 0.113,
       "notes": "Combo tool and a decent counterpoke with good hitbox priority"
     },
     {
@@ -745,6 +756,7 @@ export const deejayData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 33,
       "kdAdvantagePC": 52,
+      "forwardDistance": 1.682,
       "notes": "Upper body and legs are invincible to airborne strikes on frames 12-23"
     },
     {

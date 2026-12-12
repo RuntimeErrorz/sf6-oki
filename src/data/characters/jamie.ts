@@ -14,6 +14,9 @@ export const jamieData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.048,
   "backwardWalkSpeed": 0.035,
+  "dashDistance": 1.5,
+  "backdashDistance": -0.85,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const jamieData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.5,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const jamieData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.85,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const jamieData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const jamieData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -483,6 +490,7 @@ export const jamieData: CharacterProfile = {
       "onHit": 6,
       "onPC": 10,
       "damage": 540,
+      "forwardDistance": 0.072,
       "notes": "Core combo / frametrap / oki tool with strong frame advantage and good amount of active frames"
     },
     {
@@ -510,6 +518,7 @@ export const jamieData: CharacterProfile = {
       "damage": 810,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 1.111,
       "notes": "Core combo / juggle tool with naturally high juggle potential (without Drive Rush) with all 3 hits putting airborne opponents into a limited juggle state"
     },
     {
@@ -536,6 +545,7 @@ export const jamieData: CharacterProfile = {
       ],
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "rapidCancelForwardDistance": 0.19,
       "notes": "Chains into crouch LP / crouch LK / stand LK"
     },
     {
@@ -574,6 +584,7 @@ export const jamieData: CharacterProfile = {
       "kdAdvantagePC": 71,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.533,
       "notes": "Core Punish / Poke / Juggle tool with huge range, fully cancelable and even hit confirmable with practice"
     },
     {
@@ -638,6 +649,7 @@ export const jamieData: CharacterProfile = {
       "damage": 810,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.005,
       "notes": "Forces stand"
     },
     {
@@ -706,6 +718,7 @@ export const jamieData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 33,
       "kdAdvantagePC": 48,
+      "forwardDistance": 0.694,
       "notes": "Second hit has quite bit a further range than the first hit"
     },
     {
@@ -873,6 +886,7 @@ export const jamieData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 540,
+      "forwardDistance": 1.02,
       "notes": "Overhead"
     },
     {
@@ -889,6 +903,7 @@ export const jamieData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 720,
+      "forwardDistance": 0.715,
       "notes": "Jamie pulls back his hurtboxes on frames 5-12 before striking back with his elbow (can be used to avoid throws and attacks, and then Punish Countering them)"
     },
     {
@@ -905,6 +920,7 @@ export const jamieData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 810,
+      "forwardDistance": 1.081,
       "notes": "Not a low attack (despite what it looks like)"
     },
     {

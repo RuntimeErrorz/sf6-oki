@@ -14,6 +14,9 @@ export const manonData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.0452,
   "backwardWalkSpeed": 0.031,
+  "dashDistance": 1.499,
+  "backdashDistance": -1.254,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const manonData: CharacterProfile = {
       "input": "66",
       "totalFrames": 21,
       "actionType": "dash",
+      "forwardDistance": 1.499,
       "note": "前冲消费21帧"
     },
     {
@@ -31,6 +35,7 @@ export const manonData: CharacterProfile = {
       "input": "44",
       "totalFrames": 25,
       "actionType": "backdash",
+      "forwardDistance": -1.254,
       "note": "后撤消费25帧"
     },
     {
@@ -52,6 +57,7 @@ export const manonData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const manonData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -502,6 +509,7 @@ export const manonData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.5,
       "notes": "Forward moving fully cancelable medium that also goes into Manon's MP>MK target combo to get her main mixup game going"
     },
     {
@@ -518,6 +526,7 @@ export const manonData: CharacterProfile = {
       "onHit": 0,
       "onPC": 4,
       "damage": 800,
+      "forwardDistance": 0.441,
       "notes": "Basically just a slower but better version of her stand MP with better damage, range, hitboxes, and target combo follow-up"
     },
     {
@@ -554,6 +563,7 @@ export const manonData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.467,
       "notes": "Not a low attack but is fully cancelable"
     },
     {
@@ -570,6 +580,7 @@ export const manonData: CharacterProfile = {
       "onHit": 1,
       "onPC": 17,
       "damage": 900,
+      "forwardDistance": 1.09,
       "notes": "Very far range poke and punish tool (about 40% screen range) that combos into her LK/MK Dégagé (qcb+LK/MK) on Punish Counter even from max range"
     },
     {
@@ -672,6 +683,7 @@ export const manonData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 600,
+      "forwardDistance": 0.05,
       "notes": "A good range low poke with a ton of pushback on hit and block (can combo into crouch LP point blank)"
     },
     {
@@ -690,6 +702,7 @@ export const manonData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 29,
       "kdAdvantagePC": 44,
+      "forwardDistance": 0.85,
       "notes": "Standard sweep with huge range and good hitbox priority"
     },
     {
@@ -810,6 +823,7 @@ export const manonData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.18,
       "notes": "Manon's main combo tool"
     },
     {
@@ -828,6 +842,7 @@ export const manonData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 26,
       "kdAdvantagePC": 71,
+      "forwardDistance": 1.493,
       "notes": "Not a low attack (despite looking like a slide)"
     },
     {
@@ -844,6 +859,7 @@ export const manonData: CharacterProfile = {
       "onHit": -1,
       "onPC": 3,
       "damage": 600,
+      "forwardDistance": 0.5,
       "notes": "Fantastic anti-air tool against horizontal and vertical approaches (but cannot hit cross-up behind Manon)"
     },
     {

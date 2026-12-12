@@ -14,6 +14,9 @@ export const lukeData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.047,
   "backwardWalkSpeed": 0.032,
+  "dashDistance": 1.467,
+  "backdashDistance": -0.75,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const lukeData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.467,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const lukeData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.75,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const lukeData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const lukeData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -588,6 +595,7 @@ export const lukeData: CharacterProfile = {
       "damage": 300,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.697,
       "notes": "Really far range for a light button that's also fully cancelable and has a Target Combo follow-up that's also fully cancelable"
     },
     {
@@ -604,6 +612,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 600,
+      "forwardDistance": 0.754,
       "notes": "Strong and easy whiff punish tool"
     },
     {
@@ -622,6 +631,7 @@ export const lukeData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 1.118,
       "notes": "Great range combo / poke / whiff punish tool"
     },
     {
@@ -658,6 +668,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 700,
+      "forwardDistance": 0.097,
       "notes": "Solid poke tool"
     },
     {
@@ -674,6 +685,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 2,
       "damage": 900,
       "kdAdvantagePC": 49,
+      "forwardDistance": 1.352,
       "notes": "Crushes lows on frames 8-15"
     },
     {
@@ -778,6 +790,7 @@ export const lukeData: CharacterProfile = {
       "damage": 500,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.292,
       "notes": "Has a d+MK > d+HP Target Combo follow-up that's relatively hit confirmable (17F hit confirm window)"
     },
     {
@@ -796,6 +809,7 @@ export const lukeData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 40,
       "kdAdvantagePC": 47,
+      "forwardDistance": 0.551,
       "notes": "Has some Juggle potential naturally without Drive Rush"
     },
     {
@@ -914,6 +928,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 600,
+      "forwardDistance": 0.303,
       "notes": "Overhead"
     },
     {
@@ -932,6 +947,7 @@ export const lukeData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.254,
       "notes": "Luke pulls back his hurtboxes on frames 5-12 during start-up (great shimmy tool)"
     },
     {
@@ -948,6 +964,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 4,
       "onPC": 17,
       "damage": 1000,
+      "forwardDistance": 0.284,
       "notes": "Puts grounded opponents into a stagger state on Punish Counter (+17)"
     },
     {
@@ -966,6 +983,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 800,
+      "forwardDistance": 0.657,
       "notes": "Forward moving strike that's safe on block and easily hit confirmed into the f+HP Target Combo follow-up"
     },
     {

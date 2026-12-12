@@ -14,6 +14,9 @@ export const bisonData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.048,
   "backwardWalkSpeed": 0.0312,
+  "dashDistance": 1.54,
+  "backdashDistance": -0.754,
+  "forwardJumpDistance": 1.9,
   "systemKills": [
     {
       "id": "dash_66",
@@ -22,6 +25,7 @@ export const bisonData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
+      "forwardDistance": 1.54,
       "note": "前冲消费19帧"
     },
     {
@@ -31,6 +35,7 @@ export const bisonData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
+      "forwardDistance": -0.754,
       "note": "后撤消费23帧"
     },
     {
@@ -52,6 +57,7 @@ export const bisonData: CharacterProfile = {
       "input": "8",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 0,
       "note": "原地空跳消费43帧 (跳跃总帧45f)"
     },
     {
@@ -61,6 +67,7 @@ export const bisonData: CharacterProfile = {
       "input": "9",
       "totalFrames": 43,
       "actionType": "jump",
+      "forwardDistance": 1.9,
       "note": "前空跳消费43帧 (跳跃总帧45f)"
     }
   ],
@@ -530,6 +537,7 @@ export const bisonData: CharacterProfile = {
       "damage": 600,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.234,
       "notes": "Primary combo / frametrap tool which also leads into Overhead / Low Target Combo follow-ups"
     },
     {
@@ -548,6 +556,7 @@ export const bisonData: CharacterProfile = {
       "onHit": 5,
       "onPC": 17,
       "damage": 1000,
+      "forwardDistance": 0.818,
       "notes": "A slow advancing poke with good range and hitbox priority as well as + frames on block"
     },
     {
@@ -598,6 +607,7 @@ export const bisonData: CharacterProfile = {
       "onHit": 6,
       "onPC": 73,
       "damage": 900,
+      "forwardDistance": 0.115,
       "notes": "Solid but slow anti-air option as well as a combo tool"
     },
     {
@@ -858,6 +868,7 @@ export const bisonData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 800,
+      "forwardDistance": 0.298,
       "notes": "Overhead with good frame advantage on hit"
     },
     {
@@ -876,6 +887,7 @@ export const bisonData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
+      "forwardDistance": 0.516,
       "notes": "Forces stand on hit"
     },
     {
@@ -894,6 +906,7 @@ export const bisonData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 25,
       "kdAdvantagePC": 41,
+      "forwardDistance": 3.218,
       "notes": "Crouching state for the entire duration of the move (can slide under attacks that don't hit Crouch) but can still be hit by Sagat's MP/HP Tiger Shot on frames 5-12"
     },
     {
