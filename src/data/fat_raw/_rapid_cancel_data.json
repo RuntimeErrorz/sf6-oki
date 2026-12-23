@@ -1,7 +1,161 @@
 {
   "source": "Capcom SF6 RE Engine Moveset Data via PsychoDrive/MMDK (v50-v54) cross-checked with FAT",
-  "extractedAt": "2026-12-12T09:06:14.695Z",
+  "extractedAt": "2026-12-23T12:41:03.262Z",
   "characters": {
+    "cammy": {
+      "5LP": {
+        "actionName": "ATK_5LP",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13
+        },
+        "rapidCancelFrames": 9,
+        "rapidCancelWindowEnd": 11,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_5LP_C",
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13,
+          "rapidCancelFrames": 9,
+          "rapidCancelWindowEnd": 11
+        }
+      },
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
+          "startup": 4,
+          "active": 2,
+          "recovery": 8,
+          "total": 13
+        },
+        "rapidCancelFrames": 9,
+        "rapidCancelWindowEnd": 11,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP(1)",
+          "startup": 4,
+          "active": 2,
+          "recovery": 8,
+          "total": 13,
+          "rapidCancelFrames": 9,
+          "rapidCancelWindowEnd": 11
+        }
+      },
+      "2LK": {
+        "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 5,
+          "active": 3,
+          "recovery": 7,
+          "total": 14
+        },
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 12,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK(1)",
+          "startup": 5,
+          "active": 3,
+          "recovery": 7,
+          "total": 14,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 12
+        }
+      }
+    },
+    "blanka": {
+      "5LK": {
+        "actionName": "ATK_5LK(2)",
+        "standalone": {
+          "startup": 4,
+          "active": 4,
+          "recovery": 7,
+          "total": 14
+        },
+        "rapidCancelFrames": 9,
+        "rapidCancelWindowEnd": 12,
+        "rapidCancelTargets": [
+          "5LK",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_5LK(3)",
+          "startup": 4,
+          "active": 4,
+          "recovery": 7,
+          "total": 14,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 12
+        }
+      },
+      "2LP": {
+        "actionName": "ATK_2LP(2)",
+        "standalone": {
+          "startup": 6,
+          "active": 3,
+          "recovery": 8,
+          "total": 16
+        },
+        "rapidCancelFrames": 11,
+        "rapidCancelWindowEnd": 12,
+        "rapidCancelTargets": [
+          "5LK",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP(3)",
+          "startup": 6,
+          "active": 3,
+          "recovery": 8,
+          "total": 16,
+          "rapidCancelFrames": 11,
+          "rapidCancelWindowEnd": 12
+        }
+      },
+      "2LK": {
+        "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 5,
+          "active": 2,
+          "recovery": 10,
+          "total": 16
+        },
+        "rapidCancelFrames": 11,
+        "rapidCancelWindowEnd": 14,
+        "rapidCancelTargets": [
+          "5LK",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK(1)",
+          "startup": 5,
+          "active": 2,
+          "recovery": 10,
+          "total": 16,
+          "rapidCancelFrames": 11,
+          "rapidCancelWindowEnd": 14
+        }
+      }
+    },
     "aki": {
       "5LP": {
         "actionName": "ATK_5LP",
@@ -155,83 +309,6 @@
         }
       }
     },
-    "arjun": {
-      "5LP": {
-        "actionName": "ATK_5LP",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 9,
-          "total": 15
-        },
-        "rapidCancelFrames": 13,
-        "rapidCancelWindowEnd": 14,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP_B",
-          "startup": 4,
-          "active": 3,
-          "recovery": 9,
-          "total": 15,
-          "rapidCancelFrames": 13,
-          "rapidCancelWindowEnd": 14
-        }
-      },
-      "2LP": {
-        "actionName": "ATK_2LP",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 9,
-          "total": 16
-        },
-        "rapidCancelFrames": 12,
-        "rapidCancelWindowEnd": 14,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LP_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 9,
-          "total": 16,
-          "rapidCancelFrames": 12,
-          "rapidCancelWindowEnd": 14
-        }
-      },
-      "2LK": {
-        "actionName": "ATK_2LK",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 12,
-          "total": 19
-        },
-        "rapidCancelFrames": 14,
-        "rapidCancelWindowEnd": 17,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 12,
-          "total": 19,
-          "rapidCancelFrames": 14,
-          "rapidCancelWindowEnd": 17
-        }
-      }
-    },
     "alex": {
       "5LP": {
         "actionName": "ATK_5LP",
@@ -305,6 +382,160 @@
           "recovery": 11,
           "total": 18,
           "rapidCancelFrames": 13,
+          "rapidCancelWindowEnd": 17
+        }
+      }
+    },
+    "chunli": {
+      "5LP": {
+        "actionName": "ATK_5LP",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13
+        },
+        "rapidCancelFrames": 9,
+        "rapidCancelWindowEnd": 11,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_5LP_B",
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13,
+          "rapidCancelFrames": 9,
+          "rapidCancelWindowEnd": 11
+        }
+      },
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13
+        },
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 11,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP(1)",
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 11
+        }
+      },
+      "2LK": {
+        "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 4,
+          "active": 2,
+          "recovery": 10,
+          "total": 15
+        },
+        "rapidCancelFrames": 11,
+        "rapidCancelWindowEnd": 13,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK(1)",
+          "startup": 4,
+          "active": 2,
+          "recovery": 10,
+          "total": 15,
+          "rapidCancelFrames": 11,
+          "rapidCancelWindowEnd": 13
+        }
+      }
+    },
+    "arjun": {
+      "5LP": {
+        "actionName": "ATK_5LP",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 9,
+          "total": 15
+        },
+        "rapidCancelFrames": 13,
+        "rapidCancelWindowEnd": 14,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_5LP_B",
+          "startup": 4,
+          "active": 3,
+          "recovery": 9,
+          "total": 15,
+          "rapidCancelFrames": 13,
+          "rapidCancelWindowEnd": 14
+        }
+      },
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
+          "startup": 5,
+          "active": 3,
+          "recovery": 9,
+          "total": 16
+        },
+        "rapidCancelFrames": 12,
+        "rapidCancelWindowEnd": 14,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP_B",
+          "startup": 5,
+          "active": 3,
+          "recovery": 9,
+          "total": 16,
+          "rapidCancelFrames": 12,
+          "rapidCancelWindowEnd": 14
+        }
+      },
+      "2LK": {
+        "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 5,
+          "active": 3,
+          "recovery": 12,
+          "total": 19
+        },
+        "rapidCancelFrames": 14,
+        "rapidCancelWindowEnd": 17,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK_B",
+          "startup": 5,
+          "active": 3,
+          "recovery": 12,
+          "total": 19,
+          "rapidCancelFrames": 14,
           "rapidCancelWindowEnd": 17
         }
       }
@@ -386,59 +617,59 @@
         }
       }
     },
-    "cammy": {
-      "5LP": {
-        "actionName": "ATK_5LP",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 7,
-          "total": 13
-        },
-        "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 11,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP_C",
-          "startup": 4,
-          "active": 3,
-          "recovery": 7,
-          "total": 13,
-          "rapidCancelFrames": 9,
-          "rapidCancelWindowEnd": 11
-        }
-      },
+    "ehonda": {
       "2LP": {
         "actionName": "ATK_2LP",
         "standalone": {
           "startup": 4,
-          "active": 2,
-          "recovery": 8,
-          "total": 13
+          "active": 3,
+          "recovery": 10,
+          "total": 16
         },
-        "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 11,
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 12,
         "rapidCancelTargets": [
-          "5LP",
           "2LP",
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LP(1)",
+          "actionName": "ATK_2LP_B",
           "startup": 4,
-          "active": 2,
-          "recovery": 8,
-          "total": 13,
-          "rapidCancelFrames": 9,
-          "rapidCancelWindowEnd": 11
+          "active": 3,
+          "recovery": 10,
+          "total": 16,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 12
         }
       },
       "2LK": {
         "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 5,
+          "active": 2,
+          "recovery": 9,
+          "total": 15
+        },
+        "rapidCancelFrames": 9,
+        "rapidCancelWindowEnd": 11,
+        "rapidCancelTargets": [
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK_B",
+          "startup": 5,
+          "active": 2,
+          "recovery": 9,
+          "total": 15,
+          "rapidCancelFrames": 9,
+          "rapidCancelWindowEnd": 11
+        }
+      }
+    },
+    "guile": {
+      "5LP": {
+        "actionName": "ATK_5LP",
         "standalone": {
           "startup": 5,
           "active": 3,
@@ -446,33 +677,6 @@
           "total": 14
         },
         "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 12,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK(1)",
-          "startup": 5,
-          "active": 3,
-          "recovery": 7,
-          "total": 14,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 12
-        }
-      }
-    },
-    "chunli": {
-      "5LP": {
-        "actionName": "ATK_5LP",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 7,
-          "total": 13
-        },
-        "rapidCancelFrames": 9,
         "rapidCancelWindowEnd": 11,
         "rapidCancelTargets": [
           "5LP",
@@ -481,11 +685,11 @@
         ],
         "chained": {
           "actionName": "ATK_5LP_B",
-          "startup": 4,
+          "startup": 5,
           "active": 3,
           "recovery": 7,
-          "total": 13,
-          "rapidCancelFrames": 9,
+          "total": 14,
+          "rapidCancelFrames": 10,
           "rapidCancelWindowEnd": 11
         }
       },
@@ -494,10 +698,10 @@
         "standalone": {
           "startup": 4,
           "active": 3,
-          "recovery": 7,
-          "total": 13
+          "recovery": 8,
+          "total": 14
         },
-        "rapidCancelFrames": 10,
+        "rapidCancelFrames": 9,
         "rapidCancelWindowEnd": 11,
         "rapidCancelTargets": [
           "5LP",
@@ -505,114 +709,37 @@
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LP(1)",
+          "actionName": "ATK_2LP_B",
           "startup": 4,
           "active": 3,
-          "recovery": 7,
-          "total": 13,
-          "rapidCancelFrames": 10,
+          "recovery": 8,
+          "total": 14,
+          "rapidCancelFrames": 9,
           "rapidCancelWindowEnd": 11
         }
       },
       "2LK": {
         "actionName": "ATK_2LK",
         "standalone": {
-          "startup": 4,
+          "startup": 5,
           "active": 2,
-          "recovery": 10,
-          "total": 15
+          "recovery": 12,
+          "total": 18
         },
-        "rapidCancelFrames": 11,
-        "rapidCancelWindowEnd": 13,
+        "rapidCancelFrames": 12,
+        "rapidCancelWindowEnd": 14,
         "rapidCancelTargets": [
           "5LP",
           "2LP",
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LK(1)",
-          "startup": 4,
-          "active": 2,
-          "recovery": 10,
-          "total": 15,
-          "rapidCancelFrames": 11,
-          "rapidCancelWindowEnd": 13
-        }
-      }
-    },
-    "blanka": {
-      "5LK": {
-        "actionName": "ATK_5LK(2)",
-        "standalone": {
-          "startup": 4,
-          "active": 4,
-          "recovery": 7,
-          "total": 14
-        },
-        "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 12,
-        "rapidCancelTargets": [
-          "5LK",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LK(3)",
-          "startup": 4,
-          "active": 4,
-          "recovery": 7,
-          "total": 14,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 12
-        }
-      },
-      "2LP": {
-        "actionName": "ATK_2LP(2)",
-        "standalone": {
-          "startup": 6,
-          "active": 3,
-          "recovery": 8,
-          "total": 16
-        },
-        "rapidCancelFrames": 11,
-        "rapidCancelWindowEnd": 12,
-        "rapidCancelTargets": [
-          "5LK",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LP(3)",
-          "startup": 6,
-          "active": 3,
-          "recovery": 8,
-          "total": 16,
-          "rapidCancelFrames": 11,
-          "rapidCancelWindowEnd": 12
-        }
-      },
-      "2LK": {
-        "actionName": "ATK_2LK",
-        "standalone": {
+          "actionName": "ATK_2LK_B",
           "startup": 5,
           "active": 2,
-          "recovery": 10,
-          "total": 16
-        },
-        "rapidCancelFrames": 11,
-        "rapidCancelWindowEnd": 14,
-        "rapidCancelTargets": [
-          "5LK",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK(1)",
-          "startup": 5,
-          "active": 2,
-          "recovery": 10,
-          "total": 16,
-          "rapidCancelFrames": 11,
+          "recovery": 12,
+          "total": 18,
+          "rapidCancelFrames": 12,
           "rapidCancelWindowEnd": 14
         }
       }
@@ -714,7 +841,31 @@
         }
       }
     },
-    "ehonda": {
+    "ed": {
+      "5LP": {
+        "actionName": "ATK_5LP",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13
+        },
+        "rapidCancelFrames": 9,
+        "rapidCancelWindowEnd": 10,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP"
+        ],
+        "chained": {
+          "actionName": "ATK_5LP_B",
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13,
+          "rapidCancelFrames": 9,
+          "rapidCancelWindowEnd": 10
+        }
+      },
       "2LP": {
         "actionName": "ATK_2LP",
         "standalone": {
@@ -722,6 +873,32 @@
           "active": 3,
           "recovery": 10,
           "total": 16
+        },
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 13,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP_B",
+          "startup": 4,
+          "active": 3,
+          "recovery": 10,
+          "total": 16,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 13
+        }
+      }
+    },
+    "elena": {
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 8,
+          "total": 14
         },
         "rapidCancelFrames": 10,
         "rapidCancelWindowEnd": 12,
@@ -733,8 +910,8 @@
           "actionName": "ATK_2LP_B",
           "startup": 4,
           "active": 3,
-          "recovery": 10,
-          "total": 16,
+          "recovery": 8,
+          "total": 14,
           "rapidCancelFrames": 10,
           "rapidCancelWindowEnd": 12
         }
@@ -743,12 +920,12 @@
         "actionName": "ATK_2LK",
         "standalone": {
           "startup": 5,
-          "active": 2,
-          "recovery": 9,
+          "active": 3,
+          "recovery": 8,
           "total": 15
         },
-        "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 11,
+        "rapidCancelFrames": 12,
+        "rapidCancelWindowEnd": 13,
         "rapidCancelTargets": [
           "2LP",
           "2LK"
@@ -756,11 +933,11 @@
         "chained": {
           "actionName": "ATK_2LK_B",
           "startup": 5,
-          "active": 2,
-          "recovery": 9,
+          "active": 3,
+          "recovery": 8,
           "total": 15,
-          "rapidCancelFrames": 9,
-          "rapidCancelWindowEnd": 11
+          "rapidCancelFrames": 12,
+          "rapidCancelWindowEnd": 13
         }
       }
     },
@@ -841,7 +1018,7 @@
         }
       }
     },
-    "ed": {
+    "ingrid": {
       "5LP": {
         "actionName": "ATK_5LP",
         "standalone": {
@@ -851,10 +1028,11 @@
           "total": 13
         },
         "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 10,
+        "rapidCancelWindowEnd": 11,
         "rapidCancelTargets": [
           "5LP",
-          "2LP"
+          "2LP",
+          "2LK"
         ],
         "chained": {
           "actionName": "ATK_5LP_B",
@@ -863,57 +1041,6 @@
           "recovery": 7,
           "total": 13,
           "rapidCancelFrames": 9,
-          "rapidCancelWindowEnd": 10
-        }
-      },
-      "2LP": {
-        "actionName": "ATK_2LP",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 10,
-          "total": 16
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 13,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP"
-        ],
-        "chained": {
-          "actionName": "ATK_2LP_B",
-          "startup": 4,
-          "active": 3,
-          "recovery": 10,
-          "total": 16,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 13
-        }
-      }
-    },
-    "guile": {
-      "5LP": {
-        "actionName": "ATK_5LP",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 7,
-          "total": 14
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 11,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 7,
-          "total": 14,
-          "rapidCancelFrames": 10,
           "rapidCancelWindowEnd": 11
         }
       },
@@ -921,12 +1048,12 @@
         "actionName": "ATK_2LP",
         "standalone": {
           "startup": 4,
-          "active": 3,
-          "recovery": 8,
+          "active": 2,
+          "recovery": 9,
           "total": 14
         },
-        "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 11,
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 12,
         "rapidCancelTargets": [
           "5LP",
           "2LP",
@@ -935,11 +1062,11 @@
         "chained": {
           "actionName": "ATK_2LP_B",
           "startup": 4,
-          "active": 3,
-          "recovery": 8,
+          "active": 2,
+          "recovery": 9,
           "total": 14,
-          "rapidCancelFrames": 9,
-          "rapidCancelWindowEnd": 11
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 12
         }
       },
       "2LK": {
@@ -947,8 +1074,8 @@
         "standalone": {
           "startup": 5,
           "active": 2,
-          "recovery": 12,
-          "total": 18
+          "recovery": 10,
+          "total": 16
         },
         "rapidCancelFrames": 12,
         "rapidCancelWindowEnd": 14,
@@ -961,60 +1088,10 @@
           "actionName": "ATK_2LK_B",
           "startup": 5,
           "active": 2,
-          "recovery": 12,
-          "total": 18,
+          "recovery": 10,
+          "total": 16,
           "rapidCancelFrames": 12,
           "rapidCancelWindowEnd": 14
-        }
-      }
-    },
-    "elena": {
-      "2LP": {
-        "actionName": "ATK_2LP",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 8,
-          "total": 14
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 12,
-        "rapidCancelTargets": [
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LP_B",
-          "startup": 4,
-          "active": 3,
-          "recovery": 8,
-          "total": 14,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 12
-        }
-      },
-      "2LK": {
-        "actionName": "ATK_2LK",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 8,
-          "total": 15
-        },
-        "rapidCancelFrames": 12,
-        "rapidCancelWindowEnd": 13,
-        "rapidCancelTargets": [
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 8,
-          "total": 15,
-          "rapidCancelFrames": 12,
-          "rapidCancelWindowEnd": 13
         }
       }
     },
@@ -1095,7 +1172,7 @@
         }
       }
     },
-    "ingrid": {
+    "ken": {
       "5LP": {
         "actionName": "ATK_5LP",
         "standalone": {
@@ -1150,12 +1227,12 @@
         "actionName": "ATK_2LK",
         "standalone": {
           "startup": 5,
-          "active": 2,
+          "active": 3,
           "recovery": 10,
-          "total": 16
+          "total": 17
         },
         "rapidCancelFrames": 12,
-        "rapidCancelWindowEnd": 14,
+        "rapidCancelWindowEnd": 15,
         "rapidCancelTargets": [
           "5LP",
           "2LP",
@@ -1164,88 +1241,11 @@
         "chained": {
           "actionName": "ATK_2LK_B",
           "startup": 5,
-          "active": 2,
+          "active": 3,
           "recovery": 10,
-          "total": 16,
+          "total": 17,
           "rapidCancelFrames": 12,
-          "rapidCancelWindowEnd": 14
-        }
-      }
-    },
-    "kimberly": {
-      "5LP": {
-        "actionName": "ATK_5LP(5)",
-        "standalone": {
-          "startup": 5,
-          "active": 2,
-          "recovery": 8,
-          "total": 14
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 12,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP_B(2)",
-          "startup": 5,
-          "active": 2,
-          "recovery": 8,
-          "total": 14,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 12
-        }
-      },
-      "2LP": {
-        "actionName": "ATK_2LP(5)",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 7,
-          "total": 13
-        },
-        "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 11,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LP(6)",
-          "startup": 4,
-          "active": 3,
-          "recovery": 7,
-          "total": 13,
-          "rapidCancelFrames": 9,
-          "rapidCancelWindowEnd": 11
-        }
-      },
-      "2LK": {
-        "actionName": "ATK_2LK(7)",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 7,
-          "total": 14
-        },
-        "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 11,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK(9)",
-          "startup": 5,
-          "active": 3,
-          "recovery": 7,
-          "total": 14,
-          "rapidCancelFrames": 9,
-          "rapidCancelWindowEnd": 11
+          "rapidCancelWindowEnd": 15
         }
       }
     },
@@ -1323,160 +1323,6 @@
           "total": 17,
           "rapidCancelFrames": 12,
           "rapidCancelWindowEnd": 12
-        }
-      }
-    },
-    "juri": {
-      "5LP": {
-        "actionName": "ATK_5LP(3)",
-        "standalone": {
-          "startup": 4,
-          "active": 4,
-          "recovery": 7,
-          "total": 14
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 10,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP(2)",
-          "startup": 4,
-          "active": 4,
-          "recovery": 7,
-          "total": 14,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 10
-        }
-      },
-      "2LP": {
-        "actionName": "ATK_2LP(3)",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 8,
-          "total": 14
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 12,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LP(5)",
-          "startup": 4,
-          "active": 3,
-          "recovery": 8,
-          "total": 14,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 12
-        }
-      },
-      "2LK": {
-        "actionName": "ATK_2LK(3)",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 8,
-          "total": 15
-        },
-        "rapidCancelFrames": 13,
-        "rapidCancelWindowEnd": 13,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK(5)",
-          "startup": 5,
-          "active": 3,
-          "recovery": 8,
-          "total": 15,
-          "rapidCancelFrames": 13,
-          "rapidCancelWindowEnd": 13
-        }
-      }
-    },
-    "ken": {
-      "5LP": {
-        "actionName": "ATK_5LP",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 7,
-          "total": 13
-        },
-        "rapidCancelFrames": 9,
-        "rapidCancelWindowEnd": 11,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP_B",
-          "startup": 4,
-          "active": 3,
-          "recovery": 7,
-          "total": 13,
-          "rapidCancelFrames": 9,
-          "rapidCancelWindowEnd": 11
-        }
-      },
-      "2LP": {
-        "actionName": "ATK_2LP",
-        "standalone": {
-          "startup": 4,
-          "active": 2,
-          "recovery": 9,
-          "total": 14
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 12,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LP_B",
-          "startup": 4,
-          "active": 2,
-          "recovery": 9,
-          "total": 14,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 12
-        }
-      },
-      "2LK": {
-        "actionName": "ATK_2LK",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 10,
-          "total": 17
-        },
-        "rapidCancelFrames": 13,
-        "rapidCancelWindowEnd": 15,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 10,
-          "total": 17,
-          "rapidCancelFrames": 13,
-          "rapidCancelWindowEnd": 15
         }
       }
     },
@@ -1586,130 +1432,80 @@
         }
       }
     },
-    "luke": {
-      "2LP": {
-        "actionName": "ATK_2LP",
+    "juri": {
+      "5LP": {
+        "actionName": "ATK_5LP(3)",
         "standalone": {
           "startup": 4,
-          "active": 2,
-          "recovery": 10,
-          "total": 15
+          "active": 4,
+          "recovery": 7,
+          "total": 14
         },
         "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 12,
+        "rapidCancelWindowEnd": 10,
         "rapidCancelTargets": [
+          "5LP",
           "2LP",
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LP(1)",
+          "actionName": "ATK_5LP(2)",
           "startup": 4,
-          "active": 2,
-          "recovery": 10,
-          "total": 15,
+          "active": 4,
+          "recovery": 7,
+          "total": 14,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 10
+        }
+      },
+      "2LP": {
+        "actionName": "ATK_2LP(3)",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 8,
+          "total": 14
+        },
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 12,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP(5)",
+          "startup": 4,
+          "active": 3,
+          "recovery": 8,
+          "total": 14,
           "rapidCancelFrames": 10,
           "rapidCancelWindowEnd": 12
         }
       },
       "2LK": {
-        "actionName": "ATK_2LK",
+        "actionName": "ATK_2LK(3)",
         "standalone": {
           "startup": 5,
           "active": 3,
-          "recovery": 11,
-          "total": 18
+          "recovery": 8,
+          "total": 15
         },
         "rapidCancelFrames": 13,
-        "rapidCancelWindowEnd": 17,
+        "rapidCancelWindowEnd": 13,
         "rapidCancelTargets": [
+          "5LP",
           "2LP",
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LK(1)",
+          "actionName": "ATK_2LK(5)",
           "startup": 5,
           "active": 3,
-          "recovery": 11,
-          "total": 18,
+          "recovery": 8,
+          "total": 15,
           "rapidCancelFrames": 13,
-          "rapidCancelWindowEnd": 17
-        }
-      }
-    },
-    "manon": {
-      "5LP": {
-        "actionName": "ATK_5LP",
-        "standalone": {
-          "startup": 4,
-          "active": 3,
-          "recovery": 10,
-          "total": 16
-        },
-        "rapidCancelFrames": 12,
-        "rapidCancelWindowEnd": 14,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP_B",
-          "startup": 4,
-          "active": 3,
-          "recovery": 10,
-          "total": 16,
-          "rapidCancelFrames": 12,
-          "rapidCancelWindowEnd": 14
-        }
-      },
-      "2LP": {
-        "actionName": "ATK_2LP",
-        "standalone": {
-          "startup": 4,
-          "active": 2,
-          "recovery": 11,
-          "total": 16
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 14,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LP_B",
-          "startup": 4,
-          "active": 2,
-          "recovery": 11,
-          "total": 16,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 14
-        }
-      },
-      "2LK": {
-        "actionName": "ATK_2LK",
-        "standalone": {
-          "startup": 5,
-          "active": 2,
-          "recovery": 13,
-          "total": 19
-        },
-        "rapidCancelFrames": 13,
-        "rapidCancelWindowEnd": 17,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK(1)",
-          "startup": 5,
-          "active": 2,
-          "recovery": 13,
-          "total": 19,
-          "rapidCancelFrames": 13,
-          "rapidCancelWindowEnd": 17
+          "rapidCancelWindowEnd": 13
         }
       }
     },
@@ -1790,80 +1586,30 @@
         }
       }
     },
-    "marisa": {
-      "2LP": {
-        "actionName": "ATK_2LP",
+    "manon": {
+      "5LP": {
+        "actionName": "ATK_5LP",
         "standalone": {
           "startup": 4,
-          "active": 2,
+          "active": 3,
           "recovery": 10,
-          "total": 15
+          "total": 16
         },
         "rapidCancelFrames": 12,
         "rapidCancelWindowEnd": 14,
         "rapidCancelTargets": [
+          "5LP",
           "2LP",
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LP_B",
+          "actionName": "ATK_5LP_B",
           "startup": 4,
-          "active": 2,
+          "active": 3,
           "recovery": 10,
-          "total": 15,
+          "total": 16,
           "rapidCancelFrames": 12,
-          "rapidCancelWindowEnd": 13
-        }
-      },
-      "2LK": {
-        "actionName": "ATK_2LK",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 12,
-          "total": 19
-        },
-        "rapidCancelFrames": 13,
-        "rapidCancelWindowEnd": 17,
-        "rapidCancelTargets": [
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 12,
-          "total": 19,
-          "rapidCancelFrames": 13,
-          "rapidCancelWindowEnd": 17
-        }
-      }
-    },
-    "sagat": {
-      "5LP": {
-        "actionName": "ATK_5LP",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 11,
-          "total": 18
-        },
-        "rapidCancelFrames": 13,
-        "rapidCancelWindowEnd": 16,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 11,
-          "total": 18,
-          "rapidCancelFrames": 13,
-          "rapidCancelWindowEnd": 16
+          "rapidCancelWindowEnd": 14
         }
       },
       "2LP": {
@@ -1871,11 +1617,11 @@
         "standalone": {
           "startup": 4,
           "active": 2,
-          "recovery": 10,
-          "total": 15
+          "recovery": 11,
+          "total": 16
         },
-        "rapidCancelFrames": 11,
-        "rapidCancelWindowEnd": 13,
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 14,
         "rapidCancelTargets": [
           "5LP",
           "2LP",
@@ -1885,21 +1631,21 @@
           "actionName": "ATK_2LP_B",
           "startup": 4,
           "active": 2,
-          "recovery": 10,
-          "total": 15,
-          "rapidCancelFrames": 11,
-          "rapidCancelWindowEnd": 13
+          "recovery": 11,
+          "total": 16,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 14
         }
       },
       "2LK": {
         "actionName": "ATK_2LK",
         "standalone": {
           "startup": 5,
-          "active": 3,
-          "recovery": 12,
+          "active": 2,
+          "recovery": 13,
           "total": 19
         },
-        "rapidCancelFrames": 14,
+        "rapidCancelFrames": 13,
         "rapidCancelWindowEnd": 17,
         "rapidCancelTargets": [
           "5LP",
@@ -1907,48 +1653,23 @@
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LK_B",
+          "actionName": "ATK_2LK(1)",
           "startup": 5,
-          "active": 3,
-          "recovery": 12,
+          "active": 2,
+          "recovery": 13,
           "total": 19,
-          "rapidCancelFrames": 14,
+          "rapidCancelFrames": 13,
           "rapidCancelWindowEnd": 17
         }
       }
     },
-    "rashid": {
+    "kimberly": {
       "5LP": {
-        "actionName": "ATK_5LP",
-        "standalone": {
-          "startup": 4,
-          "active": 2,
-          "recovery": 9,
-          "total": 14
-        },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 11,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_5LP_B",
-          "startup": 4,
-          "active": 2,
-          "recovery": 9,
-          "total": 14,
-          "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 11
-        }
-      },
-      "2LP": {
-        "actionName": "ATK_2LP",
+        "actionName": "ATK_5LP(5)",
         "standalone": {
           "startup": 5,
-          "active": 3,
-          "recovery": 7,
+          "active": 2,
+          "recovery": 8,
           "total": 14
         },
         "rapidCancelFrames": 10,
@@ -1959,44 +1680,17 @@
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LP_B",
+          "actionName": "ATK_5LP_B(2)",
           "startup": 5,
-          "active": 3,
-          "recovery": 7,
+          "active": 2,
+          "recovery": 8,
           "total": 14,
           "rapidCancelFrames": 10,
           "rapidCancelWindowEnd": 12
         }
       },
-      "2LK": {
-        "actionName": "ATK_2LK",
-        "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 8,
-          "total": 15
-        },
-        "rapidCancelFrames": 11,
-        "rapidCancelWindowEnd": 12,
-        "rapidCancelTargets": [
-          "5LP",
-          "2LP",
-          "2LK"
-        ],
-        "chained": {
-          "actionName": "ATK_2LK_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 8,
-          "total": 15,
-          "rapidCancelFrames": 11,
-          "rapidCancelWindowEnd": 12
-        }
-      }
-    },
-    "ryu": {
-      "5LP": {
-        "actionName": "ATK_5LP",
+      "2LP": {
+        "actionName": "ATK_2LP(5)",
         "standalone": {
           "startup": 4,
           "active": 3,
@@ -2011,7 +1705,7 @@
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_5LP_B",
+          "actionName": "ATK_2LP(6)",
           "startup": 4,
           "active": 3,
           "recovery": 7,
@@ -2020,27 +1714,53 @@
           "rapidCancelWindowEnd": 11
         }
       },
-      "2LP": {
-        "actionName": "ATK_2LP",
+      "2LK": {
+        "actionName": "ATK_2LK(7)",
         "standalone": {
-          "startup": 4,
-          "active": 2,
-          "recovery": 9,
+          "startup": 5,
+          "active": 3,
+          "recovery": 7,
           "total": 14
         },
-        "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 12,
+        "rapidCancelFrames": 9,
+        "rapidCancelWindowEnd": 11,
         "rapidCancelTargets": [
           "5LP",
           "2LP",
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LP_B",
+          "actionName": "ATK_2LK(9)",
+          "startup": 5,
+          "active": 3,
+          "recovery": 7,
+          "total": 14,
+          "rapidCancelFrames": 9,
+          "rapidCancelWindowEnd": 11
+        }
+      }
+    },
+    "luke": {
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
           "startup": 4,
           "active": 2,
-          "recovery": 9,
-          "total": 14,
+          "recovery": 10,
+          "total": 15
+        },
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 12,
+        "rapidCancelTargets": [
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP(1)",
+          "startup": 4,
+          "active": 2,
+          "recovery": 10,
+          "total": 15,
           "rapidCancelFrames": 10,
           "rapidCancelWindowEnd": 12
         }
@@ -2049,25 +1769,24 @@
         "actionName": "ATK_2LK",
         "standalone": {
           "startup": 5,
-          "active": 2,
-          "recovery": 10,
-          "total": 16
+          "active": 3,
+          "recovery": 11,
+          "total": 18
         },
-        "rapidCancelFrames": 12,
-        "rapidCancelWindowEnd": 14,
+        "rapidCancelFrames": 13,
+        "rapidCancelWindowEnd": 17,
         "rapidCancelTargets": [
-          "5LP",
           "2LP",
           "2LK"
         ],
         "chained": {
-          "actionName": "ATK_2LK_B",
+          "actionName": "ATK_2LK(1)",
           "startup": 5,
-          "active": 2,
-          "recovery": 10,
-          "total": 16,
-          "rapidCancelFrames": 12,
-          "rapidCancelWindowEnd": 14
+          "active": 3,
+          "recovery": 11,
+          "total": 18,
+          "rapidCancelFrames": 13,
+          "rapidCancelWindowEnd": 17
         }
       }
     },
@@ -2148,6 +1867,160 @@
         }
       }
     },
+    "sagat": {
+      "5LP": {
+        "actionName": "ATK_5LP",
+        "standalone": {
+          "startup": 5,
+          "active": 3,
+          "recovery": 11,
+          "total": 18
+        },
+        "rapidCancelFrames": 13,
+        "rapidCancelWindowEnd": 16,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_5LP_B",
+          "startup": 5,
+          "active": 3,
+          "recovery": 11,
+          "total": 18,
+          "rapidCancelFrames": 13,
+          "rapidCancelWindowEnd": 16
+        }
+      },
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
+          "startup": 4,
+          "active": 2,
+          "recovery": 10,
+          "total": 15
+        },
+        "rapidCancelFrames": 11,
+        "rapidCancelWindowEnd": 13,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP_B",
+          "startup": 4,
+          "active": 2,
+          "recovery": 10,
+          "total": 15,
+          "rapidCancelFrames": 11,
+          "rapidCancelWindowEnd": 13
+        }
+      },
+      "2LK": {
+        "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 5,
+          "active": 3,
+          "recovery": 12,
+          "total": 19
+        },
+        "rapidCancelFrames": 14,
+        "rapidCancelWindowEnd": 17,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK_B",
+          "startup": 5,
+          "active": 3,
+          "recovery": 12,
+          "total": 19,
+          "rapidCancelFrames": 14,
+          "rapidCancelWindowEnd": 17
+        }
+      }
+    },
+    "ryu": {
+      "5LP": {
+        "actionName": "ATK_5LP",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13
+        },
+        "rapidCancelFrames": 9,
+        "rapidCancelWindowEnd": 11,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_5LP_B",
+          "startup": 4,
+          "active": 3,
+          "recovery": 7,
+          "total": 13,
+          "rapidCancelFrames": 9,
+          "rapidCancelWindowEnd": 11
+        }
+      },
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
+          "startup": 4,
+          "active": 2,
+          "recovery": 9,
+          "total": 14
+        },
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 12,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP_B",
+          "startup": 4,
+          "active": 2,
+          "recovery": 9,
+          "total": 14,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 12
+        }
+      },
+      "2LK": {
+        "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 5,
+          "active": 2,
+          "recovery": 10,
+          "total": 16
+        },
+        "rapidCancelFrames": 12,
+        "rapidCancelWindowEnd": 14,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK_B",
+          "startup": 5,
+          "active": 2,
+          "recovery": 10,
+          "total": 16,
+          "rapidCancelFrames": 12,
+          "rapidCancelWindowEnd": 14
+        }
+      }
+    },
     "terry": {
       "5LP": {
         "actionName": "ATK_5LP",
@@ -2219,6 +2092,133 @@
           "startup": 5,
           "active": 2,
           "recovery": 11,
+          "total": 17,
+          "rapidCancelFrames": 13,
+          "rapidCancelWindowEnd": 15
+        }
+      }
+    },
+    "marisa": {
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
+          "startup": 4,
+          "active": 2,
+          "recovery": 10,
+          "total": 15
+        },
+        "rapidCancelFrames": 12,
+        "rapidCancelWindowEnd": 14,
+        "rapidCancelTargets": [
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP_B",
+          "startup": 4,
+          "active": 2,
+          "recovery": 10,
+          "total": 15,
+          "rapidCancelFrames": 12,
+          "rapidCancelWindowEnd": 13
+        }
+      },
+      "2LK": {
+        "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 5,
+          "active": 3,
+          "recovery": 12,
+          "total": 19
+        },
+        "rapidCancelFrames": 13,
+        "rapidCancelWindowEnd": 17,
+        "rapidCancelTargets": [
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK_B",
+          "startup": 5,
+          "active": 3,
+          "recovery": 12,
+          "total": 19,
+          "rapidCancelFrames": 13,
+          "rapidCancelWindowEnd": 17
+        }
+      }
+    },
+    "yasmine": {
+      "5LP": {
+        "actionName": "ATK_5LP",
+        "standalone": {
+          "startup": 5,
+          "active": 3,
+          "recovery": 7,
+          "total": 14
+        },
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 12,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_5LP_B",
+          "startup": 5,
+          "active": 3,
+          "recovery": 7,
+          "total": 14,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 12
+        }
+      },
+      "2LP": {
+        "actionName": "ATK_2LP",
+        "standalone": {
+          "startup": 4,
+          "active": 3,
+          "recovery": 8,
+          "total": 14
+        },
+        "rapidCancelFrames": 10,
+        "rapidCancelWindowEnd": 12,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LP_B",
+          "startup": 4,
+          "active": 3,
+          "recovery": 8,
+          "total": 14,
+          "rapidCancelFrames": 10,
+          "rapidCancelWindowEnd": 12
+        }
+      },
+      "2LK": {
+        "actionName": "ATK_2LK",
+        "standalone": {
+          "startup": 5,
+          "active": 3,
+          "recovery": 10,
+          "total": 17
+        },
+        "rapidCancelFrames": 13,
+        "rapidCancelWindowEnd": 15,
+        "rapidCancelTargets": [
+          "5LP",
+          "2LP",
+          "2LK"
+        ],
+        "chained": {
+          "actionName": "ATK_2LK_B",
+          "startup": 5,
+          "active": 3,
+          "recovery": 10,
           "total": 17,
           "rapidCancelFrames": 13,
           "rapidCancelWindowEnd": 15
@@ -2302,17 +2302,17 @@
         }
       }
     },
-    "yasmine": {
+    "rashid": {
       "5LP": {
         "actionName": "ATK_5LP",
         "standalone": {
-          "startup": 5,
-          "active": 3,
-          "recovery": 7,
+          "startup": 4,
+          "active": 2,
+          "recovery": 9,
           "total": 14
         },
         "rapidCancelFrames": 10,
-        "rapidCancelWindowEnd": 12,
+        "rapidCancelWindowEnd": 11,
         "rapidCancelTargets": [
           "5LP",
           "2LP",
@@ -2320,20 +2320,20 @@
         ],
         "chained": {
           "actionName": "ATK_5LP_B",
-          "startup": 5,
-          "active": 3,
-          "recovery": 7,
+          "startup": 4,
+          "active": 2,
+          "recovery": 9,
           "total": 14,
           "rapidCancelFrames": 10,
-          "rapidCancelWindowEnd": 12
+          "rapidCancelWindowEnd": 11
         }
       },
       "2LP": {
         "actionName": "ATK_2LP",
         "standalone": {
-          "startup": 4,
+          "startup": 5,
           "active": 3,
-          "recovery": 8,
+          "recovery": 7,
           "total": 14
         },
         "rapidCancelFrames": 10,
@@ -2345,9 +2345,9 @@
         ],
         "chained": {
           "actionName": "ATK_2LP_B",
-          "startup": 4,
+          "startup": 5,
           "active": 3,
-          "recovery": 8,
+          "recovery": 7,
           "total": 14,
           "rapidCancelFrames": 10,
           "rapidCancelWindowEnd": 12
@@ -2358,11 +2358,11 @@
         "standalone": {
           "startup": 5,
           "active": 3,
-          "recovery": 10,
-          "total": 17
+          "recovery": 8,
+          "total": 15
         },
-        "rapidCancelFrames": 13,
-        "rapidCancelWindowEnd": 15,
+        "rapidCancelFrames": 11,
+        "rapidCancelWindowEnd": 12,
         "rapidCancelTargets": [
           "5LP",
           "2LP",
@@ -2372,10 +2372,10 @@
           "actionName": "ATK_2LK_B",
           "startup": 5,
           "active": 3,
-          "recovery": 10,
-          "total": 17,
-          "rapidCancelFrames": 13,
-          "rapidCancelWindowEnd": 15
+          "recovery": 8,
+          "total": 15,
+          "rapidCancelFrames": 11,
+          "rapidCancelWindowEnd": 12
         }
       }
     }

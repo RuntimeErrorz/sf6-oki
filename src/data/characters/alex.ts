@@ -697,12 +697,12 @@ export const alexData: CharacterProfile = {
       "id": "kd_the_final_prison_critical_art",
       "characterId": "alex",
       "name": "The Final Prison (Critical Art)",
-      "nameZh": "终焉牢狱 (致命伤害 · CA · CA · CA · CA)",
+      "nameZh": "终焉牢狱 (致命伤害 · CA · CA · CA · CA · CA · CA · CA · CA · CA · CA)",
       "input": "236236P (CA)",
       "adv": 25,
       "type": "super",
       "distance": "mid",
-      "description": "终焉牢狱 (致命伤害 · CA · CA · CA · CA) 击倒+25帧！超必杀技命中击倒+25f。",
+      "description": "终焉牢狱 (致命伤害 · CA · CA · CA · CA · CA · CA · CA · CA · CA · CA) 击倒+25帧！超必杀技命中击倒+25f。",
       "tags": [
         "+25f",
         "超必杀技"
@@ -1871,7 +1871,7 @@ export const alexData: CharacterProfile = {
     {
       "id": "the_final_prison_critical_art",
       "name": "The Final Prison (Critical Art)",
-      "nameZh": "终焉牢狱 (致命伤害 · CA · CA · CA · CA)",
+      "nameZh": "终焉牢狱 (致命伤害 · CA · CA · CA · CA · CA · CA · CA · CA · CA · CA)",
       "input": "236236P (CA)",
       "category": "super",
       "startup": 12,

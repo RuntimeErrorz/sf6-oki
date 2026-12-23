@@ -678,11 +678,11 @@ export const ryuData: CharacterProfile = {
       "active": 4,
       "recovery": 20,
       "total": 35,
-      "onBlock": 1,
+      "onBlock": 3,
       "onHit": 9,
       "onPC": 84,
       "damage": 900,
-      "forwardDistance": 0.231,
+      "forwardDistance": 0.23,
       "notes": "Whiffs on most crouching moves (can still hit some like crouch HP)"
     },
     {
@@ -989,7 +989,7 @@ export const ryuData: CharacterProfile = {
       "onHit": 6,
       "onPC": 10,
       "damage": 800,
-      "forwardDistance": 0.885,
+      "forwardDistance": 0.886,
       "notes": "Forward moving and + on Hit and Block makes this a very good combo / pressure tool"
     },
     {
@@ -1020,7 +1020,7 @@ export const ryuData: CharacterProfile = {
       "damage": 800,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
-      "forwardDistance": 0.103,
+      "forwardDistance": 0.102,
       "notes": "First hit forces stand on hit"
     },
     {

@@ -5,12 +5,10 @@
 1. **零虚构与零特判原则（Zero-Hallucination & Zero-Hardcoding Policy）**
    - 严禁任何形式的推测、模拟或人工凭空生成帧数数据与击倒预设，严禁在计算引擎中编写针对特定角色或特定招式的硬编码特判（如 `if (charId === '...')` 或固定写死连打取消 `recovery - 1`）。
    - **数据源优先级与真实位移（Data Source Priority & Real Root Displacement）**：
-     - **Priority 1 — `sf6-rl` 实机 RE Engine 内存抓取（`D:\Extra\sf6-rl\data\twins\`）**：
-       - 全局通用动作常量（`sf6_common_actions_deep.json`：起跳 `4f`、空跳落地 `1f` / 攻击落地 `3f`、普通受身 `42f` / 后受身 `50f` / 后受身位移 `1.199m`、起身 `2f` 投无敌、通常投 `5f` 发生 / `3f` 持续 / `30f` 总帧、`Burnout +4f`）及 Tier 1 深度角色（Ryu / Luke / JP）的逐帧真实位移 `frames[].dx`（单位：米）。
-     - **Priority 2 — RE Engine 解包招式数据（`PsychoDrive` / MMDK `moves.json` & `trigger_groups.json`）**：
-       - 全 32 角色轻攻击连打取消（`TriggerKey._StartFrame + 1`、`ActionFrame`）以及全 32 角色地面普通技/特殊技/前冲/后撤的 `PlaceKey.PosList` / `SteerKey` 真实水平根位移（`forwardDistance` / `rapidCancelForwardDistance`，单位：米），保存于 `src/data/fat_raw/_rapid_cancel_data.json` 与 `src/data/fat_raw/_re_engine_motion_data.json`。
-     - **Priority 3 — FAT (`D4RKONION/FAT` `SF6FrameData.json`)**：
-       - 全 32 角色完整招式表、发生/多段持续/硬直/空挥惩罚/防守有利/命中有利/击倒优势（`KD`/`HKD`/`PC`）以及系统前冲/后撤/前跳位移交叉校验。
+     - **Priority 1 — `PsychoDrive` RE Engine 解包数据（全 32 角色统一主源：`v55` `moves.json`、`hit.json` & `trigger_groups.json`）**：
+       - 全 32 角色最新平衡补丁（v55，2026 年 12 月更新）帧数与击倒增量（`_psychodrive_v55_framedata.json`，按 `prev → v55` 严格交叉校验）、轻攻击连打取消（`TriggerKey._StartFrame + 1`、`ActionFrame`，保存于 `_rapid_cancel_data.json`）、通用系统物理常量（起跳 `4f`、空跳落地 `1f` / 攻击落地 `3f`、普通受身 `42f` / 后受身 `50f` / 后受身位移 `1.199m`、起身 `2f` 投无敌、通常投 `5f/3a/30f`、`Burnout +4f`），以及全 32 角色地面普通技/特殊技/前冲/后撤的 `PlaceKey.PosList` 分层叠加 + `SteerKey` 半隐式欧拉同步积分真实水平根位移（`forwardDistance` / `rapidCancelForwardDistance`，保存于 `_re_engine_motion_data.json`）。完全不依赖本机外部路径，任意环境/CI 均可一键复现。
+     - **Priority 2 — FAT (`D4RKONION/FAT` `SF6FrameData.json`)**：
+       - 仅作为静态招式目录与展示元数据层：提供全 32 角色招式表骨架、英文原名/指令记法/分类、斗气与超必杀资源标记、前跳水平距离以及未改动招式和复杂必杀/超必杀/投技的击倒基线。
    - **前移优先排序（Real Forward Displacement Sorting）**：严禁使用拍脑袋权重（如前冲=1.0/前跳=1.5）；`okiEngine.ts` 必须累加消帧序列中每个动作的真实 RE Engine `forwardDistance`（米，连打取消按取消帧截断 `rapidCancelForwardDistance`），按真实净前移距离由远到近排序。
 
 2. **数据抓取与同步流水线（Pipeline）**

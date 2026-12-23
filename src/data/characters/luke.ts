@@ -14,7 +14,7 @@ export const lukeData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.047,
   "backwardWalkSpeed": 0.032,
-  "dashDistance": 1.467,
+  "dashDistance": 1.468,
   "backdashDistance": -0.75,
   "forwardJumpDistance": 1.9,
   "systemKills": [
@@ -25,7 +25,7 @@ export const lukeData: CharacterProfile = {
       "input": "66",
       "totalFrames": 19,
       "actionType": "dash",
-      "forwardDistance": 1.467,
+      "forwardDistance": 1.468,
       "note": "前冲消费19帧"
     },
     {
@@ -612,7 +612,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 600,
-      "forwardDistance": 0.754,
+      "forwardDistance": 0.753,
       "notes": "Strong and easy whiff punish tool"
     },
     {
@@ -685,7 +685,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 2,
       "damage": 900,
       "kdAdvantagePC": 49,
-      "forwardDistance": 1.352,
+      "forwardDistance": 1.337,
       "notes": "Crushes lows on frames 8-15"
     },
     {
@@ -964,7 +964,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 4,
       "onPC": 17,
       "damage": 1000,
-      "forwardDistance": 0.284,
+      "forwardDistance": 0.285,
       "notes": "Puts grounded opponents into a stagger state on Punish Counter (+17)"
     },
     {
@@ -983,7 +983,7 @@ export const lukeData: CharacterProfile = {
       "onHit": 3,
       "onPC": 7,
       "damage": 800,
-      "forwardDistance": 0.657,
+      "forwardDistance": 1.02,
       "notes": "Forward moving strike that's safe on block and easily hit confirmed into the f+HP Target Combo follow-up"
     },
     {

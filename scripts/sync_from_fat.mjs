@@ -10,6 +10,7 @@ const FAT_RAW_DIR = path.join(__dirname, '..', 'src', 'data', 'fat_raw');
 const CHARACTERS_DIR = path.join(__dirname, '..', 'src', 'data', 'characters');
 const RAPID_DATA_PATH = path.join(FAT_RAW_DIR, '_rapid_cancel_data.json');
 const MOTION_DATA_PATH = path.join(FAT_RAW_DIR, '_re_engine_motion_data.json');
+const PD_FRAMEDATA_PATH = path.join(FAT_RAW_DIR, '_psychodrive_v55_framedata.json');
 
 const DEFAULT_CHAR_META = {
   arjun: {
@@ -944,6 +945,9 @@ export function syncAllCharactersFromFAT() {
     ? JSON.parse(fs.readFileSync(MOTION_DATA_PATH, 'utf8'))
     : {};
   const motionAll = motionRoot.characters || {};
+  const pdFrameAll = fs.existsSync(PD_FRAMEDATA_PATH)
+    ? JSON.parse(fs.readFileSync(PD_FRAMEDATA_PATH, 'utf8')).characters || {}
+    : {};
   const commonPhysics = motionRoot.commonPhysics || {};
   const throwStartup = commonPhysics.throwStartup ?? 5;
   const throwActive = commonPhysics.throwActive ?? 3;
@@ -961,6 +965,8 @@ export function syncAllCharactersFromFAT() {
     const rapidChar = rapidAll[charId] || {};
     const motionChar = motionAll[charId] || {};
     const motionMoves = motionChar.moves || {};
+    const pdFrameChar = pdFrameAll[charId] || {};
+    const pdFrameMoves = pdFrameChar.moves || {};
 
     const { current: existing, head: headData } = loadExistingCharacter(charId, charFilePath);
     const meta = existing || DEFAULT_CHAR_META[charId];
@@ -990,8 +996,8 @@ export function syncAllCharactersFromFAT() {
     }
 
     const stats = fatData.stats || {};
-    const dashFrames = parseBasicFrames(stats.fDash) ?? existing?.dashFrames ?? 19;
-    const backdashFrames = parseBasicFrames(stats.bDash) ?? existing?.backdashFrames ?? 23;
+    const dashFrames = pdFrameChar.dashFrames ?? parseBasicFrames(stats.fDash) ?? existing?.dashFrames ?? 19;
+    const backdashFrames = pdFrameChar.backdashFrames ?? parseBasicFrames(stats.bDash) ?? existing?.backdashFrames ?? 23;
     const jumpTotalFrames = parseBasicFrames(stats.nJump) ?? existing?.jumpTotalFrames ?? 45;
     const emptyJumpKillFrames = Math.max(1, jumpTotalFrames - 2);
     const forwardWalkSpeed = parseFloat(stats.fWalk) || existing?.forwardWalkSpeed || 0.045;
@@ -1091,30 +1097,56 @@ export function syncAllCharactersFromFAT() {
       const isTravelingProjectile = isTravelingProjectileMove(m);
       const isFollowUp = Boolean(m.followUp);
 
-      const startup = parseBasicFrames(m.startup) ?? 0;
+      const pdMv = (!isAirMove && !isFollowUp && !isNonHitting && (category === 'normal' || category === 'command_normal'))
+        ? pdFrameMoves[input.toUpperCase()]
+        : undefined;
+      const isDelta = pdMv?.mode === 'v55_delta';
+
+      const baseStartup = parseBasicFrames(m.startup) ?? 0;
+      const startup = isDelta
+        ? baseStartup + (pdMv.startupDelta ?? 0)
+        : (pdMv?.startup ?? baseStartup);
       const multiActive = parseMultiActiveFrames(m.startup, m.active);
       const activeRaw = parseBasicFrames(m.active);
-      const active = multiActive ? multiActive.frames.length : (activeRaw ?? (isNonHitting ? 0 : 1));
+      const baseActive = multiActive ? multiActive.frames.length : (activeRaw ?? (isNonHitting ? 0 : 1));
+      const active = isDelta
+        ? Math.max(1, baseActive + (pdMv.activeDelta ?? 0))
+        : (pdMv?.active ?? baseActive);
+      const activeFrames = (!isDelta && pdMv?.activeFrames)
+        ? pdMv.activeFrames
+        : (multiActive ? multiActive.frames : undefined);
+      const lastHitActiveStart = (!isDelta && pdMv?.lastHitActiveStart !== undefined)
+        ? pdMv.lastHitActiveStart
+        : (multiActive ? multiActive.lastHitStart : undefined);
       const activeDisplay = (multiActive && typeof m.active === 'string') ? m.active.split('[')[0].trim() : undefined;
 
       const recParsed = parseBaseAndParen(m.recovery);
       const totParsed = parseBaseAndParen(m.total);
       const whiffPenalty = hasWhiffPenalty(m);
 
-      const recovery = recParsed.base ?? 0;
-      const recoveryWhiff = (whiffPenalty && recParsed.paren !== undefined && recParsed.paren !== recovery)
+      const baseRecovery = recParsed.base ?? 0;
+      const recovery = isDelta
+        ? Math.max(0, baseRecovery + (pdMv.recoveryDelta ?? 0))
+        : (pdMv?.recovery ?? baseRecovery);
+      const baseRecoveryWhiff = (whiffPenalty && recParsed.paren !== undefined && recParsed.paren !== baseRecovery)
         ? recParsed.paren
         : undefined;
+      const recoveryWhiff = isDelta
+        ? (baseRecoveryWhiff !== undefined ? baseRecoveryWhiff + (pdMv.recoveryWhiffDelta ?? pdMv.recoveryDelta ?? 0) : undefined)
+        : (pdMv ? pdMv.recoveryWhiff : baseRecoveryWhiff);
 
       let total;
       let totalHit;
-      if (whiffPenalty && totParsed.paren !== undefined) {
-        total = totParsed.paren;
-        if (totParsed.base !== undefined && totParsed.base !== total) {
-          totalHit = totParsed.base;
+      if (pdMv && !isDelta) {
+        total = pdMv.total;
+        totalHit = pdMv.totalHit;
+      } else if (whiffPenalty && totParsed.paren !== undefined) {
+        total = totParsed.paren + (isDelta ? (pdMv.totalDelta ?? 0) : 0);
+        if (totParsed.base !== undefined && totParsed.base !== totParsed.paren) {
+          totalHit = totParsed.base + (isDelta ? ((pdMv.startupDelta ?? 0) + (pdMv.activeDelta ?? 0) + (pdMv.recoveryDelta ?? 0)) : 0);
         }
       } else if (totParsed.base !== undefined) {
-        total = totParsed.base;
+        total = totParsed.base + (isDelta ? (pdMv.totalDelta ?? 0) : 0);
       } else if (multiActive && recovery > 0) {
         total = multiActive.frames[multiActive.frames.length - 1] + recovery;
       } else if (startup > 0) {
@@ -1123,14 +1155,34 @@ export function syncAllCharactersFromFAT() {
         total = recovery;
       }
 
-      const onBlock = parsedOnBlock ?? 0;
-      const kdHit = parseKnockdownAdv(m.onHit);
-      const kdPc = parseKnockdownAdv(m.onPC);
+      const baseOnBlock = parsedOnBlock ?? 0;
+      const onBlock = isDelta
+        ? baseOnBlock + (pdMv.onBlockDelta ?? 0)
+        : (pdMv?.onBlock ?? baseOnBlock);
+      const fatKdHit = parseKnockdownAdv(m.onHit);
+      const fatKdPc = parseKnockdownAdv(m.onPC);
+      const kdHit = (fatKdHit !== undefined && pdMv?.kdDelta !== undefined)
+        ? fatKdHit + pdMv.kdDelta
+        : fatKdHit;
+      const kdPc = (fatKdPc !== undefined && pdMv?.kdPcDelta !== undefined)
+        ? fatKdPc + pdMv.kdPcDelta
+        : fatKdPc;
       const isCrumple = /^Crumple/i.test(String(m.onHit || ''));
       const isKnockdown = kdHit !== undefined;
-      const onHit = isKnockdown ? 0 : (parseBasicFrames(m.onHit) ?? 0);
-      const onPC = (kdPc === undefined) ? parseBasicFrames(m.onPC) : undefined;
-      const damage = parseBasicFrames(m.dmg);
+      const baseOnHit = parseBasicFrames(m.onHit) ?? 0;
+      const onHit = isKnockdown
+        ? 0
+        : (isDelta ? baseOnHit + (pdMv.onHitDelta ?? 0) : (pdMv?.onHit ?? baseOnHit));
+      const baseOnPC = parseBasicFrames(m.onPC);
+      const onPC = (kdPc === undefined)
+        ? (isDelta
+            ? (baseOnPC !== undefined ? baseOnPC + (pdMv.onPCDelta ?? 0) : undefined)
+            : (pdMv?.onPC ?? baseOnPC))
+        : undefined;
+      const baseDamage = parseBasicFrames(m.dmg);
+      const damage = isDelta
+        ? (baseDamage !== undefined ? baseDamage + (pdMv.damageDelta ?? 0) : undefined)
+        : (pdMv?.damage ?? baseDamage);
 
       const driveCost = detectDriveCost(moveName, m);
       const saCost = detectSaCost(moveName, m);
@@ -1169,7 +1221,8 @@ export function syncAllCharactersFromFAT() {
         startup,
         active,
         ...(activeDisplay ? { activeDisplay } : {}),
-        ...(multiActive ? { activeFrames: multiActive.frames, lastHitActiveStart: multiActive.lastHitStart } : {}),
+        ...(activeFrames ? { activeFrames } : {}),
+        ...(lastHitActiveStart !== undefined ? { lastHitActiveStart } : {}),
         recovery,
         ...(recoveryWhiff !== undefined ? { recoveryWhiff } : {}),
         total,

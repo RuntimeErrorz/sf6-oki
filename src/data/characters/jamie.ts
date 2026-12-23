@@ -903,7 +903,7 @@ export const jamieData: CharacterProfile = {
       "onHit": 1,
       "onPC": 5,
       "damage": 720,
-      "forwardDistance": 0.715,
+      "forwardDistance": 0.79,
       "notes": "Jamie pulls back his hurtboxes on frames 5-12 before striking back with his elbow (can be used to avoid throws and attacks, and then Punish Countering them)"
     },
     {

@@ -1425,7 +1425,7 @@ export const marisaData: CharacterProfile = {
       "onHit": 2,
       "onPC": 6,
       "damage": 800,
-      "forwardDistance": 0.834,
+      "forwardDistance": 0.914,
       "notes": "Forward moving attack with high/low follow-up options"
     },
     {

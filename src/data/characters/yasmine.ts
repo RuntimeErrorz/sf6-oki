@@ -565,7 +565,7 @@ export const yasmineData: CharacterProfile = {
       "onBlock": -3,
       "onHit": 2,
       "onPC": 6,
-      "damage": 800,
+      "damage": 900,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
       "forwardDistance": 1.107,
@@ -888,7 +888,7 @@ export const yasmineData: CharacterProfile = {
       "kdAdvantagePC": 43,
       "isSpecialCancel": true,
       "isDriveRushCancel": true,
-      "forwardDistance": 0.754,
+      "forwardDistance": 1.154,
       "notes": "Yasmine pulls back her hurtboxes on frames 5-15 before striking back with a low-hitting sweep (can be used to avoid throws and some attacks, and then Punish Countering them)"
     },
     {

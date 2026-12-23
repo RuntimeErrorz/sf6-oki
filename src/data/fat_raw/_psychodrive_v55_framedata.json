@@ -1,0 +1,322 @@
+{
+  "source": "Capcom SF6 RE Engine Moveset & HIT_DT via PsychoDrive (v55, Dec 2026 balance update)",
+  "extractedAt": "2026-12-23T12:41:03.263Z",
+  "characters": {
+    "cammy": {
+      "version": "v55",
+      "dashFrames": 18,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "blanka": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "aki": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "akuma": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "alex": {
+      "version": "v55",
+      "dashFrames": 22,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "chunli": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 25,
+      "moves": {
+        "4HP": {
+          "actionName": "ATK_4HP",
+          "mode": "v55_delta",
+          "onBlockDelta": 2
+        }
+      }
+    },
+    "arjun": {
+      "version": "v55",
+      "dashFrames": 22,
+      "backdashFrames": 25,
+      "moves": {}
+    },
+    "bison": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {
+        "2HP": {
+          "actionName": "ATK_2HP",
+          "mode": "v55_delta",
+          "onBlockDelta": 5
+        }
+      }
+    },
+    "ehonda": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {
+        "2MP": {
+          "actionName": "ATK_2MP",
+          "mode": "v55_delta",
+          "recoveryDelta": -2,
+          "onBlockDelta": 2,
+          "onHitDelta": 2,
+          "onPCDelta": 2,
+          "kdDelta": 2,
+          "kdPcDelta": 2
+        },
+        "2HP": {
+          "actionName": "ATK_2HP",
+          "mode": "v55_delta",
+          "startupDelta": -1,
+          "activeDelta": 1,
+          "recoveryDelta": -1,
+          "recoveryWhiffDelta": -1,
+          "totalDelta": -1
+        }
+      }
+    },
+    "guile": {
+      "version": "v55",
+      "dashFrames": 21,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "dhalsim": {
+      "version": "v55",
+      "dashFrames": 25,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "ed": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {
+        "2LP": {
+          "actionName": "ATK_2LP",
+          "mode": "v55_delta",
+          "onHitDelta": 1,
+          "onPCDelta": 1
+        }
+      }
+    },
+    "elena": {
+      "version": "v55",
+      "dashFrames": 20,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "deejay": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "ingrid": {
+      "version": "v55",
+      "dashFrames": 20,
+      "backdashFrames": 23,
+      "moves": {
+        "2MK": {
+          "actionName": "ATK_2MK",
+          "mode": "v55_delta",
+          "onHitDelta": 1,
+          "onPCDelta": 1
+        }
+      }
+    },
+    "jamie": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "ken": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {
+        "5HK": {
+          "actionName": "ATK_5HK",
+          "mode": "v55_delta",
+          "onBlockDelta": 1
+        }
+      }
+    },
+    "jp": {
+      "version": "v55",
+      "dashFrames": 22,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "lily": {
+      "version": "v55",
+      "dashFrames": 21,
+      "backdashFrames": 24,
+      "moves": {
+        "2MP": {
+          "actionName": "ATK_2MP",
+          "mode": "v55_delta",
+          "startupDelta": -1,
+          "totalDelta": -1,
+          "onBlockDelta": 1
+        },
+        "4HP": {
+          "actionName": "ATK_4HP",
+          "mode": "v55_delta",
+          "totalDelta": 2
+        }
+      }
+    },
+    "juri": {
+      "version": "v55",
+      "dashFrames": 22,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "mai": {
+      "version": "v55",
+      "dashFrames": 18,
+      "backdashFrames": 23,
+      "moves": {
+        "2MP": {
+          "actionName": "ATK_2MP",
+          "mode": "v55_delta",
+          "recoveryDelta": 1,
+          "onHitDelta": -1,
+          "onPCDelta": -1,
+          "kdDelta": -1,
+          "kdPcDelta": -1
+        }
+      }
+    },
+    "manon": {
+      "version": "v55",
+      "dashFrames": 21,
+      "backdashFrames": 25,
+      "moves": {}
+    },
+    "kimberly": {
+      "version": "v55",
+      "dashFrames": 18,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "luke": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "viper": {
+      "version": "v55",
+      "dashFrames": 21,
+      "backdashFrames": 23,
+      "moves": {
+        "2MK": {
+          "actionName": "ATK_2MK",
+          "mode": "v55_delta",
+          "totalDelta": 2
+        },
+        "2HK": {
+          "actionName": "ATK_2HK",
+          "mode": "v55_abs",
+          "startup": 10,
+          "active": 3,
+          "recovery": 25,
+          "total": 37,
+          "onBlock": -7,
+          "damage": 900
+        },
+        "6HK": {
+          "actionName": "ATK_6HK",
+          "mode": "v55_abs",
+          "startup": 11,
+          "active": 6,
+          "activeFrames": [
+            11,
+            12,
+            13,
+            29,
+            30,
+            31
+          ],
+          "lastHitActiveStart": 29,
+          "recovery": 16,
+          "total": 47,
+          "onBlock": -2,
+          "onHit": 4,
+          "onPC": 8,
+          "damage": 900
+        }
+      }
+    },
+    "sagat": {
+      "version": "v55",
+      "dashFrames": 23,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "ryu": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {
+        "5HK": {
+          "actionName": "ATK_5HK",
+          "mode": "v55_delta",
+          "onBlockDelta": 2
+        }
+      }
+    },
+    "terry": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {}
+    },
+    "marisa": {
+      "version": "v55",
+      "dashFrames": 22,
+      "backdashFrames": 25,
+      "moves": {}
+    },
+    "yasmine": {
+      "version": "v55",
+      "dashFrames": 19,
+      "backdashFrames": 23,
+      "moves": {
+        "5HP": {
+          "actionName": "ATK_5HP",
+          "mode": "v55_delta",
+          "damageDelta": 100
+        }
+      }
+    },
+    "zangief": {
+      "version": "v55",
+      "dashFrames": 22,
+      "backdashFrames": 25,
+      "moves": {}
+    },
+    "rashid": {
+      "version": "v55",
+      "dashFrames": 18,
+      "backdashFrames": 25,
+      "moves": {}
+    }
+  }
+}

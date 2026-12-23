@@ -608,7 +608,7 @@ export const kenData: CharacterProfile = {
       "recoveryWhiff": 25,
       "total": 38,
       "totalHit": 36,
-      "onBlock": -5,
+      "onBlock": -4,
       "onHit": 1,
       "damage": 800,
       "kdAdvantagePC": 56,
@@ -695,7 +695,7 @@ export const kenData: CharacterProfile = {
       "onPC": 5,
       "damage": 200,
       "isRapidCancel": true,
-      "rapidCancelFrames": 13,
+      "rapidCancelFrames": 12,
       "rapidCancelWindowEnd": 15,
       "rapidCancelTargets": [
         "5LP",

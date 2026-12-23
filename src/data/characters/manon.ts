@@ -580,7 +580,7 @@ export const manonData: CharacterProfile = {
       "onHit": 1,
       "onPC": 17,
       "damage": 900,
-      "forwardDistance": 1.09,
+      "forwardDistance": 1.035,
       "notes": "Very far range poke and punish tool (about 40% screen range) that combos into her LK/MK Dégagé (qcb+LK/MK) on Punish Counter even from max range"
     },
     {

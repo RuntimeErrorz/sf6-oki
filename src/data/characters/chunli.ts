@@ -905,7 +905,7 @@ export const chunliData: CharacterProfile = {
       "active": 6,
       "recovery": 14,
       "total": 27,
-      "onBlock": -1,
+      "onBlock": 1,
       "onHit": 5,
       "onPC": 9,
       "damage": 800,

@@ -944,7 +944,7 @@ export const blankaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 29,
       "kdAdvantagePC": 29,
-      "forwardDistance": 1.671,
+      "forwardDistance": 1.791,
       "notes": "Far range slide that's Projectile invincible on the upper body and low profiles on frames 10-29 (does not evade projectiles low to the ground)"
     },
     {

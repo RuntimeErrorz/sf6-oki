@@ -1127,7 +1127,7 @@ export const zangiefData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 28,
       "kdAdvantagePC": 42,
-      "forwardDistance": 1.903,
+      "forwardDistance": 1.763,
       "notes": "Overhead"
     },
     {

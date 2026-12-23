@@ -14,8 +14,8 @@ export const jpData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.037,
   "backwardWalkSpeed": 0.025,
-  "dashDistance": 1.453,
-  "backdashDistance": -1.003,
+  "dashDistance": 1.454,
+  "backdashDistance": -1.002,
   "forwardJumpDistance": 1.9,
   "systemKills": [
     {
@@ -25,7 +25,7 @@ export const jpData: CharacterProfile = {
       "input": "66",
       "totalFrames": 22,
       "actionType": "dash",
-      "forwardDistance": 1.453,
+      "forwardDistance": 1.454,
       "note": "前冲消费22帧"
     },
     {
@@ -35,7 +35,7 @@ export const jpData: CharacterProfile = {
       "input": "44",
       "totalFrames": 23,
       "actionType": "backdash",
-      "forwardDistance": -1.003,
+      "forwardDistance": -1.002,
       "note": "后撤消费23帧"
     },
     {

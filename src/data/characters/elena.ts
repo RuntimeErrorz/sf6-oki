@@ -14,7 +14,7 @@ export const elenaData: CharacterProfile = {
   "jumpTotalFrames": 45,
   "forwardWalkSpeed": 0.048,
   "backwardWalkSpeed": 0.033,
-  "dashDistance": 1.5,
+  "dashDistance": 1.43,
   "backdashDistance": -1.139,
   "forwardJumpDistance": 1.9,
   "systemKills": [
@@ -25,7 +25,7 @@ export const elenaData: CharacterProfile = {
       "input": "66",
       "totalFrames": 20,
       "actionType": "dash",
-      "forwardDistance": 1.5,
+      "forwardDistance": 1.43,
       "note": "前冲消费20帧"
     },
     {
@@ -1058,7 +1058,7 @@ export const elenaData: CharacterProfile = {
       "isKnockdown": true,
       "kdAdvantage": 31,
       "kdAdvantagePC": 46,
-      "forwardDistance": 2.288,
+      "forwardDistance": 2.608,
       "notes": "Crouching state for the entire duration of the move (can slide under attacks that don't hit Crouch) but does not low profile under fireballs"
     },
     {

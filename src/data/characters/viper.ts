@@ -486,12 +486,12 @@ export const viperData: CharacterProfile = {
       "id": "kd_hard_luck_rejector_critical_art",
       "characterId": "viper",
       "name": "Hard Luck Rejector (Critical Art)",
-      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA · CA)",
+      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA · CA · CA · CA · CA · CA · CA · CA)",
       "input": "214214K (CA)",
       "adv": 23,
       "type": "super",
       "distance": "mid",
-      "description": "厄运排斥者 (致命伤害 · CA · CA · CA · CA) 击倒+23帧！超必杀技命中击倒+23f。",
+      "description": "厄运排斥者 (致命伤害 · CA · CA · CA · CA · CA · CA · CA · CA · CA · CA) 击倒+23帧！超必杀技命中击倒+23f。",
       "tags": [
         "+23f",
         "超必杀技"
@@ -709,7 +709,7 @@ export const viperData: CharacterProfile = {
       "startup": 8,
       "active": 3,
       "recovery": 17,
-      "total": 27,
+      "total": 29,
       "onBlock": -1,
       "onHit": 5,
       "onPC": 9,
@@ -726,7 +726,7 @@ export const viperData: CharacterProfile = {
       "active": 3,
       "recovery": 25,
       "total": 37,
-      "onBlock": -11,
+      "onBlock": -7,
       "onHit": 0,
       "damage": 900,
       "isKnockdown": true,
@@ -897,7 +897,7 @@ export const viperData: CharacterProfile = {
       "onHit": 4,
       "onPC": 8,
       "damage": 900,
-      "forwardDistance": 0.713,
+      "forwardDistance": 0.953,
       "notes": "2 hits"
     },
     {
@@ -1604,7 +1604,7 @@ export const viperData: CharacterProfile = {
     {
       "id": "hard_luck_rejector_critical_art",
       "name": "Hard Luck Rejector (Critical Art)",
-      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA · CA)",
+      "nameZh": "厄运排斥者 (致命伤害 · CA · CA · CA · CA · CA · CA · CA · CA · CA · CA)",
       "input": "214214K (CA)",
       "category": "super",
       "startup": 10,

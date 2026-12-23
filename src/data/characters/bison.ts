@@ -666,7 +666,7 @@ export const bisonData: CharacterProfile = {
       "active": 6,
       "recovery": 21,
       "total": 36,
-      "onBlock": -9,
+      "onBlock": -4,
       "onHit": 0,
       "onPC": 4,
       "damage": 900,
